@@ -1,0 +1,14 @@
+{
+  "row_count": 2184,
+  "duplicados": 0,
+  "semanas_con_filas_distintas_de_24": 0,
+  "casos_negativos": 0,
+  "lluvia_negativa": 0,
+  "densidad_negativa": 0,
+  "humedad_fuera_rango": 0,
+  "agua_fuera_rango": 0,
+  "semana_fuera_1_53": 0,
+  "fin_futuro": 0,
+  "nan_o_inf": 0,
+  "ok": true
+}

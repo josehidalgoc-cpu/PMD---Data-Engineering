@@ -1,0 +1,196 @@
+# Sistema de alerta temprana post-inundación — infraestructura base (José Luis).
+# Un solo comando:   docker compose up --build
+# Versiones fijadas (contrato §2): Hadoop 3.3.6, Kafka 3.8.0 (KRaft), Spark 3.5.3 / Scala 2.12 / Java 17.
+# Conector Spark-Kafka a usar en streaming: org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3
+name: alerta-temprana
+
+x-spark: &spark
+  image: ${SPARK_IMAGE:-apache/spark:3.5.3-scala2.12-java17-python3-ubuntu}
+  user: root
+  volumes:
+    - ./:/app
+  working_dir: /app
+  environment: &spark-env
+    PYTHONPATH: /app
+    HDFS_URI: ${HDFS_URI:-hdfs://namenode:9000}
+    KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
+    SPARK_MASTER: ${SPARK_MASTER:-spark://spark-master:7077}
+    HISTORICAL_PATH: ${HISTORICAL_PATH:-/processed/historico-semanal}
+    GEOJSON_PATH: ${GEOJSON_PATH:-/raw/cartografia/provincias.geojson}
+    MODELS_PATH: ${MODELS_PATH:-/models}
+    CHECKPOINT_PATH: ${CHECKPOINT_PATH:-/processed/_checkpoints/riesgo-v1}
+    TOPIC_CASES: ${TOPIC_CASES:-casos-reportados}
+    TOPIC_CLIMATE: ${TOPIC_CLIMATE:-clima}
+    TOPIC_ALERTS: ${TOPIC_ALERTS:-alertas-riesgo}
+
+services:
+  # ---------------- HDFS ----------------
+  namenode:
+    image: ${HADOOP_IMAGE:-apache/hadoop:3.3.6}
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    env_file: [./infraestructura/hadoop.env]
+    environment:
+      ENSURE_NAMENODE_DIR: /tmp/hadoop-hadoop/dfs/name
+    ports:
+      - "9870:9870"   # NameNode UI / WebHDFS
+      - "9000:9000"   # RPC
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/9870'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+
+  datanode:
+    image: ${HADOOP_IMAGE:-apache/hadoop:3.3.6}
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    env_file: [./infraestructura/hadoop.env]
+    ports:
+      - "9864:9864"
+    depends_on:
+      namenode: {condition: service_healthy}
+
+  hdfs-init:       # crea /raw, /processed, /models (idempotente)
+    image: ${HADOOP_IMAGE:-apache/hadoop:3.3.6}
+    env_file: [./infraestructura/hadoop.env]
+    entrypoint: ["bash", "/init/hdfs-init.sh"]
+    volumes:
+      - ./infraestructura/init:/init:ro
+    depends_on:
+      namenode: {condition: service_healthy}
+      datanode: {condition: service_started}
+    restart: "no"
+
+  # ---------------- Kafka (KRaft, sin ZooKeeper) ----------------
+  kafka:
+    image: ${KAFKA_IMAGE:-apache/kafka:3.8.0}
+    hostname: kafka
+    ports:
+      - "29092:29092"  # acceso desde el host: localhost:29092
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 18
+      start_period: 15s
+
+  kafka-init:      # crea casos-reportados, clima, alertas-riesgo (idempotente)
+    image: ${KAFKA_IMAGE:-apache/kafka:3.8.0}
+    entrypoint: ["bash", "/init/kafka-init.sh"]
+    environment:
+      BOOTSTRAP: kafka:9092
+      TOPIC_CASES: ${TOPIC_CASES:-casos-reportados}
+      TOPIC_CLIMATE: ${TOPIC_CLIMATE:-clima}
+      TOPIC_ALERTS: ${TOPIC_ALERTS:-alertas-riesgo}
+    volumes:
+      - ./infraestructura/init:/init:ro
+    depends_on:
+      kafka: {condition: service_healthy}
+    restart: "no"
+
+  # ---------------- Spark standalone ----------------
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
+    ports:
+      - "8080:8080"   # Spark master UI
+      - "7077:7077"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/8080'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  spark-worker:
+    <<: *spark
+    hostname: spark-worker
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--webui-port", "8081"]
+    environment:
+      <<: *spark-env
+      SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+      SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-2g}
+    ports:
+      - "8081:8081"
+    depends_on:
+      spark-master: {condition: service_healthy}
+
+  # ---------------- Trabajos bajo demanda (perfil "jobs") ----------------
+  # docker compose --profile jobs run --rm batch
+  batch:           # integración Spark -> /processed/historico-semanal
+    <<: *spark
+    profiles: ["jobs"]
+    command: >
+      /opt/spark/bin/spark-submit --master spark://spark-master:7077
+      --conf spark.jars.ivy=/tmp/.ivy2 --conf spark.sql.session.timeZone=UTC
+      /app/procesamiento/batch/integrar_historico.py --fecha-corte ${FECHA_CORTE:-2026-12-10} --fecha-inicio ${FECHA_INICIO:-2019-12-29}
+    depends_on:
+      hdfs-init: {condition: service_completed_successfully}
+      spark-worker: {condition: service_started}
+
+  ingesta:         # python -m ingesta.<modulo> ...   (PDF, CHIRPS, Open-Meteo, cartografía, población)
+    build: {context: ., dockerfile: infraestructura/Dockerfile.tools}
+    profiles: ["jobs"]
+    working_dir: /app
+    volumes: ["./:/app"]
+    environment:
+      PYTHONPATH: /app
+      HDFS_URI: ${HDFS_URI:-hdfs://namenode:9000}
+      WEBHDFS_URL: ${WEBHDFS_URL:-http://namenode:9870}
+    depends_on:
+      hdfs-init: {condition: service_completed_successfully}
+
+  productor:       # replay del histórico hacia Kafka
+    build: {context: ., dockerfile: infraestructura/Dockerfile.tools}
+    profiles: ["jobs"]
+    working_dir: /app
+    volumes: ["./:/app"]
+    command: ["python", "-m", "productores.replay_producer", "--delay-seconds", "${REPLAY_DELAY_SECONDS:-1}"]
+    environment:
+      PYTHONPATH: /app
+      HDFS_URI: ${HDFS_URI:-hdfs://namenode:9000}
+      WEBHDFS_URL: ${WEBHDFS_URL:-http://namenode:9870}
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
+      HISTORICAL_PATH: ${HISTORICAL_PATH:-/processed/historico-semanal}
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
+      hdfs-init: {condition: service_completed_successfully}
+
+  consumidor-prueba:   # verificación independiente de los eventos
+    build: {context: ., dockerfile: infraestructura/Dockerfile.tools}
+    profiles: ["jobs"]
+    working_dir: /app
+    volumes: ["./:/app"]
+    command: ["python", "-m", "productores.consumidor_prueba", "--timeout", "20"]
+    environment:
+      PYTHONPATH: /app
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
+
+  # ---------------- Servicios de Justin (agregar al integrar) ----------------
+  # streaming:  spark-submit ... --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3 streaming/...
+  # dashboard:  puerto 8501 (propuesta)
+
+volumes:
+  namenode-data:
+  datanode-data:
+  kafka-data:

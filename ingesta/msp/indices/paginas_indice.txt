@@ -1,0 +1,10 @@
+# Páginas índice del MSP (verificadas 2026-12-13). Cada una lista los PDF del año, el más reciente primero.
+vectores   https://www.salud.gob.ec/gacetas-vectoriales-2020/
+zoonoticas https://www.salud.gob.ec/enfermedades-zoonoticas-2020/
+zoonoticas https://www.salud.gob.ec/enfermedades-zoonoticas-2021/
+zoonoticas https://www.salud.gob.ec/enfermedades-zoonoticas-2022/
+zoonoticas https://www.salud.gob.ec/enfermedades-zoonoticas-2023/
+zoonoticas https://www.salud.gob.ec/gacetas-enfermedades-zoonoticas-2024/
+zoonoticas https://www.salud.gob.ec/gacetas-enfermedades-zoonoticas-2025/
+zoonoticas https://www.salud.gob.ec/gacetas-enfermedades-zoonoticas-2026/
+# Resto de años de vectores (no necesarios si se usa el extractor de gráficos): gacetas-vectoriales-2021 ... -2026

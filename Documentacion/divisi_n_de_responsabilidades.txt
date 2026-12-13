@@ -1,0 +1,36 @@
+1. División de responsabilidades
+
+José Luis
+Data Engineering
+
+- Infraestructura Docker Compose.
+- HDFS, Kafka y clúster Spark.
+- Extracción de PDF del MSP.
+- Sentinel-1 y Google Earth Engine.
+- CHIRPS y Open-Meteo.
+- Población y cartografía.
+- Limpieza y normalización.
+- Integración de fuentes con Spark.
+- Almacenamiento en Parquet.
+- Productores Kafka.
+
+Entrega: datos históricos y flujo de eventos normalizados.
+
+---
+
+Justin
+Machine Learning y aplicación
+
+- Ingeniería de variables predictivas.
+- Canal endémico.
+- Definición de brotes.
+- Random Forest y GBT.
+- Validación temporal.
+- Recall, F1 y AUC.
+- Spark Structured Streaming.
+- Predicción de riesgo.
+- Publicación de alertas.
+- Dashboard.
+- Mapa y ranking provincial.
+
+Entrega: sistema predictivo y visualización funcional.

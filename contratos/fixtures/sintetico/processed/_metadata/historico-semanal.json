@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "fecha_corte": "2025-06-28",
+  "fecha_inicio": "2023-10-01",
+  "fecha_fin": "2025-06-28",
+  "row_count": 2184,
+  "null_counts": {
+    "provincia_id": 0,
+    "provincia": 0,
+    "anio": 0,
+    "semana_epidemiologica": 0,
+    "fecha_inicio_semana": 0,
+    "fecha_fin_semana": 0,
+    "casos_dengue": 97,
+    "casos_leptospirosis": 83,
+    "lluvia_mm": 1,
+    "temperatura_media_c": 1,
+    "humedad_media_pct": 1,
+    "agua_estancada_pct": 776,
+    "densidad_poblacional": 0,
+    "fecha_corte": 0,
+    "casos_dengue_disponible_desde": 2184,
+    "casos_leptospirosis_disponible_desde": 2184,
+    "clima_disponible_desde": 2184
+  },
+  "faltantes_por_provincia": {
+    "15": {
+      "casos_dengue": 7,
+      "casos_leptospirosis": 3,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 32,
+      "densidad_poblacional": 0
+    },
+    "11": {
+      "casos_dengue": 7,
+      "casos_leptospirosis": 3,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 40,
+      "densidad_poblacional": 0
+    },
+    "01": {
+      "casos_dengue": 0,
+      "casos_leptospirosis": 6,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 35,
+      "densidad_poblacional": 0
+    },
+    "22": {
+      "casos_dengue": 3,
+      "casos_leptospirosis": 2,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 27,
+      "densidad_poblacional": 0
+    },
+    "18": {
+      "casos_dengue": 9,
+      "casos_leptospirosis": 4,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 30,
+      "densidad_poblacional": 0
+    },
+    "17": {
+      "casos_dengue": 4,
+      "casos_leptospirosis": 4,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 26,
+      "densidad_poblacional": 0
+    },
+    "20": {
+      "casos_dengue": 4,
+      "casos_leptospirosis": 4,
+      "lluvia_mm": 1,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 31,
+      "densidad_poblacional": 0
+    },
+    "10": {
+      "casos_dengue": 3,
+      "casos_leptospirosis": 5,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 38,
+      "densidad_poblacional": 0
+    },
+    "12": {
+      "casos_dengue": 5,
+      "casos_leptospirosis": 1,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 32,
+      "densidad_poblacional": 0
+    },
+    "07": {
+      "casos_dengue": 3,
+      "casos_leptospirosis": 3,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 23,
+      "densidad_poblacional": 0
+    },
+    "09": {
+      "casos_dengue": 5,
+      "casos_leptospirosis": 4,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 35,
+      "densidad_poblacional": 0
+    },
+    "19": {
+      "casos_dengue": 5,
+      "casos_leptospirosis": 2,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 33,
+      "densidad_poblacional": 0
+    },
+    "03": {
+      "casos_dengue": 3,
+      "casos_leptospirosis": 6,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 39,
+      "densidad_poblacional": 0
+    },
+    "21": {
+      "casos_dengue": 4,
+      "casos_leptospirosis": 4,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 34,
+      "densidad_poblacional": 0
+    },
+    "08": {
+      "casos_dengue": 2,
+      "casos_leptospirosis": 4,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 1,
+      "humedad_media_pct": 1,
+      "agua_estancada_pct": 28,
+      "densidad_poblacional": 0
+    },
+    "16": {
+      "casos_dengue": 4,
+      "casos_leptospirosis": 2,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 30,
+      "densidad_poblacional": 0
+    },
+    "24": {
+      "casos_dengue": 0,
+      "casos_leptospirosis": 2,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 39,
+      "densidad_poblacional": 0
+    },
+    "04": {
+      "casos_dengue": 4,
+      "casos_leptospirosis": 4,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 30,
+      "densidad_poblacional": 0
+    },
+    "05": {
+      "casos_dengue": 2,
+      "casos_leptospirosis": 2,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 29,
+      "densidad_poblacional": 0
+    },
+    "06": {
+      "casos_dengue": 2,
+      "casos_leptospirosis": 5,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 32,
+      "densidad_poblacional": 0
+    },
+    "13": {
+      "casos_dengue": 6,
+      "casos_leptospirosis": 6,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 30,
+      "densidad_poblacional": 0
+    },
+    "02": {
+      "casos_dengue": 2,
+      "casos_leptospirosis": 2,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 35,
+      "densidad_poblacional": 0
+    },
+    "14": {
+      "casos_dengue": 6,
+      "casos_leptospirosis": 3,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 33,
+      "densidad_poblacional": 0
+    },
+    "23": {
+      "casos_dengue": 7,
+      "casos_leptospirosis": 2,
+      "lluvia_mm": 0,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 35,
+      "densidad_poblacional": 0
+    }
+  },
+  "semanas_sin_ningun_dato_de_casos": [],
+  "validacion": {
+    "row_count": 2184,
+    "duplicados": 0,
+    "semanas_con_filas_distintas_de_24": 0,
+    "casos_negativos": 0,
+    "lluvia_negativa": 0,
+    "densidad_negativa": 0,
+    "humedad_fuera_rango": 0,
+    "agua_fuera_rango": 0,
+    "semana_fuera_1_53": 0,
+    "fin_futuro": 0,
+    "nan_o_inf": 0,
+    "ok": true
+  },
+  "fuentes_y_metodos": {
+    "casos": "Gacetas MSP (ETV y Eventos Zoonóticos): acumulados provinciales extraídos con pdfplumber; casos semanales = diferencia de acumulados de gacetas consecutivas; revisiones negativas y huecos -> null. Datos preliminares sujetos a revisión.",
+    "lluvia_mm": "CHIRPS v2 diario 0,05° (ERDDAP NOAA): suma de 7 días; promedio espacial de celdas con centro dentro de la provincia.",
+    "temperatura_humedad": "Open-Meteo Historical (ERA5): media de 24 h por día en America/Guayaquil; media semanal si >=5 de 7 días válidos; promedio de puntos de muestreo por provincia.",
+    "agua_estancada_pct": "Sentinel-1 GRD IW VH (Google Earth Engine): mediana semanal sin imágenes posteriores al fin de semana, VH < umbral (dB), excluye agua permanente JRC >=90% y pendiente >5°; denominador = área observada válida; null si cobertura < 60%.",
+    "densidad_poblacional": "Población Censo INEC 2022 / área geodésica WGS84 de provincias.geojson; constante en el tiempo (año de referencia 2022).",
+    "calendario": "Calendario epidemiológico domingo-sábado, SE1 = semana que contiene el 4 de enero (verificado con ejemplo del contrato y gaceta SE45/2026 corte 14/11/2026).",
+    "disponibilidad": "casos_*_disponible_desde = Last-Modified HTTP de la gaceta cuando se conoce; clima_disponible_desde = null (no recuperable). Una sola versión retrospectiva NO demuestra capacidad predictiva operativa."
+  },
+  "AVISO": "DATOS SINTÉTICOS para desarrollo: no usar como evidencia de desempeño ni de situación epidemiológica."
+}

@@ -1,0 +1,6 @@
+# Imagen para ingesta (PDF, CHIRPS, Open-Meteo, GEE), productores Kafka y consumidor de prueba.
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+ENV PYTHONUNBUFFERED=1

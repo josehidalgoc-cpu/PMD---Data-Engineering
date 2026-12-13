@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+data/local/
+*.json.key
+credentials*.json
+data/almacen/
