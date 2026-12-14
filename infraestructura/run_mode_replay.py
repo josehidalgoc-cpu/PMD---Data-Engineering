@@ -22,7 +22,7 @@ try:
     path = "/app/contratos/fixtures/historico-semanal" if mode == "mock" else "hdfs://namenode:9000" + runtime["historical_path"]
     source = spark.read.parquet(path)
     if mode == "mock":
-        source = source.filter((F.col("anio") == 2025) & F.col("semana_epidemiologica").isin(1, 2) & (F.col("provincia_id") == "01"))
+        source = source.filter((F.col("anio") == 2025) & F.col("semana_epidemiologica").isin(1, 2))
     else:
         # A bounded replay of the latest complete observed origins in the held-out period.
         weeks = source.filter(F.col("anio") >= 2025).groupBy("anio", "semana_epidemiologica").agg(F.count("casos_dengue").alias("n")).filter(F.col("n") >= 12).orderBy(F.desc("anio"), F.desc("semana_epidemiologica")).limit(2)
