@@ -12,3 +12,4 @@ data/almacen/derived
 __pycache__
 **/__pycache__
 *.py[cod]
+.taste-skill

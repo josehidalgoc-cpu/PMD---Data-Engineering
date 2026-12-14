@@ -99,8 +99,8 @@ def main():
         (df.coalesce(2).write.mode("overwrite").partitionBy("anio", "semana_epidemiologica").option("compression", "snappy").parquet(historical))
         # Archive the pre-integration active dataset before updating the contractual path.
         active = base + '/processed/historico-semanal'
-        fs = spark._jvm.org.apache.hadoop.fs.FileSystem.get(spark._jsc.hadoopConfiguration())
         jpath = spark._jvm.org.apache.hadoop.fs.Path
+        fs = jpath(active).getFileSystem(spark._jsc.hadoopConfiguration())
         archive = base + '/processed/historico-semanal-versiones/legacy-before-official'
         if exists(spark, active + '/_SUCCESS') and not exists(spark, archive):
             if not fs.rename(jpath(active), jpath(archive)):
