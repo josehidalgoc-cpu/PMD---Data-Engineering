@@ -37,20 +37,18 @@ required_headings = {"Ranking de riesgo", "Casos y lluvia observados"}
 rendered_headings = {item.value for item in app.subheader}
 if not required_headings.issubset(rendered_headings):
     raise SystemExit(f"La página no renderizó secciones requeridas: {rendered_headings}")
-tables = app.get("dataframe")
 charts = app.get("plotly_chart")
-if not tables or not charts:
-    raise SystemExit(f"Faltan tabla de ranking o gráficos: tables={len(tables)} charts={len(charts)}")
-table_value = tables[0].value
-if getattr(table_value, "empty", True) or "Score" not in getattr(table_value, "columns", []):
-    raise SystemExit("El ranking renderizado está vacío o no contiene scores")
+ranking = next((item.value for item in app.markdown if 'data-afterrain-ranking' in item.value), '')
+ranking_count = ranking.count('data-ranking-row')
+if not ranking_count or not charts:
+    raise SystemExit('Falta el ranking territorial o los gráficos')
 print(json.dumps({
     "dashboard_rendered": True,
     "data_mode": data_mode,
     "alerts": len(rows),
     "scored_alerts": len([row for row in rows if row.get("probabilidad_brote") is not None]),
     "sections": sorted(required_headings),
-    "ranking_rows": int(len(table_value)),
+    "ranking_rows": ranking_count,
     "plotly_charts": len(charts),
 }, ensure_ascii=False), flush=True)
 

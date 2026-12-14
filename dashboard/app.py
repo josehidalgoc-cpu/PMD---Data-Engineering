@@ -6,12 +6,12 @@ import os
 from pathlib import Path
 
 import pandas as pd
-import plotly.express as px
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
 import streamlit as st
 
 from dashboard.data import filter_alerts, load_jsonl, rank_alerts
+from dashboard.ui import provincial_map, ranking_html, observations_figure, PLOT_CONFIG
+from dashboard.model_views import (read_versioned_json, render_evaluation, channel_series,
+                                   channel_figure, heatmap_table, heatmap_figure)
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "contratos" / "fixtures"
@@ -89,6 +89,19 @@ def _history(path: str):
     return ds.dataset(path, format="parquet", partitioning="hive").to_table().to_pandas()
 
 
+@st.cache_data(show_spinner=False)
+def _model_json(path, version, mode, signature):
+    return read_versioned_json(path, version, mode)
+
+
+def model_artifact(path, version, mode):
+    try:
+        signature = path.stat().st_mtime_ns if path.exists() else None
+        return _model_json(str(path), version, mode, signature)
+    except (OSError, ValueError):
+        return None
+
+
 @st.fragment(run_every=10)
 def refresh_alerts():
     path = Path(os.getenv("ALERTS_PATH", str(FIXTURE/"alertas-mock.jsonl")))
@@ -100,114 +113,132 @@ def refresh_alerts():
 
 
 def render_dashboard():
-    st.markdown((ROOT/'dashboard/assets/brand.css').read_text(), unsafe_allow_html=True)
-    logo = (ROOT/'dashboard/assets/logo.svg').read_text()
-    st.markdown(f'<div class="afterrain-brand">{logo}<div><strong>AfterRain</strong><span>Vigilancia experimental de brotes post-inundación · Ecuador</span></div></div>', unsafe_allow_html=True)
-    st.title("Prioridad de intervención")
-    st.caption("Dengue y leptospirosis · horizontes de 2 a 4 semanas · scores experimentales, sin calibración sanitaria")
+    from html import escape
+    st.markdown((ROOT/'dashboard/assets/brand.css').read_text(encoding='utf8'), unsafe_allow_html=True)
     expected_mode = os.getenv('DATA_MODE', 'mock')
-    st.sidebar.header('Explorar el riesgo')
-    st.sidebar.button('Actualizar alertas')
-    with st.sidebar.expander('Configuración técnica'):
-        alert_path = st.text_input('Alertas JSONL', os.getenv('ALERTS_PATH', str(FIXTURE/'alertas-mock.jsonl')))
-        geo_path = st.text_input('GeoJSON', os.getenv('GEOJSON_PATH_LOCAL', str(FIXTURE/'provincias-sin-geometria-mock.geojson')))
-        historical = st.text_input('Histórico Parquet', os.getenv('HISTORICAL_PATH_LOCAL', str(FIXTURE/'historico-semanal')))
+    with st.sidebar:
+        st.header('Ajustes')
+        with st.expander('Configuración técnica'):
+            alert_path = st.text_input('Alertas JSONL', os.getenv('ALERTS_PATH', str(FIXTURE/'alertas-mock.jsonl')))
+            geo_path = st.text_input('GeoJSON', os.getenv('GEOJSON_PATH_LOCAL', str(FIXTURE/'provincias-sin-geometria-mock.geojson')))
+            historical = st.text_input('Histórico Parquet', os.getenv('HISTORICAL_PATH_LOCAL', str(FIXTURE/'historico-semanal')))
     rows = [r for r in load_jsonl(alert_path) if r.get('modo') == expected_mode]
-    if expected_mode == 'real':
-        runtime = ROOT/'outputs/real/runtime.json'
-        if runtime.exists():
-            version = json.loads(runtime.read_text())['model_version']
-            rows = [r for r in rows if r.get('modelo_version') == version]
+    runtime = ROOT/'outputs/real/runtime.json'
+    if expected_mode == 'real' and runtime.exists():
+        version = json.loads(runtime.read_text(encoding='utf8'))['model_version']
+        rows = [r for r in rows if r.get('modelo_version') == version]
     if not rows:
-        st.info('Esperando alertas del pipeline para el modo seleccionado.')
+        st.info('Esperando alertas del pipeline.')
         st.stop()
     with st.sidebar.expander('Versión y ejecución'):
         run = st.selectbox('run_id', sorted({r.get('run_id', '') for r in rows}))
         model = st.selectbox('modelo_version', sorted({r.get('modelo_version', '') for r in rows}))
-    disease = st.sidebar.selectbox('Enfermedad', sorted({r['enfermedad'] for r in rows}), format_func=str.capitalize)
-    origins = sorted({f"{r['anio']}|{int(r['semana_epidemiologica']):02}" for r in rows})
-    origin = st.sidebar.selectbox('Semana de origen', origins, index=len(origins)-1, format_func=lambda v: v.replace('|', ' · SE '))
-    horizon = st.sidebar.selectbox('Horizonte', sorted({int(r['horizonte_semanas']) for r in rows}), format_func=lambda h: f'{h} semanas')
+    context_rows = [r for r in rows if r.get('run_id') == run and r.get('modelo_version') == model]
+    if not context_rows:
+        st.info('Sin alertas para esta ejecución y versión.')
+        st.stop()
+    cut = max(r['fecha_corte'] for r in context_rows)
+    logo = (ROOT/'dashboard/assets/logo.svg').read_text(encoding='utf8')
+    mode_label = 'Datos reales' if expected_mode == 'real' else 'Datos simulados'
+    st.markdown(f'<div class="ar-header"><div class="ar-brand">{logo}<h1>AfterRain</h1></div><div class="ar-context"><span>{mode_label}</span><span>Corte <b>{escape(cut)}</b></span></div></div>', unsafe_allow_html=True)
+    with st.container(key='global-filters'):
+        a, b, c, d = st.columns([2, 2, 2, 1], gap='medium', vertical_alignment='bottom')
+        disease = a.selectbox('Enfermedad', sorted({r['enfermedad'] for r in rows}), format_func=str.capitalize)
+        origins = sorted({f"{r['anio']}|{int(r['semana_epidemiologica']):02}" for r in rows})
+        origin = b.selectbox('Semana de origen', origins, index=len(origins)-1, format_func=lambda v: v.replace('|', ' · SE '))
+        horizon = c.selectbox('Horizonte', sorted({int(r['horizonte_semanas']) for r in rows}), format_func=lambda h: f'{h} semanas')
+        d.button('Actualizar alertas', width='stretch')
     selected = filter_alerts(rows, run_id=run, model_version=model, disease=disease, origin=origin, horizon=horizon)
     if not selected:
-        st.info('No hay alertas que coincidan con estos filtros.')
+        st.info('Sin alertas para estos filtros.')
         st.stop()
     current = selected[0]
-    st.caption(f"{'REAL · retrospectivo' if expected_mode == 'real' else 'MOCK · datos simulados'} · Origen {current['anio']}, SE {current['semana_epidemiologica']:02} → objetivo {current['anio_objetivo']}, SE {current['semana_objetivo']:02} · Corte {current['fecha_corte']}")
-    if expected_mode == 'real':
-        st.caption('Publicación histórica no verificada. SAR: porcentaje del área observada elegible; cobertura parcial. Estos resultados no son un aviso epidemiológico oficial.')
+    st.markdown('<div class="ar-notice">Evaluación retrospectiva sin calibración sanitaria. No constituye un aviso epidemiológico oficial. Limitaciones en Fuentes.</div>', unsafe_allow_html=True)
+    manifest_path = ROOT/f'outputs/{expected_mode}/model-manifest.json'
+    if expected_mode == 'mock' and not manifest_path.exists():
+        manifest_path = ROOT/f'models/{model}/manifest.json'
+    manifest = model_artifact(manifest_path, model, expected_mode)
+    analytics = model_artifact(ROOT/f'outputs/{expected_mode}/dashboard-analytics.json', model, expected_mode)
+    panorama, temporal, models, sources = st.tabs(['Panorama', 'Análisis temporal', 'Modelos', 'Fuentes'])
     ranked = rank_alerts(selected)
-    metrics = st.columns(3)
-    metrics[0].metric('Provincias con score', f'{len(ranked)} / 24')
-    metrics[1].metric('Riesgo alto', sum(r.get('nivel_riesgo') == 'alto' for r in selected))
-    metrics[2].metric('Primera prioridad', ranked[0]['provincia'] if ranked else 'Sin datos')
-    left, right = st.columns([3, 2])
-    with left:
-        st.subheader('Mapa de riesgo')
-        try:
-            geo = _geojson(geo_path)
-            if not all(f.get('geometry') for f in geo.get('features', [])):
-                st.info('La cartografía configurada no contiene geometrías provinciales.')
+    with panorama:
+        with st.container(key='summary'):
+            metrics = st.columns(4)
+            metrics[0].metric('Provincias evaluadas', f'{len(ranked)} / 24')
+            metrics[1].metric('Riesgo alto', sum(r.get('nivel_riesgo') == 'alto' for r in selected))
+            metrics[2].metric('Primera prioridad', ranked[0]['provincia'] if ranked else 'Sin datos')
+            metrics[3].metric('Semana objetivo', f"{current['anio_objetivo']} · SE {current['semana_objetivo']:02}")
+        left, right = st.columns([1.65, 1], gap='large')
+        with left:
+            st.subheader('Mapa de riesgo')
+            try:
+                geo = _geojson(geo_path)
+                if not all(f.get('geometry') for f in geo.get('features', [])):
+                    st.info('Cartografía provincial sin geometrías disponibles.')
+                else:
+                    st.plotly_chart(provincial_map(geo, selected, horizon), width='stretch', config=PLOT_CONFIG, key='provincial-map')
+            except Exception as exc:
+                st.error(f'No se pudo cargar el mapa: {exc}')
+        with right:
+            st.subheader('Ranking de riesgo')
+            if ranked:
+                st.markdown(ranking_html(ranked), unsafe_allow_html=True)
+                table = pd.DataFrame([{'Provincia': r['provincia'], 'Score': r['probabilidad_brote'], 'Riesgo': r['nivel_riesgo'].capitalize()} for r in ranked])
+                st.download_button('Descargar ranking', table.to_csv(index_label='Prioridad').encode('utf-8-sig'), f'afterrain-{disease}-{origin.replace("|", "-")}.csv', 'text/csv')
             else:
-                scores = {r['provincia_id']: r for r in selected}
-                data = []
-                for f in geo['features']:
-                    p = f['properties']; r = scores.get(p['provincia_id'], {})
-                    data.append({'provincia_id': p['provincia_id'], 'provincia': p['provincia'],
-                                 'nivel': r.get('nivel_riesgo') or 'sin datos', 'score': r.get('probabilidad_brote')})
-                fig = px.choropleth_mapbox(pd.DataFrame(data), geojson=geo, locations='provincia_id',
-                    featureidkey='properties.provincia_id', color='nivel',
-                    color_discrete_map={'bajo': '#F2D675', 'medio': '#E07B39', 'alto': '#9E2A2B', 'sin datos': '#D9DEE0'},
-                    category_orders={'nivel': ['bajo', 'medio', 'alto', 'sin datos']},
-                    hover_name='provincia', hover_data={'provincia_id': False, 'score': ':.2f'},
-                    mapbox_style='carto-positron', zoom=4.6, center={'lat': -1.5, 'lon': -79.4}, opacity=0.85)
-                fig.update_layout(height=330, margin=dict(l=0,r=0,t=0,b=0), legend=dict(orientation='h', y=1.02), font=dict(family='IBM Plex Sans',color='#10252D'))
-                st.plotly_chart(fig, width='stretch')
-                st.caption('Galápagos: desplaza el mapa hacia el oeste. Sin observación se muestra en gris.')
+                st.info('Sin scores disponibles.')
+    with temporal:
+        try:
+            hist = _history(historical)
+            names = {r['provincia_id']: r['provincia'] for r in selected}
+            selector, _ = st.columns([1, 2])
+            pid = selector.selectbox('Provincia', sorted(names), format_func=names.get, key='province')
+            series = hist[(hist.provincia_id == pid) & (pd.to_datetime(hist.fecha_inicio_semana) <= pd.Timestamp(current['fecha_fin_semana']))].sort_values(['anio', 'semana_epidemiologica']).tail(52)
+            left, right = st.columns(2, gap='large')
+            with left:
+                st.subheader('Casos y lluvia observados')
+                st.plotly_chart(observations_figure(series, disease), width='stretch', config=PLOT_CONFIG, key='observed-cases-rain')
+            with right:
+                st.subheader('Canal endémico')
+                if analytics:
+                    endemic = channel_series(hist, analytics, disease, pid, current['fecha_fin_semana'])
+                    st.plotly_chart(channel_figure(endemic, disease), width='stretch', config=PLOT_CONFIG, key='endemic-channel')
+                else:
+                    st.info('Canal no disponible para esta versión.')
         except Exception as exc:
-            st.error(f'No se pudo cargar el mapa: {exc}')
-    with right:
-        st.subheader('Ranking de riesgo')
-        if ranked:
-            table = pd.DataFrame([{'Provincia': r['provincia'], 'Score': r['probabilidad_brote'], 'Riesgo': r['nivel_riesgo'].capitalize()} for r in ranked])
-            table.index = table.index + 1
-            st.dataframe(table, width='stretch', height=330, column_config={'Score': st.column_config.NumberColumn('Score',format='%.2f')})
-            st.download_button('Descargar ranking', table.to_csv(index_label='Prioridad').encode('utf-8-sig'), f'afterrain-{disease}-{origin.replace("|","-")}.csv', 'text/csv')
+            st.error(f'No se pudo leer la serie: {exc}')
+        heatmap = heatmap_table(rows, run, model, disease, horizon, origin)
+        st.subheader(f'Alertas históricas · {len(heatmap.columns)} semanas disponibles')
+        if not heatmap.empty:
+            st.plotly_chart(heatmap_figure(heatmap), width='stretch', config=PLOT_CONFIG, key='historical-alerts')
         else:
-            st.info('Sin scores disponibles en este corte.')
-    st.subheader('Casos y lluvia observados')
-    try:
-        hist = _history(historical)
-        names = {r['provincia_id']: r['provincia'] for r in selected}
-        pid = st.selectbox('Provincia', sorted(names), format_func=names.get, key='province')
-        # Limit the chart by the actual origin date, including within the same year.
-        series = hist[(hist.provincia_id == pid) & (pd.to_datetime(hist.fecha_inicio_semana) <= pd.Timestamp(current['fecha_fin_semana']))].sort_values(['anio','semana_epidemiologica']).tail(52)
-        case_col = 'casos_dengue' if disease == 'dengue' else 'casos_leptospirosis'
-        fig = make_subplots(specs=[[{'secondary_y': True}]])
-        fig.add_trace(go.Bar(x=series.fecha_inicio_semana, y=series.lluvia_mm, name='Lluvia (mm)',marker_color='#9CCDD6'), secondary_y=False)
-        fig.add_trace(go.Scatter(x=series.fecha_inicio_semana,y=series[case_col],name='Casos semanales',mode='lines',connectgaps=False,line=dict(color='#123B4A',width=2)),secondary_y=True)
-        fig.update_layout(height=260,margin=dict(l=0,r=0,t=15,b=0),paper_bgcolor='#FFFFFF',plot_bgcolor='#FFFFFF',legend=dict(orientation='h',y=1.15),font=dict(family='IBM Plex Sans',color='#10252D'))
-        fig.update_yaxes(title_text='Lluvia (mm)',secondary_y=False,showgrid=False,rangemode='tozero')
-        import math
-        observed_cases = pd.to_numeric(series[case_col], errors='coerce').dropna()
-        max_cases = float(observed_cases.max()) if len(observed_cases) else 0.0
-        fig.update_yaxes(title_text='Casos',secondary_y=True,gridcolor='#EDF1F1',range=[0,max(1,max_cases)*1.12],dtick=max(1,math.ceil(max_cases/4)),tickformat=',d')
-        st.plotly_chart(fig,width='stretch')
-        st.caption('52 semanas hasta el origen seleccionado. Los huecos son datos desconocidos; cero indica observación confirmada.')
-    except Exception as exc:
-        st.error(f'No se pudo leer el histórico: {exc}')
-    with st.expander('Calidad y procedencia'):
-        quality = ROOT/f'outputs/{expected_mode}/quality.json'
-        if quality.exists():
-            report=json.loads(quality.read_text())
-            st.write('Disponibilidad histórica: desconocida. Evaluación retrospectiva; no acredita anticipación operativa.')
-            st.json({k:report.get(k) for k in ['row_count','fecha_inicio','fecha_fin','null_counts','methods','contract_exceptions']})
-        else:
-            st.write('Fixture sintético determinista para pruebas de software; no representa desempeño epidemiológico.')
+            st.info('Sin alertas históricas para estos filtros.')
+    with models:
+        render_evaluation(st, manifest, analytics, disease, horizon)
+    with sources:
+        st.subheader('Cobertura del histórico')
+        quality_path = ROOT/f'outputs/{expected_mode}/quality.json'
+        quality = json.loads(quality_path.read_text(encoding='utf8')) if quality_path.exists() else {}
+        a, b = st.columns([1, 1], gap='large')
+        with a:
+            if quality:
+                st.write(f"{quality.get('row_count', '—'):,} registros provinciales semanales")
+                nulls = quality.get('null_counts', {})
+                fields = {'casos_dengue':'Casos de dengue', 'casos_leptospirosis':'Casos de leptospirosis', 'lluvia_mm':'Lluvia (mm)', 'temperatura_media_c':'Temperatura (°C)', 'humedad_media_pct':'Humedad (%)', 'agua_estancada_pct':'Agua en área elegible (%)', 'densidad_poblacional':'Densidad (hab/km²)'}
+                st.dataframe(pd.DataFrame([{'Variable': label, 'Nulos': nulls.get(key)} for key, label in fields.items()]), hide_index=True, width='stretch')
+            else:
+                st.write('Fixture sintético de pruebas.')
+        with b:
+            with st.expander('Limitaciones metodológicas', expanded=True):
+                st.markdown('- Publicación histórica no verificada; no se acredita operación as-of.\n- SAR: porcentaje del área observada elegible, con cobertura parcial; no equivale al porcentaje provincial total.\n- Casos desconocidos y lluvia faltante permanecen nulos. Open-Meteo representa un punto por provincia.\n- Densidad de referencia 2022 y máscara JRC posterior; calendario MSP pendiente de verificación completa.\n- Recall bajo en leptospirosis. Scores no calibrados para decisiones sanitarias.\n- ROC y Precision–Recall omitidas: no hay pares score–etiqueta guardados; no se recalcula la evaluación.\n- El mapa de calor contiene solo alertas disponibles, sin interpolación ni semanas añadidas.')
+        with st.expander('Métodos y procedencia'):
+            st.write('Canal endémico: función original del ML; media + 2 desviaciones muestrales de la misma semana y provincia, mínimo dos años observados. Para 2025–2026, referencia congelada en 2020–2024. No se imputan huecos en las series.')
+            st.write('Importancias: reducción de impureza del modelo persistido; no expresan causalidad. Métricas y matrices: manifiesto de prueba temporal, sin modificar selección o umbrales.')
+            st.json({key: quality.get(key) for key in ['fecha_inicio', 'fecha_fin', 'methods', 'contract_exceptions']})
 
 
 def main():
-    st.set_page_config(page_title='AfterRain · riesgo provincial', layout='wide')
+    st.set_page_config(page_title='AfterRain · vigilancia provincial', layout='wide', initial_sidebar_state='collapsed')
     refresh_alerts()
     render_dashboard()
 

@@ -1,7 +1,10 @@
+[client]
+toolbarMode = "viewer"
+
 [theme]
 base = "light"
 primaryColor = "#1F7A8C"
 backgroundColor = "#F5F8F8"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#10252D"
-font = "sans serif"
+font = "IBM Plex Sans"
