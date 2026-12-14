@@ -75,6 +75,9 @@
           "invalid": 0
         }
       },
+      "declared_units": {
+        "lluvia_mm": "mm/dia"
+      },
       "availability_columns": []
     },
     {
@@ -2421,6 +2424,18 @@
       ],
       "weeks": 366,
       "duplicate_keys": 0,
+      "numeric": {
+        "casos": {
+          "observed": 12292,
+          "min": 0.0,
+          "max": 689.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "casos": "casos nuevos/semana"
+      },
       "availability_columns": [
         "disponible_desde"
       ]
@@ -2494,6 +2509,18 @@
         "23",
         "24"
       ],
+      "numeric": {
+        "acumulado_casos": {
+          "observed": 1255,
+          "min": 1.0,
+          "max": 15896.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "acumulado_casos": "casos acumulados, no usar como casos nuevos"
+      },
       "availability_columns": []
     },
     {
@@ -2565,6 +2592,18 @@
         "23",
         "24"
       ],
+      "numeric": {
+        "acumulado_casos": {
+          "observed": 7377,
+          "min": 0.0,
+          "max": 355.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "acumulado_casos": "casos acumulados, no usar como casos nuevos"
+      },
       "availability_columns": []
     },
     {
@@ -2638,6 +2677,26 @@
         ]
       ],
       "weeks": 298,
+      "numeric": {
+        "casos": {
+          "observed": 6940,
+          "min": 0.0,
+          "max": 239.0,
+          "invalid": 0,
+          "non_integer": 0
+        },
+        "acumulado_casos": {
+          "observed": 8127,
+          "min": 0.0,
+          "max": 10450.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "casos": "casos nuevos/semana",
+        "acumulado_casos": "casos acumulados, no usar como casos nuevos"
+      },
       "availability_columns": [
         "disponible_desde"
       ]
@@ -2723,6 +2782,18 @@
         ]
       ],
       "weeks": 347,
+      "numeric": {
+        "casos": {
+          "observed": 7950,
+          "min": 1.0,
+          "max": 689.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "casos": "casos nuevos/semana"
+      },
       "availability_columns": []
     },
     {
@@ -2787,6 +2858,7 @@
         "23",
         "24"
       ],
+      "declared_units": {},
       "availability_columns": []
     },
     {
@@ -2840,6 +2912,7 @@
         "23",
         "24"
       ],
+      "declared_units": {},
       "availability_columns": []
     },
     {
@@ -2891,6 +2964,7 @@
         "23",
         "24"
       ],
+      "declared_units": {},
       "availability_columns": []
     },
     {
@@ -2960,6 +3034,10 @@
           "invalid": 0
         }
       },
+      "declared_units": {
+        "temperatura_media_c": "grados Celsius",
+        "humedad_media_pct": "humedad relativa, %"
+      },
       "availability_columns": []
     },
     {
@@ -3020,6 +3098,11 @@
           "max": 324.2447,
           "invalid": 0
         }
+      },
+      "declared_units": {
+        "densidad_poblacional": "habitantes/km2",
+        "poblacion": "habitantes",
+        "area_km2": "km2"
       },
       "availability_columns": []
     },
@@ -3098,6 +3181,9 @@
           "max": 14.841,
           "invalid": 0
         }
+      },
+      "declared_units": {
+        "agua_estancada_pct": "% area observada elegible (no area provincial total)"
       },
       "water_observed_below_60pct_coverage": 0,
       "water_observed_provinces": [

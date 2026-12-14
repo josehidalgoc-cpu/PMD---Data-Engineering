@@ -161,7 +161,7 @@ def render_dashboard():
                     category_orders={'nivel': ['bajo', 'medio', 'alto', 'sin datos']},
                     hover_name='provincia', hover_data={'provincia_id': False, 'score': ':.2f'},
                     mapbox_style='carto-positron', zoom=4.6, center={'lat': -1.5, 'lon': -79.4}, opacity=0.85)
-                fig.update_layout(height=390, margin=dict(l=0,r=0,t=0,b=0), legend=dict(orientation='h', y=1.02), font=dict(family='IBM Plex Sans',color='#10252D'))
+                fig.update_layout(height=330, margin=dict(l=0,r=0,t=0,b=0), legend=dict(orientation='h', y=1.02), font=dict(family='IBM Plex Sans',color='#10252D'))
                 st.plotly_chart(fig, width='stretch')
                 st.caption('Galápagos: desplaza el mapa hacia el oeste. Sin observación se muestra en gris.')
         except Exception as exc:
@@ -171,7 +171,7 @@ def render_dashboard():
         if ranked:
             table = pd.DataFrame([{'Provincia': r['provincia'], 'Score': r['probabilidad_brote'], 'Riesgo': r['nivel_riesgo'].capitalize()} for r in ranked])
             table.index = table.index + 1
-            st.dataframe(table, width='stretch', height=390, column_config={'Score': st.column_config.NumberColumn('Score',format='%.2f')})
+            st.dataframe(table, width='stretch', height=330, column_config={'Score': st.column_config.NumberColumn('Score',format='%.2f')})
             st.download_button('Descargar ranking', table.to_csv(index_label='Prioridad').encode('utf-8-sig'), f'afterrain-{disease}-{origin.replace("|","-")}.csv', 'text/csv')
         else:
             st.info('Sin scores disponibles en este corte.')
@@ -186,9 +186,12 @@ def render_dashboard():
         fig = make_subplots(specs=[[{'secondary_y': True}]])
         fig.add_trace(go.Bar(x=series.fecha_inicio_semana, y=series.lluvia_mm, name='Lluvia (mm)',marker_color='#9CCDD6'), secondary_y=False)
         fig.add_trace(go.Scatter(x=series.fecha_inicio_semana,y=series[case_col],name='Casos semanales',mode='lines',connectgaps=False,line=dict(color='#123B4A',width=2)),secondary_y=True)
-        fig.update_layout(height=280,margin=dict(l=0,r=0,t=15,b=0),paper_bgcolor='#FFFFFF',plot_bgcolor='#FFFFFF',legend=dict(orientation='h',y=1.15),font=dict(family='IBM Plex Sans',color='#10252D'))
-        fig.update_yaxes(title_text='Lluvia (mm)',secondary_y=False,showgrid=False)
-        fig.update_yaxes(title_text='Casos',secondary_y=True,gridcolor='#EDF1F1')
+        fig.update_layout(height=260,margin=dict(l=0,r=0,t=15,b=0),paper_bgcolor='#FFFFFF',plot_bgcolor='#FFFFFF',legend=dict(orientation='h',y=1.15),font=dict(family='IBM Plex Sans',color='#10252D'))
+        fig.update_yaxes(title_text='Lluvia (mm)',secondary_y=False,showgrid=False,rangemode='tozero')
+        import math
+        observed_cases = pd.to_numeric(series[case_col], errors='coerce').dropna()
+        max_cases = float(observed_cases.max()) if len(observed_cases) else 0.0
+        fig.update_yaxes(title_text='Casos',secondary_y=True,gridcolor='#EDF1F1',range=[0,max(1,max_cases)*1.12],dtick=max(1,math.ceil(max_cases/4)),tickformat=',d')
         st.plotly_chart(fig,width='stretch')
         st.caption('52 semanas hasta el origen seleccionado. Los huecos son datos desconocidos; cero indica observación confirmada.')
     except Exception as exc:

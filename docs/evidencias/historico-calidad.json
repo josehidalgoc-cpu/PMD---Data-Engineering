@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "fecha_corte": "2026-12-05",
+  "fecha_inicio": "2019-12-29",
+  "fecha_fin": "2026-12-05",
+  "row_count": 8688,
+  "null_counts": {
+    "provincia_id": 0,
+    "provincia": 0,
+    "anio": 0,
+    "semana_epidemiologica": 0,
+    "fecha_inicio_semana": 0,
+    "fecha_fin_semana": 0,
+    "casos_dengue": 2367,
+    "casos_leptospirosis": 2686,
+    "lluvia_mm": 120,
+    "temperatura_media_c": 0,
+    "humedad_media_pct": 0,
+    "agua_estancada_pct": 1310,
+    "densidad_poblacional": 0,
+    "fecha_corte": 0,
+    "casos_dengue_disponible_desde": 8688,
+    "casos_leptospirosis_disponible_desde": 8688,
+    "clima_disponible_desde": 8688
+  },
+  "faltantes_por_provincia": {
+    "01": {
+      "casos_dengue": 168,
+      "casos_leptospirosis": 107,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 81,
+      "densidad_poblacional": 0
+    },
+    "05": {
+      "casos_dengue": 66,
+      "casos_leptospirosis": 112,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 57,
+      "densidad_poblacional": 0
+    },
+    "06": {
+      "casos_dengue": 211,
+      "casos_leptospirosis": 107,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 36,
+      "densidad_poblacional": 0
+    },
+    "07": {
+      "casos_dengue": 22,
+      "casos_leptospirosis": 113,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 90,
+      "densidad_poblacional": 0
+    },
+    "08": {
+      "casos_dengue": 10,
+      "casos_leptospirosis": 116,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 59,
+      "densidad_poblacional": 0
+    },
+    "14": {
+      "casos_dengue": 19,
+      "casos_leptospirosis": 111,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 54,
+      "densidad_poblacional": 0
+    },
+    "16": {
+      "casos_dengue": 10,
+      "casos_leptospirosis": 109,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 55,
+      "densidad_poblacional": 0
+    },
+    "21": {
+      "casos_dengue": 31,
+      "casos_leptospirosis": 116,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 58,
+      "densidad_poblacional": 0
+    },
+    "09": {
+      "casos_dengue": 8,
+      "casos_leptospirosis": 118,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 57,
+      "densidad_poblacional": 0
+    },
+    "12": {
+      "casos_dengue": 9,
+      "casos_leptospirosis": 115,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 57,
+      "densidad_poblacional": 0
+    },
+    "20": {
+      "casos_dengue": 238,
+      "casos_leptospirosis": 107,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 92,
+      "densidad_poblacional": 0
+    },
+    "03": {
+      "casos_dengue": 84,
+      "casos_leptospirosis": 109,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 16,
+      "densidad_poblacional": 0
+    },
+    "10": {
+      "casos_dengue": 266,
+      "casos_leptospirosis": 109,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 4,
+      "densidad_poblacional": 0
+    },
+    "11": {
+      "casos_dengue": 100,
+      "casos_leptospirosis": 115,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 46,
+      "densidad_poblacional": 0
+    },
+    "24": {
+      "casos_dengue": 105,
+      "casos_leptospirosis": 115,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 69,
+      "densidad_poblacional": 0
+    },
+    "04": {
+      "casos_dengue": 317,
+      "casos_leptospirosis": 107,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 56,
+      "densidad_poblacional": 0
+    },
+    "18": {
+      "casos_dengue": 342,
+      "casos_leptospirosis": 109,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 14,
+      "densidad_poblacional": 0
+    },
+    "19": {
+      "casos_dengue": 56,
+      "casos_leptospirosis": 113,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 54,
+      "densidad_poblacional": 0
+    },
+    "22": {
+      "casos_dengue": 12,
+      "casos_leptospirosis": 113,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 118,
+      "densidad_poblacional": 0
+    },
+    "17": {
+      "casos_dengue": 80,
+      "casos_leptospirosis": 114,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 10,
+      "densidad_poblacional": 0
+    },
+    "02": {
+      "casos_dengue": 162,
+      "casos_leptospirosis": 109,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 57,
+      "densidad_poblacional": 0
+    },
+    "13": {
+      "casos_dengue": 8,
+      "casos_leptospirosis": 113,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 57,
+      "densidad_poblacional": 0
+    },
+    "15": {
+      "casos_dengue": 15,
+      "casos_leptospirosis": 117,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 56,
+      "densidad_poblacional": 0
+    },
+    "23": {
+      "casos_dengue": 28,
+      "casos_leptospirosis": 112,
+      "lluvia_mm": 5,
+      "temperatura_media_c": 0,
+      "humedad_media_pct": 0,
+      "agua_estancada_pct": 57,
+      "densidad_poblacional": 0
+    }
+  },
+  "semanas_sin_ningun_dato_de_casos": [
+    "2020-01",
+    "2020-02",
+    "2020-25",
+    "2020-26",
+    "2020-28",
+    "2020-29"
+  ],
+  "validacion": {
+    "row_count": 8688,
+    "duplicados": 0,
+    "semanas_con_filas_distintas_de_24": 0,
+    "casos_negativos": 0,
+    "lluvia_negativa": 0,
+    "densidad_negativa": 0,
+    "humedad_fuera_rango": 0,
+    "agua_fuera_rango": 0,
+    "semana_fuera_1_53": 0,
+    "fin_futuro": 0,
+    "nan_o_inf": 0,
+    "ok": true
+  },
+  "mock": false,
+  "source_commit": "a08ba63",
+  "missing_sources": [],
+  "complete_inputs": true,
+  "as_of_operational": false,
+  "dataset_sha256": "0ba66f26d054e341ac9ad914fd95104732b8b5deb2d8edbdb1adf32690aa17f9",
+  "data_version": "0ba66f26d054-bd60344f",
+  "historical_path": "/processed/historico-semanal-versiones/0ba66f26d054-bd60344f",
+  "model_version": "real-a08ba63-0ba66f26d054-bd60344f-d49d2b95",
+  "contract_exceptions": [
+    "Sentinel-1: porcentaje sobre area observada elegible, no sobre area provincial total; variable experimental explicitamente denominada agua_estancada_area_elegible_pct_t"
+  ],
+  "availability_policy": "Null UTC availability retained; contemporaneous weekly climate/SAR only in retrospective experiments; as_of masks unknown or future availability.",
+  "methods": {
+    "cases": "MSP upstream extractors; calibrated vector charts and reconciled cumulative differences only",
+    "rain": "CHIRPS repository CSV; sum only complete 7-day epi weeks, spatial method gee_media_celdas_en_poligono",
+    "population": "repository INEC2022 transcription / provided area, constant reference density; publication time unknown",
+    "openmeteo": "repository ERA5; one capital point per province; mean only with >=5 valid daily values; degrees C and relative humidity percent",
+    "sentinel1": "repository SAR; VH+VV, VH<-16dB, VV<-15dB, change<=-3dB vs prior 365 days; slope<5deg, HAND<=15m, permanent-water mask; 250m; >=60pct valid coverage; denominator eligible observed area; JRC v1.4 permanent-water reference not historical as-of"
+  },
+  "coverage_by_year": [
+    {
+      "anio": 2020,
+      "rows": 1272,
+      "casos_dengue": 980,
+      "casos_leptospirosis": 850,
+      "lluvia_mm": 1272,
+      "temperatura_media_c": 1272,
+      "humedad_media_pct": 1272,
+      "agua_estancada_pct": 1115,
+      "densidad_poblacional": 1272
+    },
+    {
+      "anio": 2021,
+      "rows": 1248,
+      "casos_dengue": 717,
+      "casos_leptospirosis": 800,
+      "lluvia_mm": 1248,
+      "temperatura_media_c": 1248,
+      "humedad_media_pct": 1248,
+      "agua_estancada_pct": 1111,
+      "densidad_poblacional": 1248
+    },
+    {
+      "anio": 2022,
+      "rows": 1248,
+      "casos_dengue": 766,
+      "casos_leptospirosis": 620,
+      "lluvia_mm": 1248,
+      "temperatura_media_c": 1248,
+      "humedad_media_pct": 1248,
+      "agua_estancada_pct": 895,
+      "densidad_poblacional": 1248
+    },
+    {
+      "anio": 2023,
+      "rows": 1248,
+      "casos_dengue": 855,
+      "casos_leptospirosis": 810,
+      "lluvia_mm": 1248,
+      "temperatura_media_c": 1248,
+      "humedad_media_pct": 1248,
+      "agua_estancada_pct": 978,
+      "densidad_poblacional": 1248
+    },
+    {
+      "anio": 2024,
+      "rows": 1248,
+      "casos_dengue": 1027,
+      "casos_leptospirosis": 848,
+      "lluvia_mm": 1248,
+      "temperatura_media_c": 1248,
+      "humedad_media_pct": 1248,
+      "agua_estancada_pct": 962,
+      "densidad_poblacional": 1248
+    },
+    {
+      "anio": 2025,
+      "rows": 1272,
+      "casos_dengue": 1020,
+      "casos_leptospirosis": 1024,
+      "lluvia_mm": 1272,
+      "temperatura_media_c": 1272,
+      "humedad_media_pct": 1272,
+      "agua_estancada_pct": 1185,
+      "densidad_poblacional": 1272
+    },
+    {
+      "anio": 2026,
+      "rows": 1152,
+      "casos_dengue": 956,
+      "casos_leptospirosis": 1050,
+      "lluvia_mm": 1032,
+      "temperatura_media_c": 1152,
+      "humedad_media_pct": 1152,
+      "agua_estancada_pct": 1132,
+      "densidad_poblacional": 1152
+    }
+  ]
+}

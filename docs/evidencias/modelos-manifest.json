@@ -1,0 +1,711 @@
+{
+  "mock": false,
+  "model_version": "real-a08ba63-0ba66f26d054-bd60344f-d49d2b95",
+  "code_revision": "working-tree-uncommitted",
+  "code_sha256": "179a5494a747b035634b7c46ed5ab166865df4366627125fd37df2921d2eaff5",
+  "runtime": {
+    "python": "3.10.12",
+    "spark": "3.5.3",
+    "java": "17.0.12"
+  },
+  "trained_at_utc": "2026-12-14T15:15:42.172729+00:00",
+  "source": "hdfs://namenode:9000/processed/historico-semanal-versiones/0ba66f26d054-bd60344f",
+  "calendar": "/app/outputs/real/calendar.json",
+  "mode": "retrospectivo",
+  "feature_columns": [
+    "lluvia_t_menos_1",
+    "lluvia_t_menos_2",
+    "lluvia_t_menos_3",
+    "lluvia_t_menos_4",
+    "lluvia_suma_t_menos_1_a_4",
+    "casos_dengue_t_menos_1",
+    "casos_dengue_t_menos_2",
+    "casos_dengue_t_menos_3",
+    "casos_dengue_t_menos_4",
+    "casos_leptospirosis_t_menos_1",
+    "casos_leptospirosis_t_menos_2",
+    "casos_leptospirosis_t_menos_3",
+    "casos_leptospirosis_t_menos_4",
+    "temperatura_media_c_t",
+    "humedad_media_pct_t",
+    "agua_estancada_area_elegible_pct_t",
+    "densidad_poblacional_t"
+  ],
+  "missing_policy": "imputación mediana ajustada dentro de Pipeline por corte; columnas totalmente nulas excluidas; nulos no son cero",
+  "validation": "objetivo 2024; entrenamiento objetivo <=2023; purga de etiquetas que alcanzan el primer origen de validacion; validacion no aleatoria; misma purga antes de test 2025",
+  "test": "objetivo 2025-2026; separado de selección; datos real; snapshot retrospectivo",
+  "thresholds": {
+    "bajo_max": 0.3,
+    "medio_max": 0.7,
+    "source": "provisionales del contrato, no calibrados"
+  },
+  "selection_rule": "max recall con precision >=0.20 y tasa positiva <0.95; desempate F1 y AUC; si ninguno elegible, recall/F1/AUC",
+  "results": [
+    {
+      "disease": "dengue",
+      "horizon": 2,
+      "algorithm": "RandomForest",
+      "validation": {
+        "n": 886,
+        "positivos": 504,
+        "negativos": 382,
+        "precision": 0.6699507389162561,
+        "recall": 0.2698412698412698,
+        "f1": 0.3847241867043847,
+        "roc_auc": 0.624992208925455,
+        "matriz_confusion": {
+          "tn": 315,
+          "fp": 67,
+          "fn": 368,
+          "tp": 136
+        },
+        "tasa_prediccion_positiva": 0.2291196388261851
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "dengue",
+      "horizon": 2,
+      "algorithm": "GBT",
+      "validation": {
+        "n": 886,
+        "positivos": 504,
+        "negativos": 382,
+        "precision": 0.7465437788018433,
+        "recall": 0.32142857142857145,
+        "f1": 0.44937586685159503,
+        "roc_auc": 0.6519207595778276,
+        "matriz_confusion": {
+          "tn": 327,
+          "fp": 55,
+          "fn": 342,
+          "tp": 162
+        },
+        "tasa_prediccion_positiva": 0.24492099322799096
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "dengue",
+      "horizon": 2,
+      "algorithm_seleccionado": "GBT",
+      "test_2025_2026": {
+        "n": 1846,
+        "positivos": 310,
+        "negativos": 1536,
+        "precision": 0.26833073322932915,
+        "recall": 0.5548387096774193,
+        "f1": 0.3617245005257623,
+        "roc_auc": 0.6347257224462366,
+        "matriz_confusion": {
+          "tn": 1067,
+          "fp": 469,
+          "fn": 138,
+          "tp": 172
+        },
+        "tasa_prediccion_positiva": 0.34723726977248104
+      },
+      "status_test": "ok",
+      "persistencia": "guardada; recarga independiente pendiente"
+    },
+    {
+      "disease": "dengue",
+      "horizon": 3,
+      "algorithm": "RandomForest",
+      "validation": {
+        "n": 886,
+        "positivos": 504,
+        "negativos": 382,
+        "precision": 0.6888888888888889,
+        "recall": 0.12301587301587301,
+        "f1": 0.20875420875420875,
+        "roc_auc": 0.5711532867946479,
+        "matriz_confusion": {
+          "tn": 354,
+          "fp": 28,
+          "fn": 442,
+          "tp": 62
+        },
+        "tasa_prediccion_positiva": 0.10158013544018059
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "dengue",
+      "horizon": 3,
+      "algorithm": "GBT",
+      "validation": {
+        "n": 886,
+        "positivos": 504,
+        "negativos": 382,
+        "precision": 0.7072072072072072,
+        "recall": 0.3115079365079365,
+        "f1": 0.43250688705234164,
+        "roc_auc": 0.6273529045125904,
+        "matriz_confusion": {
+          "tn": 317,
+          "fp": 65,
+          "fn": 347,
+          "tp": 157
+        },
+        "tasa_prediccion_positiva": 0.2505643340857788
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "dengue",
+      "horizon": 3,
+      "algorithm_seleccionado": "GBT",
+      "test_2025_2026": {
+        "n": 1846,
+        "positivos": 310,
+        "negativos": 1536,
+        "precision": 0.2851919561243144,
+        "recall": 0.5032258064516129,
+        "f1": 0.36406067677946324,
+        "roc_auc": 0.6156428511424734,
+        "matriz_confusion": {
+          "tn": 1145,
+          "fp": 391,
+          "fn": 154,
+          "tp": 156
+        },
+        "tasa_prediccion_positiva": 0.2963163596966414
+      },
+      "status_test": "ok",
+      "persistencia": "guardada; recarga independiente pendiente"
+    },
+    {
+      "disease": "dengue",
+      "horizon": 4,
+      "algorithm": "RandomForest",
+      "validation": {
+        "n": 886,
+        "positivos": 504,
+        "negativos": 382,
+        "precision": 0.6814814814814815,
+        "recall": 0.18253968253968253,
+        "f1": 0.28794992175273865,
+        "roc_auc": 0.5824918972824732,
+        "matriz_confusion": {
+          "tn": 339,
+          "fp": 43,
+          "fn": 412,
+          "tp": 92
+        },
+        "tasa_prediccion_positiva": 0.1523702031602709
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "dengue",
+      "horizon": 4,
+      "algorithm": "GBT",
+      "validation": {
+        "n": 886,
+        "positivos": 504,
+        "negativos": 382,
+        "precision": 0.6613756613756614,
+        "recall": 0.24801587301587302,
+        "f1": 0.36075036075036077,
+        "roc_auc": 0.5925657566691598,
+        "matriz_confusion": {
+          "tn": 318,
+          "fp": 64,
+          "fn": 379,
+          "tp": 125
+        },
+        "tasa_prediccion_positiva": 0.21331828442437922
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "dengue",
+      "horizon": 4,
+      "algorithm_seleccionado": "GBT",
+      "test_2025_2026": {
+        "n": 1846,
+        "positivos": 310,
+        "negativos": 1536,
+        "precision": 0.24031007751937986,
+        "recall": 0.5,
+        "f1": 0.32460732984293195,
+        "roc_auc": 0.6215263776881721,
+        "matriz_confusion": {
+          "tn": 1046,
+          "fp": 490,
+          "fn": 155,
+          "tp": 155
+        },
+        "tasa_prediccion_positiva": 0.3494041170097508
+      },
+      "status_test": "ok",
+      "persistencia": "guardada; recarga independiente pendiente"
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 2,
+      "algorithm": "RandomForest",
+      "validation": {
+        "n": 733,
+        "positivos": 122,
+        "negativos": 611,
+        "precision": 0.4098360655737705,
+        "recall": 0.20491803278688525,
+        "f1": 0.273224043715847,
+        "roc_auc": 0.7416892490139788,
+        "matriz_confusion": {
+          "tn": 575,
+          "fp": 36,
+          "fn": 97,
+          "tp": 25
+        },
+        "tasa_prediccion_positiva": 0.08321964529331514
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 2,
+      "algorithm": "GBT",
+      "validation": {
+        "n": 733,
+        "positivos": 122,
+        "negativos": 611,
+        "precision": 0.41964285714285715,
+        "recall": 0.38524590163934425,
+        "f1": 0.4017094017094017,
+        "roc_auc": 0.7250878699256793,
+        "matriz_confusion": {
+          "tn": 546,
+          "fp": 65,
+          "fn": 75,
+          "tp": 47
+        },
+        "tasa_prediccion_positiva": 0.15279672578444747
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 2,
+      "algorithm_seleccionado": "GBT",
+      "test_2025_2026": {
+        "n": 1946,
+        "positivos": 445,
+        "negativos": 1501,
+        "precision": 0.4540540540540541,
+        "recall": 0.18876404494382024,
+        "f1": 0.26666666666666666,
+        "roc_auc": 0.6957084789915338,
+        "matriz_confusion": {
+          "tn": 1400,
+          "fp": 101,
+          "fn": 361,
+          "tp": 84
+        },
+        "tasa_prediccion_positiva": 0.09506680369989723
+      },
+      "status_test": "ok",
+      "persistencia": "guardada; recarga independiente pendiente"
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 3,
+      "algorithm": "RandomForest",
+      "validation": {
+        "n": 733,
+        "positivos": 122,
+        "negativos": 611,
+        "precision": 0.4657534246575342,
+        "recall": 0.2786885245901639,
+        "f1": 0.34871794871794864,
+        "roc_auc": 0.755386225215315,
+        "matriz_confusion": {
+          "tn": 572,
+          "fp": 39,
+          "fn": 88,
+          "tp": 34
+        },
+        "tasa_prediccion_positiva": 0.09959072305593451
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 3,
+      "algorithm": "GBT",
+      "validation": {
+        "n": 733,
+        "positivos": 122,
+        "negativos": 611,
+        "precision": 0.39655172413793105,
+        "recall": 0.3770491803278688,
+        "f1": 0.38655462184873945,
+        "roc_auc": 0.7027782994821712,
+        "matriz_confusion": {
+          "tn": 541,
+          "fp": 70,
+          "fn": 76,
+          "tp": 46
+        },
+        "tasa_prediccion_positiva": 0.1582537517053206
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 3,
+      "algorithm_seleccionado": "GBT",
+      "test_2025_2026": {
+        "n": 1946,
+        "positivos": 445,
+        "negativos": 1501,
+        "precision": 0.3883495145631068,
+        "recall": 0.1797752808988764,
+        "f1": 0.24577572964669736,
+        "roc_auc": 0.6875730786217428,
+        "matriz_confusion": {
+          "tn": 1375,
+          "fp": 126,
+          "fn": 365,
+          "tp": 80
+        },
+        "tasa_prediccion_positiva": 0.10585817060637205
+      },
+      "status_test": "ok",
+      "persistencia": "guardada; recarga independiente pendiente"
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 4,
+      "algorithm": "RandomForest",
+      "validation": {
+        "n": 733,
+        "positivos": 122,
+        "negativos": 611,
+        "precision": 0.40298507462686567,
+        "recall": 0.22131147540983606,
+        "f1": 0.28571428571428575,
+        "roc_auc": 0.7528909876311339,
+        "matriz_confusion": {
+          "tn": 571,
+          "fp": 40,
+          "fn": 95,
+          "tp": 27
+        },
+        "tasa_prediccion_positiva": 0.09140518417462483
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 4,
+      "algorithm": "GBT",
+      "validation": {
+        "n": 733,
+        "positivos": 122,
+        "negativos": 611,
+        "precision": 0.36507936507936506,
+        "recall": 0.3770491803278688,
+        "f1": 0.3709677419354839,
+        "roc_auc": 0.662861205763194,
+        "matriz_confusion": {
+          "tn": 531,
+          "fp": 80,
+          "fn": 76,
+          "tp": 46
+        },
+        "tasa_prediccion_positiva": 0.17189631650750342
+      },
+      "selection_eligible": true,
+      "status": "ok"
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 4,
+      "algorithm_seleccionado": "GBT",
+      "test_2025_2026": {
+        "n": 1946,
+        "positivos": 445,
+        "negativos": 1501,
+        "precision": 0.46,
+        "recall": 0.20674157303370785,
+        "f1": 0.28527131782945736,
+        "roc_auc": 0.6999595775101244,
+        "matriz_confusion": {
+          "tn": 1393,
+          "fp": 108,
+          "fn": 353,
+          "tp": 92
+        },
+        "tasa_prediccion_positiva": 0.10277492291880781
+      },
+      "status_test": "ok",
+      "persistencia": "guardada; recarga independiente pendiente"
+    }
+  ],
+  "selected": {
+    "dengue/h=2": {
+      "algorithm": "GBT",
+      "path": "hdfs://namenode:9000/models/real-a08ba63-0ba66f26d054-bd60344f-d49d2b95/dengue/h=2",
+      "test": {
+        "n": 1846,
+        "positivos": 310,
+        "negativos": 1536,
+        "precision": 0.26833073322932915,
+        "recall": 0.5548387096774193,
+        "f1": 0.3617245005257623,
+        "roc_auc": 0.6347257224462366,
+        "matriz_confusion": {
+          "tn": 1067,
+          "fp": 469,
+          "fn": 138,
+          "tp": 172
+        },
+        "tasa_prediccion_positiva": 0.34723726977248104
+      },
+      "used_features": [
+        "lluvia_t_menos_1",
+        "lluvia_t_menos_2",
+        "lluvia_t_menos_3",
+        "lluvia_t_menos_4",
+        "lluvia_suma_t_menos_1_a_4",
+        "casos_dengue_t_menos_1",
+        "casos_dengue_t_menos_2",
+        "casos_dengue_t_menos_3",
+        "casos_dengue_t_menos_4",
+        "casos_leptospirosis_t_menos_1",
+        "casos_leptospirosis_t_menos_2",
+        "casos_leptospirosis_t_menos_3",
+        "casos_leptospirosis_t_menos_4",
+        "temperatura_media_c_t",
+        "humedad_media_pct_t",
+        "agua_estancada_area_elegible_pct_t",
+        "densidad_poblacional_t"
+      ],
+      "excluded_all_null": []
+    },
+    "dengue/h=3": {
+      "algorithm": "GBT",
+      "path": "hdfs://namenode:9000/models/real-a08ba63-0ba66f26d054-bd60344f-d49d2b95/dengue/h=3",
+      "test": {
+        "n": 1846,
+        "positivos": 310,
+        "negativos": 1536,
+        "precision": 0.2851919561243144,
+        "recall": 0.5032258064516129,
+        "f1": 0.36406067677946324,
+        "roc_auc": 0.6156428511424734,
+        "matriz_confusion": {
+          "tn": 1145,
+          "fp": 391,
+          "fn": 154,
+          "tp": 156
+        },
+        "tasa_prediccion_positiva": 0.2963163596966414
+      },
+      "used_features": [
+        "lluvia_t_menos_1",
+        "lluvia_t_menos_2",
+        "lluvia_t_menos_3",
+        "lluvia_t_menos_4",
+        "lluvia_suma_t_menos_1_a_4",
+        "casos_dengue_t_menos_1",
+        "casos_dengue_t_menos_2",
+        "casos_dengue_t_menos_3",
+        "casos_dengue_t_menos_4",
+        "casos_leptospirosis_t_menos_1",
+        "casos_leptospirosis_t_menos_2",
+        "casos_leptospirosis_t_menos_3",
+        "casos_leptospirosis_t_menos_4",
+        "temperatura_media_c_t",
+        "humedad_media_pct_t",
+        "agua_estancada_area_elegible_pct_t",
+        "densidad_poblacional_t"
+      ],
+      "excluded_all_null": []
+    },
+    "dengue/h=4": {
+      "algorithm": "GBT",
+      "path": "hdfs://namenode:9000/models/real-a08ba63-0ba66f26d054-bd60344f-d49d2b95/dengue/h=4",
+      "test": {
+        "n": 1846,
+        "positivos": 310,
+        "negativos": 1536,
+        "precision": 0.24031007751937986,
+        "recall": 0.5,
+        "f1": 0.32460732984293195,
+        "roc_auc": 0.6215263776881721,
+        "matriz_confusion": {
+          "tn": 1046,
+          "fp": 490,
+          "fn": 155,
+          "tp": 155
+        },
+        "tasa_prediccion_positiva": 0.3494041170097508
+      },
+      "used_features": [
+        "lluvia_t_menos_1",
+        "lluvia_t_menos_2",
+        "lluvia_t_menos_3",
+        "lluvia_t_menos_4",
+        "lluvia_suma_t_menos_1_a_4",
+        "casos_dengue_t_menos_1",
+        "casos_dengue_t_menos_2",
+        "casos_dengue_t_menos_3",
+        "casos_dengue_t_menos_4",
+        "casos_leptospirosis_t_menos_1",
+        "casos_leptospirosis_t_menos_2",
+        "casos_leptospirosis_t_menos_3",
+        "casos_leptospirosis_t_menos_4",
+        "temperatura_media_c_t",
+        "humedad_media_pct_t",
+        "agua_estancada_area_elegible_pct_t",
+        "densidad_poblacional_t"
+      ],
+      "excluded_all_null": []
+    },
+    "leptospirosis/h=2": {
+      "algorithm": "GBT",
+      "path": "hdfs://namenode:9000/models/real-a08ba63-0ba66f26d054-bd60344f-d49d2b95/leptospirosis/h=2",
+      "test": {
+        "n": 1946,
+        "positivos": 445,
+        "negativos": 1501,
+        "precision": 0.4540540540540541,
+        "recall": 0.18876404494382024,
+        "f1": 0.26666666666666666,
+        "roc_auc": 0.6957084789915338,
+        "matriz_confusion": {
+          "tn": 1400,
+          "fp": 101,
+          "fn": 361,
+          "tp": 84
+        },
+        "tasa_prediccion_positiva": 0.09506680369989723
+      },
+      "used_features": [
+        "lluvia_t_menos_1",
+        "lluvia_t_menos_2",
+        "lluvia_t_menos_3",
+        "lluvia_t_menos_4",
+        "lluvia_suma_t_menos_1_a_4",
+        "casos_dengue_t_menos_1",
+        "casos_dengue_t_menos_2",
+        "casos_dengue_t_menos_3",
+        "casos_dengue_t_menos_4",
+        "casos_leptospirosis_t_menos_1",
+        "casos_leptospirosis_t_menos_2",
+        "casos_leptospirosis_t_menos_3",
+        "casos_leptospirosis_t_menos_4",
+        "temperatura_media_c_t",
+        "humedad_media_pct_t",
+        "agua_estancada_area_elegible_pct_t",
+        "densidad_poblacional_t"
+      ],
+      "excluded_all_null": []
+    },
+    "leptospirosis/h=3": {
+      "algorithm": "GBT",
+      "path": "hdfs://namenode:9000/models/real-a08ba63-0ba66f26d054-bd60344f-d49d2b95/leptospirosis/h=3",
+      "test": {
+        "n": 1946,
+        "positivos": 445,
+        "negativos": 1501,
+        "precision": 0.3883495145631068,
+        "recall": 0.1797752808988764,
+        "f1": 0.24577572964669736,
+        "roc_auc": 0.6875730786217428,
+        "matriz_confusion": {
+          "tn": 1375,
+          "fp": 126,
+          "fn": 365,
+          "tp": 80
+        },
+        "tasa_prediccion_positiva": 0.10585817060637205
+      },
+      "used_features": [
+        "lluvia_t_menos_1",
+        "lluvia_t_menos_2",
+        "lluvia_t_menos_3",
+        "lluvia_t_menos_4",
+        "lluvia_suma_t_menos_1_a_4",
+        "casos_dengue_t_menos_1",
+        "casos_dengue_t_menos_2",
+        "casos_dengue_t_menos_3",
+        "casos_dengue_t_menos_4",
+        "casos_leptospirosis_t_menos_1",
+        "casos_leptospirosis_t_menos_2",
+        "casos_leptospirosis_t_menos_3",
+        "casos_leptospirosis_t_menos_4",
+        "temperatura_media_c_t",
+        "humedad_media_pct_t",
+        "agua_estancada_area_elegible_pct_t",
+        "densidad_poblacional_t"
+      ],
+      "excluded_all_null": []
+    },
+    "leptospirosis/h=4": {
+      "algorithm": "GBT",
+      "path": "hdfs://namenode:9000/models/real-a08ba63-0ba66f26d054-bd60344f-d49d2b95/leptospirosis/h=4",
+      "test": {
+        "n": 1946,
+        "positivos": 445,
+        "negativos": 1501,
+        "precision": 0.46,
+        "recall": 0.20674157303370785,
+        "f1": 0.28527131782945736,
+        "roc_auc": 0.6999595775101244,
+        "matriz_confusion": {
+          "tn": 1393,
+          "fp": 108,
+          "fn": 353,
+          "tp": 92
+        },
+        "tasa_prediccion_positiva": 0.10277492291880781
+      },
+      "used_features": [
+        "lluvia_t_menos_1",
+        "lluvia_t_menos_2",
+        "lluvia_t_menos_3",
+        "lluvia_t_menos_4",
+        "lluvia_suma_t_menos_1_a_4",
+        "casos_dengue_t_menos_1",
+        "casos_dengue_t_menos_2",
+        "casos_dengue_t_menos_3",
+        "casos_dengue_t_menos_4",
+        "casos_leptospirosis_t_menos_1",
+        "casos_leptospirosis_t_menos_2",
+        "casos_leptospirosis_t_menos_3",
+        "casos_leptospirosis_t_menos_4",
+        "temperatura_media_c_t",
+        "humedad_media_pct_t",
+        "agua_estancada_area_elegible_pct_t",
+        "densidad_poblacional_t"
+      ],
+      "excluded_all_null": []
+    }
+  },
+  "complete_inputs": true,
+  "missing_sources": [],
+  "source_commit": "a08ba63",
+  "dataset_sha256": "0ba66f26d054e341ac9ad914fd95104732b8b5deb2d8edbdb1adf32690aa17f9",
+  "data_version": "0ba66f26d054-bd60344f",
+  "contract_exceptions": [
+    "Sentinel-1: porcentaje sobre area observada elegible, no sobre area provincial total; variable experimental explicitamente denominada agua_estancada_area_elegible_pct_t"
+  ],
+  "availability_policy": "Null UTC availability retained; contemporaneous weekly climate/SAR only in retrospective experiments; as_of masks unknown or future availability.",
+  "scope": "real retrospective partial-input evaluation; not operational as-of"
+}

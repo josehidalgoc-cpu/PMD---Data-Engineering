@@ -44,13 +44,21 @@ def inventory(root=ROOT):
                 record['duplicate_keys'] = len(rows) - len({tuple(r[k] for k in key) for r in rows})
             for column, lower, upper in [('temperatura_media_c', -90, 65), ('humedad_media_pct', 0, 100),
                                           ('agua_estancada_pct', 0, 100), ('lluvia_mm', 0, float('inf')),
-                                          ('densidad_poblacional', 0, float('inf'))]:
+                                          ('densidad_poblacional', 0, float('inf')),
+                                          ('casos', 0, float('inf')), ('acumulado_casos', 0, float('inf'))]:
                 if column not in columns:
                     continue
                 vals = [float(r[column]) for r in rows if r[column] not in ('', None)]
                 record.setdefault('numeric', {})[column] = {
                     'observed': len(vals), 'min': min(vals) if vals else None, 'max': max(vals) if vals else None,
                     'invalid': sum(not math.isfinite(v) or not lower <= v <= upper for v in vals)}
+                if column in ('casos', 'acumulado_casos'):
+                    record['numeric'][column]['non_integer'] = sum(math.isfinite(v) and not v.is_integer() for v in vals)
+            units = {'casos':'casos nuevos/semana', 'acumulado_casos':'casos acumulados, no usar como casos nuevos',
+                     'temperatura_media_c':'grados Celsius', 'humedad_media_pct':'humedad relativa, %',
+                     'lluvia_mm':'mm/dia', 'agua_estancada_pct':'% area observada elegible (no area provincial total)',
+                     'densidad_poblacional':'habitantes/km2', 'poblacion':'habitantes', 'area_km2':'km2'}
+            record['declared_units'] = {k:v for k,v in units.items() if k in columns}
             if 'cobertura_valida_pct' in columns:
                 valid = [r for r in rows if r.get('agua_estancada_pct')]
                 record['water_observed_below_60pct_coverage'] = sum(float(r['cobertura_valida_pct']) < 60 for r in valid)

@@ -1,0 +1,13 @@
+{
+  "mode": "real",
+  "models_loaded": [
+    "dengue/h=2",
+    "dengue/h=3",
+    "dengue/h=4",
+    "leptospirosis/h=2",
+    "leptospirosis/h=3",
+    "leptospirosis/h=4"
+  ],
+  "persistence_verified": true,
+  "verified_at": "2026-12-14T15:16:11.817776+00:00"
+}

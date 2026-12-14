@@ -1,0 +1,48 @@
+{
+  "mode": "real",
+  "model_version": "real-a08ba63-0ba66f26d054-bd60344f-d49d2b95",
+  "alerts": 288,
+  "kafka_confirmed": true,
+  "state": {
+    "events": 96,
+    "current": 96,
+    "rejects": 0,
+    "outbox": 288,
+    "unpublished": 0
+  },
+  "historical_rows": 8688,
+  "geo_provinces": 24,
+  "filters": [
+    {
+      "disease": "dengue",
+      "horizon": 2,
+      "ranking_rows": 24
+    },
+    {
+      "disease": "dengue",
+      "horizon": 3,
+      "ranking_rows": 24
+    },
+    {
+      "disease": "dengue",
+      "horizon": 4,
+      "ranking_rows": 24
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 2,
+      "ranking_rows": 24
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 3,
+      "ranking_rows": 24
+    },
+    {
+      "disease": "leptospirosis",
+      "horizon": 4,
+      "ranking_rows": 24
+    }
+  ],
+  "alerts_sha256": "5951a26ea343633a662a7561111aba48762caffa1a10abc29da4e4ab7bcfbdcb"
+}
