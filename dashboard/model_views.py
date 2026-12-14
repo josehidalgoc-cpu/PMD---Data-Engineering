@@ -34,12 +34,12 @@ def evaluation_table(manifest):
     return pd.DataFrame(rows)
 
 
-def styled(fig, height=350):
-    fig.update_layout(height=height, margin=dict(l=10, r=10, t=35, b=10),
+def styled(fig, height=360):
+    fig.update_layout(height=height, margin=dict(l=12, r=12, t=36, b=12),
                       paper_bgcolor='white', plot_bgcolor='white',
                       font=dict(family='IBM Plex Sans', size=13, color=INK),
                       hoverlabel=dict(bgcolor='white',font=dict(family='IBM Plex Sans',size=13),bordercolor='#D9DEE0'),
-                      legend=dict(orientation='h',y=1.08,font=dict(size=12)),
+                      legend=dict(orientation='h',y=1.1,font=dict(size=12)),
                       xaxis=dict(showgrid=False,zeroline=False,tickfont=dict(size=12)),
                       yaxis=dict(gridcolor='#EDF1F1',zeroline=False,tickfont=dict(size=12),nticks=5))
     return fig
@@ -53,7 +53,7 @@ def confusion_figure(metrics):
         hovertemplate='Observado: %{y}<br>Predicción: %{x}<br>N: %{z}<extra></extra>'))
     fig.update_xaxes(title='Predicción del modelo')
     fig.update_yaxes(title='Etiqueta observada', autorange='reversed')
-    return styled(fig, 425)
+    return styled(fig, 380)
 
 
 def feature_label(name):
@@ -100,7 +100,7 @@ def channel_figure(series, disease):
         connectgaps=False, line=dict(color=INK, width=2)))
     fig.update_yaxes(title='Casos semanales', rangemode='tozero', tickformat=',d')
     fig.update_layout(legend=dict(orientation='h', y=1.15))
-    return styled(fig, 320)
+    return styled(fig, 340)
 
 
 def heatmap_table(rows, run, version, disease, horizon, origin):
@@ -134,10 +134,11 @@ def render_evaluation(st, manifest, analytics, disease, horizon):
         st.caption(f"{selected['algorithm']} · Prueba 2025–2026 · N = {metrics['n']:,}")
     left, right = st.columns([1, 1.4], gap='large')
     with left:
-        cols = st.columns(3)
-        for col, (label, key) in zip(cols, [('Recall', 'recall'), ('F1', 'f1'), ('AUC ROC', 'roc_auc')]):
-            value = (metrics or {}).get(key)
-            col.metric(label, f'{value:.3f}' if value is not None else '—')
+        with st.container(key='model-metrics'):
+            cols = st.columns(3)
+            for col, (label, key) in zip(cols, [('Recall', 'recall'), ('F1', 'f1'), ('AUC ROC', 'roc_auc')]):
+                value = (metrics or {}).get(key)
+                col.metric(label, f'{value:.3f}' if value is not None else '—')
         st.subheader('Matriz de confusión')
         if metrics:
             st.plotly_chart(confusion_figure(metrics), width='stretch', key='model-confusion', config=PLOT_CONFIG)
@@ -150,6 +151,7 @@ def render_evaluation(st, manifest, analytics, disease, horizon):
             st.plotly_chart(importance_figure(items), width='stretch', key='model-importances', config=PLOT_CONFIG)
         else:
             st.info('Importancias no disponibles para este modelo.')
-    st.subheader('Comparación de horizontes')
-    st.dataframe(evaluation_table(manifest), hide_index=True, width='stretch',
-                 column_config={name: st.column_config.NumberColumn(format='%.3f') for name in ['Recall', 'F1', 'AUC']})
+    with st.container(key='horizons-section'):
+        st.subheader('Comparación de horizontes')
+        st.dataframe(evaluation_table(manifest), hide_index=True, width='stretch',
+                     column_config={name: st.column_config.NumberColumn(format='%.3f') for name in ['Recall', 'F1', 'AUC']})

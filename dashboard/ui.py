@@ -45,8 +45,8 @@ def provincial_map(geo, selected, horizon):
                   line=dict(color='#D9DEE0', width=1), layer='above')
     fig.add_annotation(x=.025, y=.315, xref='paper', yref='paper', text='Galápagos',
                        showarrow=False, xanchor='left', font=dict(size=12))
-    styled(fig, 590)
-    fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), legend=dict(x=.02,y=.99))
+    styled(fig, 560)
+    fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), legend=dict(x=.02, y=.99))
     return fig
 
 
@@ -76,4 +76,4 @@ def observations_figure(series, disease):
     fig.update_yaxes(title_text='Lluvia (mm)', secondary_y=False, showgrid=False, rangemode='tozero')
     fig.update_yaxes(title_text='Casos', secondary_y=True, range=[0, max(1, maximum)*1.12],
                      dtick=max(1, math.ceil(maximum/4)), tickformat=',d')
-    return styled(fig, 320)
+    return styled(fig, 340)

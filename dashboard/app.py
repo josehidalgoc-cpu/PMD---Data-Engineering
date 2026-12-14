@@ -12,6 +12,7 @@ from dashboard.data import filter_alerts, load_jsonl, rank_alerts
 from dashboard.ui import provincial_map, ranking_html, observations_figure, PLOT_CONFIG
 from dashboard.model_views import (read_versioned_json, render_evaluation, channel_series,
                                    channel_figure, heatmap_table, heatmap_figure)
+from dashboard.traceability import collect_traceability, render_traceability
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "contratos" / "fixtures"
@@ -159,7 +160,7 @@ def render_dashboard():
         manifest_path = ROOT/f'models/{model}/manifest.json'
     manifest = model_artifact(manifest_path, model, expected_mode)
     analytics = model_artifact(ROOT/f'outputs/{expected_mode}/dashboard-analytics.json', model, expected_mode)
-    panorama, temporal, models, sources = st.tabs(['Panorama', 'Análisis temporal', 'Modelos', 'Fuentes'])
+    panorama, temporal, models, sources, traceability = st.tabs(['Panorama', 'Análisis temporal', 'Modelos', 'Fuentes', 'Trazabilidad'])
     ranked = rank_alerts(selected)
     with panorama:
         with st.container(key='summary'):
@@ -187,9 +188,11 @@ def render_dashboard():
                 st.download_button('Descargar ranking', table.to_csv(index_label='Prioridad').encode('utf-8-sig'), f'afterrain-{disease}-{origin.replace("|", "-")}.csv', 'text/csv')
             else:
                 st.info('Sin scores disponibles.')
+    hist_row_count = None
     with temporal:
         try:
             hist = _history(historical)
+            hist_row_count = len(hist)
             names = {r['provincia_id']: r['provincia'] for r in selected}
             selector, _ = st.columns([1, 2])
             pid = selector.selectbox('Provincia', sorted(names), format_func=names.get, key='province')
@@ -207,12 +210,13 @@ def render_dashboard():
                     st.info('Canal no disponible para esta versión.')
         except Exception as exc:
             st.error(f'No se pudo leer la serie: {exc}')
-        heatmap = heatmap_table(rows, run, model, disease, horizon, origin)
-        st.subheader(f'Alertas históricas · {len(heatmap.columns)} semanas disponibles')
-        if not heatmap.empty:
-            st.plotly_chart(heatmap_figure(heatmap), width='stretch', config=PLOT_CONFIG, key='historical-alerts')
-        else:
-            st.info('Sin alertas históricas para estos filtros.')
+        with st.container(key='heatmap-section'):
+            heatmap = heatmap_table(rows, run, model, disease, horizon, origin)
+            st.subheader(f'Alertas históricas · {len(heatmap.columns)} semanas disponibles')
+            if not heatmap.empty:
+                st.plotly_chart(heatmap_figure(heatmap), width='stretch', config=PLOT_CONFIG, key='historical-alerts')
+            else:
+                st.info('Sin alertas históricas para estos filtros.')
     with models:
         render_evaluation(st, manifest, analytics, disease, horizon)
     with sources:
@@ -231,10 +235,17 @@ def render_dashboard():
         with b:
             with st.expander('Limitaciones metodológicas', expanded=True):
                 st.markdown('- Publicación histórica no verificada; no se acredita operación as-of.\n- SAR: porcentaje del área observada elegible, con cobertura parcial; no equivale al porcentaje provincial total.\n- Casos desconocidos y lluvia faltante permanecen nulos. Open-Meteo representa un punto por provincia.\n- Densidad de referencia 2022 y máscara JRC posterior; calendario MSP pendiente de verificación completa.\n- Recall bajo en leptospirosis. Scores no calibrados para decisiones sanitarias.\n- ROC y Precision–Recall omitidas: no hay pares score–etiqueta guardados; no se recalcula la evaluación.\n- El mapa de calor contiene solo alertas disponibles, sin interpolación ni semanas añadidas.')
-        with st.expander('Métodos y procedencia'):
-            st.write('Canal endémico: función original del ML; media + 2 desviaciones muestrales de la misma semana y provincia, mínimo dos años observados. Para 2025–2026, referencia congelada en 2020–2024. No se imputan huecos en las series.')
-            st.write('Importancias: reducción de impureza del modelo persistido; no expresan causalidad. Métricas y matrices: manifiesto de prueba temporal, sin modificar selección o umbrales.')
-            st.json({key: quality.get(key) for key in ['fecha_inicio', 'fecha_fin', 'methods', 'contract_exceptions']})
+        with st.container(key='methods-section'):
+            with st.expander('Métodos y procedencia'):
+                st.write('Canal endémico: función original del ML; media + 2 desviaciones muestrales de la misma semana y provincia, mínimo dos años observados. Para 2025–2026, referencia congelada en 2020–2024. No se imputan huecos en las series.')
+                st.write('Importancias: reducción de impureza del modelo persistido; no expresan causalidad. Métricas y matrices: manifiesto de prueba temporal, sin modificar selección o umbrales.')
+                st.json({key: quality.get(key) for key in ['fecha_inicio', 'fecha_fin', 'methods', 'contract_exceptions']})
+    with traceability:
+        trace = collect_traceability(
+            ROOT, expected_mode, run, model, rows, context_rows, selected, ranked,
+            alert_path, manifest=manifest, analytics=analytics, historical_rows=hist_row_count,
+        )
+        render_traceability(st, trace)
 
 
 def main():

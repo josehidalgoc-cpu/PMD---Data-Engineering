@@ -1,4 +1,5 @@
 import json
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -7,6 +8,7 @@ import pandas as pd
 
 from dashboard.model_views import (read_versioned_json, evaluation_table, confusion_figure,
                                    channel_series, heatmap_table, importance_figure)
+from dashboard.traceability import collect_traceability
 from dashboard.ui import provincial_map, ranking_html
 
 
@@ -77,6 +79,74 @@ class ModelViewsTests(unittest.TestCase):
         self.assertIn('width:80.0000%', html)
         self.assertIn('0.80', html)
         self.assertIn('Alto', html)
+
+    def test_traceability_reads_persisted_state_without_inventing_missing_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            out_dir = root / 'outputs' / 'real'
+            state_dir = root / 'streaming' / 'state'
+            out_dir.mkdir(parents=True)
+            state_dir.mkdir(parents=True)
+
+            (out_dir / 'quality.json').write_text(json.dumps({
+                'row_count': 8688, 'fecha_inicio': '2019-12-29', 'fecha_fin': '2026-12-05',
+            }), encoding='utf8')
+            (out_dir / 'source-inventory.json').write_text(json.dumps({
+                'dataset_sha256': 'abc123def456789',
+                'files': [{'path': 'msp/a.pdf'}, {'path': 'chirps/rain.csv'}],
+            }), encoding='utf8')
+            (out_dir / 'model-verification.json').write_text(json.dumps({
+                'persistence_verified': True, 'models_loaded': ['dengue/h=2'], 'verified_at': '2026-12-14T15:50:50Z',
+            }), encoding='utf8')
+            (state_dir / 'v1-replay.json').write_text(json.dumps({
+                'published_messages': 96, 'weeks': [[2026, 48]],
+            }), encoding='utf8')
+            (state_dir / 'real-demo.ready').write_text(json.dumps({
+                'run_id': 'run-1', 'started_at': '2026-12-14T15:51:32Z',
+            }), encoding='utf8')
+
+            db_path = state_dir / 'v1.sqlite'
+            con = sqlite3.connect(db_path)
+            con.execute('CREATE TABLE events(event_id TEXT PRIMARY KEY, topic TEXT)')
+            con.execute('CREATE TABLE rejects(id INTEGER PRIMARY KEY)')
+            con.execute('CREATE TABLE outbox(logical_key TEXT PRIMARY KEY, published INTEGER)')
+            con.execute("INSERT INTO events VALUES ('e1', 'casos-reportados'), ('e2', 'clima')")
+            con.execute('INSERT INTO outbox VALUES ("k1", 1), ("k2", 0)')
+            con.commit()
+            con.close()
+
+            alerts_path = root / 'alerts.jsonl'
+            alerts_path.write_text('{"alerta_id":"a1"}\n', encoding='utf8')
+            sample = {
+                'alerta_id': '01|2026|48|dengue|2|v1|run-1',
+                'revision_alerta': 2,
+                'enfermedad': 'dengue',
+                'provincia': 'Azuay',
+                'anio': 2026,
+                'semana_epidemiologica': 48,
+                'horizonte_semanas': 2,
+                'probabilidad_brote': 0.74,
+                'nivel_riesgo': 'alto',
+                'fecha_corte': '2026-12-05',
+                'generado_en': '2026-12-14T16:00:00Z',
+            }
+            trace = collect_traceability(
+                root, 'real', 'run-1', 'v1', [sample], [sample], [sample], [sample], alerts_path,
+                manifest={'trained_at_utc': '2026-12-14T15:15:42Z', 'selected': {'dengue/h=2': {'algorithm': 'GBT'}}},
+                analytics={'importances': {'dengue/h=2': []}},
+            )
+            self.assertEqual(1, trace['live']['materialized_active'])
+            self.assertEqual(8688, trace['history']['historical_rows'])
+            self.assertEqual(2, trace['history']['source_files'])
+            self.assertEqual(2, trace['history']['kafka_events_in'])
+            self.assertEqual(1, trace['history']['outbox_published'])
+            self.assertEqual(1, trace['history']['outbox_pending'])
+            self.assertEqual('01|2026|48|dengue|2|v1|run-1', trace['sample_alert']['identificador'])
+            self.assertEqual('0.74', trace['sample_alert']['score'])
+
+            empty_trace = collect_traceability(Path(directory) / 'missing', 'mock', 'r', 'm', [], [], [], [], root / 'none.jsonl')
+            self.assertIsNone(empty_trace['history']['kafka_events_in'])
+            self.assertIsNone(empty_trace['sample_alert'])
 
 
 if __name__ == '__main__':

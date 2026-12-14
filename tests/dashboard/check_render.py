@@ -16,11 +16,14 @@ for disease,horizon in [('dengue',2),('leptospirosis',4)]:
     next(x for x in app.selectbox if x.label=='Horizonte').set_value(horizon)
     app.run()
     assert not app.exception,str(app.exception)
-    assert [t.label for t in app.tabs]==['Panorama','Análisis temporal','Modelos','Fuentes']
+    assert [t.label for t in app.tabs]==['Panorama','Análisis temporal','Modelos','Fuentes','Trazabilidad']
     assert len(app.get('plotly_chart'))==6
     assert sum(x.value.count('data-ranking-row') for x in app.markdown)==24
+    assert len(app.dataframe)>=2
     assert len(app.dataframe[0].value)==6
+    assert sum('class="ar-trace-table"' in x.value for x in app.markdown)==2
     actual={m.label:m.value for m in app.metric}
+    assert actual['Alertas materializadas']=='288'
     expected=manifest['selected'][f'{disease}/h={horizon}']['test']
     for label,key in [('Recall','recall'),('F1','f1'),('AUC ROC','roc_auc')]:
         assert actual[label]==f'{expected[key]:.3f}',(label,actual[label])

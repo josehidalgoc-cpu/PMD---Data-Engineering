@@ -12,14 +12,16 @@ case "$1" in
     exec "${SPARK[@]}" /app/infraestructura/run_real_batch.py
     ;;
   models)
-    if [[ "$MODE" == mock ]]; then exec bash /app/infraestructura/ensure_models.sh; fi
-    if "${SPARK[@]}" /app/infraestructura/verify_real_models.py; then
+    if [[ "$MODE" == mock ]]; then
+      bash /app/infraestructura/ensure_models.sh
+    elif "${SPARK[@]}" /app/infraestructura/verify_real_models.py; then
       echo "MODELS_READY mode=real source=reused"
     else
       "${SPARK[@]}" /app/infraestructura/run_ml_training.py --historical "$HIST" --calendar /app/outputs/real/calendar.json --output hdfs://namenode:9000/models --model-version "$VER" --data-mode real --mode retrospectivo
       "${SPARK[@]}" /app/infraestructura/verify_real_models.py
       echo "MODELS_READY mode=real source=trained"
     fi
+    /opt/spark/bin/spark-submit --master 'local[1]' --conf spark.sql.shuffle.partitions=2 /app/dashboard/export_model_views.py --mode "$MODE"
     ;;
   streaming)
     if [[ "$MODE" == mock ]]; then
