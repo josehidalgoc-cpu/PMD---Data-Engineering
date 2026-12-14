@@ -55,3 +55,7 @@ Los 25 avisos de la suite provienen de APIs de pandas/PySpark en transición; se
 Se corrigieron finales de línea Bash (regla eol=lf), generación automática del fixture que faltaba en Git, construcción explícita del dashboard, dependencia de una imagen extractora no reproducible, carga de las seis fuentes, uso del filesystem de la URI al archivar HDFS, selección de Total en PDF y fixtures desactualizados. El reinicio de WSL interrumpió el Engine nativo durante la validación; se reanudó con los volúmenes y una sesión WSL activa, sin configuración global ni pérdida de datos. Se eliminó un chmod recursivo de miles de artefactos que retrasaba cada inicialización.
 
 Los informes históricos del snapshot se conservan como antecedentes y no se usan como prueba de esta ejecución. Las métricas nuevas están en `evidencias/modelos-manifest.json`; las anteriores no se presentan como resultados de este dataset. Los registros de almacenamiento, cachés, SQLite, checkpoints, modelos binarios y outputs de ejecución quedan fuera de Git.
+
+## Publicación
+
+Rama [feature/afterrain-integracion](https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/tree/feature/afterrain-integracion) publicada y [PR #1](https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/pull/1) abierto en borrador hacia main, sin merge. Main se mantiene en a08ba63. La evidencia de publicación identifica el commit validado; este registro se agrega después como documentación.
