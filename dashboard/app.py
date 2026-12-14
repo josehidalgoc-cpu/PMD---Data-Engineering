@@ -148,7 +148,7 @@ def render_dashboard():
         origins = sorted({f"{r['anio']}|{int(r['semana_epidemiologica']):02}" for r in rows})
         origin = b.selectbox('Semana de origen', origins, index=len(origins)-1, format_func=lambda v: v.replace('|', ' · SE '))
         horizon = c.selectbox('Horizonte', sorted({int(r['horizonte_semanas']) for r in rows}), format_func=lambda h: f'{h} semanas')
-        d.button('Actualizar alertas', width='stretch')
+        d.button('Actualizar alertas', type='primary', width='stretch')
     selected = filter_alerts(rows, run_id=run, model_version=model, disease=disease, origin=origin, horizon=horizon)
     if not selected:
         st.info('Sin alertas para estos filtros.')
@@ -171,13 +171,24 @@ def render_dashboard():
             metrics[3].metric('Semana objetivo', f"{current['anio_objetivo']} · SE {current['semana_objetivo']:02}")
         left, right = st.columns([1.65, 1], gap='large')
         with left:
-            st.subheader('Mapa de riesgo')
+            title, control = st.columns([1.7, 1], vertical_alignment='bottom')
+            title.subheader('Mapa provincial')
+            map_view = control.selectbox('Vista del mapa', ['Riesgo', 'Agua estancada (%)'],
+                                         key='map-view', label_visibility='collapsed')
+            title.caption('Riesgo de brote' if map_view == 'Riesgo' else 'SAR · área observada elegible')
             try:
                 geo = _geojson(geo_path)
                 if not all(f.get('geometry') for f in geo.get('features', [])):
                     st.info('Cartografía provincial sin geometrías disponibles.')
                 else:
-                    st.plotly_chart(provincial_map(geo, selected, horizon), width='stretch', config=PLOT_CONFIG, key='provincial-map')
+                    water = None
+                    if map_view == 'Agua estancada (%)':
+                        water_history = _history(historical)
+                        week = water_history[(water_history.anio == current['anio']) &
+                            (water_history.semana_epidemiologica == current['semana_epidemiologica'])]
+                        water = dict(zip(week.provincia_id, week.agua_estancada_pct))
+                    st.plotly_chart(provincial_map(geo, selected, horizon, map_view, water),
+                                    width='stretch', config=PLOT_CONFIG, key='provincial-map')
             except Exception as exc:
                 st.error(f'No se pudo cargar el mapa: {exc}')
         with right:

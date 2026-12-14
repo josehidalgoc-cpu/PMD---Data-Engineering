@@ -79,6 +79,29 @@ class ModelViewsTests(unittest.TestCase):
         self.assertIn('width:80.0000%', html)
         self.assertIn('0.80', html)
         self.assertIn('Alto', html)
+        self.assertIn('class="is-top"', html)
+        self.assertIn('risk-chip risk-alto', html)
+
+    def test_water_map_keeps_observed_percentages_and_unknown_island(self):
+        geometry = {'type': 'Polygon', 'coordinates': [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
+        geo = {'type': 'FeatureCollection', 'features': [
+            {'type': 'Feature', 'properties': {'provincia_id': pid, 'provincia': pid}, 'geometry': geometry}
+            for pid in ['01', '02', '20']]}
+        fig = provincial_map(geo, [], 2, 'Agua estancada (%)', {'01': 0.0, '02': 12.5, '20': float('nan')})
+        self.assertEqual([0.0, 12.5], list(fig.data[0].z))
+        self.assertEqual(12.5, fig.data[0].zmax)
+        self.assertEqual('mapbox2', fig.data[1].subplot)
+        self.assertEqual('Sin datos', fig.data[1].name)
+        self.assertTrue(fig.data[1].showlegend)
+        self.assertFalse(any(trace.name in ['Bajo', 'Medio', 'Alto'] for trace in fig.data))
+
+    def test_water_map_missing_values_do_not_become_zero_measurements(self):
+        geometry = {'type': 'Polygon', 'coordinates': [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
+        geo = {'type': 'FeatureCollection', 'features': [
+            {'type': 'Feature', 'properties': {'provincia_id': '01', 'provincia': 'Azuay'}, 'geometry': geometry}]}
+        fig = provincial_map(geo, [], 2, 'Agua estancada (%)', {'01': None})
+        self.assertTrue(all(trace.name == 'Sin datos' for trace in fig.data))
+        self.assertTrue(any('Sin observaciones SAR' in annotation.text for annotation in fig.layout.annotations))
 
     def test_traceability_reads_persisted_state_without_inventing_missing_data(self):
         with tempfile.TemporaryDirectory() as directory:
