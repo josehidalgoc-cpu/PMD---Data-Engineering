@@ -1,0 +1,105 @@
+{
+  "compose_project": "alerta-integrado",
+  "mode": "real",
+  "root": "D:/AfterRain",
+  "services": [
+    {
+      "name": "batch-init",
+      "state": "exited",
+      "health": "",
+      "exit_code": 0
+    },
+    {
+      "name": "dashboard",
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0
+    },
+    {
+      "name": "dashboard-ready",
+      "state": "exited",
+      "health": "",
+      "exit_code": 0
+    },
+    {
+      "name": "datanode",
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0
+    },
+    {
+      "name": "hdfs-init",
+      "state": "exited",
+      "health": "",
+      "exit_code": 0
+    },
+    {
+      "name": "kafka",
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0
+    },
+    {
+      "name": "kafka-init",
+      "state": "exited",
+      "health": "",
+      "exit_code": 0
+    },
+    {
+      "name": "models-init",
+      "state": "exited",
+      "health": "",
+      "exit_code": 0
+    },
+    {
+      "name": "namenode",
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0
+    },
+    {
+      "name": "raw-data-init",
+      "state": "exited",
+      "health": "",
+      "exit_code": 0
+    },
+    {
+      "name": "replay-mock",
+      "state": "exited",
+      "health": "",
+      "exit_code": 0
+    },
+    {
+      "name": "sources-init",
+      "state": "exited",
+      "health": "",
+      "exit_code": 0
+    },
+    {
+      "name": "spark-master",
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0
+    },
+    {
+      "name": "spark-worker",
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0
+    },
+    {
+      "name": "streaming",
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0
+    }
+  ],
+  "volumes_preserved": [
+    "alerta-integrado_namenode-data",
+    "alerta-integrado_datanode-data",
+    "alerta-integrado_kafka-logs-v2",
+    "alerta-integrado_kafka-data"
+  ],
+  "running_services_healthy": 7,
+  "one_shot_services_exit_zero": 8
+}

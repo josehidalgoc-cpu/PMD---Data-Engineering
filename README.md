@@ -17,7 +17,7 @@ Para una demostración con datos sintéticos explícitamente identificados:
 DATA_MODE=mock docker compose up -d --build
 ```
 
-No se necesita copiar `.env`, descargar fuentes, generar fixtures ni entrenar manualmente. El primer arranque extrae los PDF ya publicados, integra las fuentes, entrena y recarga los modelos, inicia streaming, reproduce dos semanas y verifica el dashboard. Puede tardar varios minutos. Los siguientes arranques reutilizan artefactos compatibles. Las dependencias de las imágenes y el conector Spark–Kafka requieren red en la primera construcción.
+No se necesita copiar `.env`, descargar fuentes, generar fixtures ni entrenar manualmente. El primer arranque extrae los PDF ya publicados, integra las fuentes, entrena y recarga los modelos, inicia streaming, reproduce dos semanas y verifica el dashboard. Puede tardar varios minutos. Los siguientes arranques reutilizan artefactos compatibles. La demostración sintética nueva usa `mock-v2`, manteniendo aparte los modelos `mock-v1` anteriores. Las dependencias de las imágenes y el conector Spark–Kafka requieren red en la primera construcción.
 
 Abrir [AfterRain](http://localhost:8501), [HDFS](http://localhost:9870) y [Spark](http://localhost:8080). Kafka externo: `localhost:29092`. Usar el mismo Engine de Ubuntu, no el Engine separado de Docker Desktop.
 

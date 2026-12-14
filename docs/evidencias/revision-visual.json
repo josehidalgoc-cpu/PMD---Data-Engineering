@@ -1,0 +1,34 @@
+{
+  "direction": "Framed sheet",
+  "seed": 526232281,
+  "kept_from_reference": [
+    "palette",
+    "IBM Plex Sans",
+    "drop-and-waves mark",
+    "risk thresholds and semantics"
+  ],
+  "question": "Que provincias priorizar para la enfermedad y el horizonte seleccionados",
+  "identity": "AfterRain mark, Ecuador provincial geometry and semantic risk colors",
+  "checks": {
+    "source_lint": {
+      "fail": 0,
+      "warn": 0
+    },
+    "browser_widths": [
+      1440,
+      768,
+      390
+    ],
+    "page_horizontal_overflow": false,
+    "controls": "disease changed in browser; all six disease/horizon combinations verified with AppTest",
+    "font": "IBM Plex Sans embedded with OFL; explicit font-family declaration applied",
+    "data": "real repository-derived alerts; mock explicitly isolated and labeled"
+  },
+  "changes_after_look": [
+    "compact desktop spacing to expose all three section headings",
+    "mobile brand below Streamlit header; metrics in two columns",
+    "integer cases axis; source-null gaps retained",
+    "automatic ranking columns to retain visible scores on tablet"
+  ],
+  "limitations": "CLI inspector not used; source lint and direct browser screenshots/DOM observations used. Full academic figure set remains pending."
+}

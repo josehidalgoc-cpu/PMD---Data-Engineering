@@ -264,7 +264,7 @@ services:
   train-mock:
     <<: *spark
     profiles: ["jobs"]
-    command: ["/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077", "--conf", "spark.jars.ivy=/tmp/.ivy2", "/app/infraestructura/run_ml_training.py", "--historical", "/app/contratos/fixtures/historico-semanal", "--calendar", "/app/contratos/fixtures/calendario-mock.json", "--output", "/app/models", "--mode", "retrospectivo"]
+    command: ["/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077", "--conf", "spark.jars.ivy=/tmp/.ivy2", "/app/infraestructura/run_ml_training.py", "--historical", "/app/contratos/fixtures/historico-semanal", "--calendar", "/app/contratos/fixtures/calendario-mock.json", "--output", "/app/models", "--mode", "retrospectivo", "--model-version", "mock-v2"]
     environment:
       <<: *spark-env
       PYTHONPATH: /app
@@ -275,7 +275,7 @@ services:
   verify-mock-models:
     <<: *spark
     profiles: ["jobs"]
-    command: ["/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077", "--conf", "spark.jars.ivy=/tmp/.ivy2", "/app/infraestructura/run_ml_verify.py", "--historical", "/app/contratos/fixtures/historico-semanal", "--calendar", "/app/contratos/fixtures/calendario-mock.json", "--models", "/app/models", "--output", "/app/outputs/alertas-mock-verificadas.jsonl"]
+    command: ["/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077", "--conf", "spark.jars.ivy=/tmp/.ivy2", "/app/infraestructura/run_ml_verify.py", "--historical", "/app/contratos/fixtures/historico-semanal", "--calendar", "/app/contratos/fixtures/calendario-mock.json", "--models", "/app/models", "--output", "/app/outputs/alertas-mock-verificadas.jsonl", "--version", "mock-v2"]
     environment:
       <<: *spark-env
       PYTHONPATH: /app

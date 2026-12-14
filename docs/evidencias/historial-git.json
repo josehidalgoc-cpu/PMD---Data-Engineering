@@ -1,11 +1,12 @@
 {
   "official_repository": "https://github.com/josehidalgoc-cpu/PMD---Data-Engineering",
   "origin_main": "a08ba63240569820422616c768e1f84b8f832984",
-  "integration_head": "46b9de4e83cd6c5c369d5b2d0e90300743422084",
   "merge_base": "a08ba63240569820422616c768e1f84b8f832984",
   "official_data_changed": [],
   "history_descends_from_origin_main": true,
   "branch": "feature/afterrain-integracion",
   "git_fetch": "completed; main unchanged from a08ba63",
-  "local_push_dry_run": "success; remote not mutated by dry run"
+  "local_push_dry_run": "success; remote not mutated by dry run",
+  "checked_functional_commit": "ba62162f9eef78ad76a49398eada98586d882277",
+  "publication": "Final documentation/evidence commit follows checked functional commit; branch push and draft PR recorded in publication evidence."
 }

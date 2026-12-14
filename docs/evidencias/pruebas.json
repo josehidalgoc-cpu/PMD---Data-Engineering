@@ -13,7 +13,7 @@
   },
   "static": {
     "python_ast": "ok",
-    "git_diff_check": "ok",
+    "git_diff_check": "working-tree changes: ok; against official base: retained license/Markdown trailing spaces and four transferred source files with extra final blank line (no functional effect)",
     "runtime_absolute_paths_to_original_project": false
   },
   "limitations": "E2E, clean checkout, model metrics and visual checks recorded separately."
