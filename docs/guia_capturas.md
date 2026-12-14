@@ -1,3 +1,5 @@
+> Antecedente de infraestructura. Para el checkout oficial, Engine WSL y servicios actuales, usar [la guía de demostración](GUIA_DEMOSTRACION.md) y [la auditoría final](AUDITORIA_FINAL.md).
+
 # Guía de capturas — José Luis (Data Engineering)
 
 La consigna pide capturas numeradas y tituladas según APA 7. Según el contrato, a José Luis le tocan: Docker, HDFS, tópicos de entrada de Kafka y el mapa de Earth Engine. Spark UI de entrenamiento/streaming, alertas, métricas y dashboard son de Justin; la captura de Spark de esta guía es la del **batch**.

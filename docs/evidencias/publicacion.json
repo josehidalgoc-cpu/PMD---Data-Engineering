@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/josehidalgoc-cpu/PMD---Data-Engineering",
+  "branch": "feature/afterrain-integracion",
+  "branch_url": "https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/tree/feature/afterrain-integracion",
+  "published_validation_commit": "25a0cae3264720ecc028ee858096a2bdcec71cf9",
+  "pull_request": "https://github.com/josehidalgoc-cpu/PMD---Data-Engineering/pull/1",
+  "pull_request_number": 1,
+  "draft": true,
+  "state": "open",
+  "merged": false,
+  "base": "main",
+  "official_main_at_validation": "a08ba63240569820422616c768e1f84b8f832984",
+  "direct_push_to_main": false,
+  "force_push": false,
+  "data_source_files_changed": [],
+  "note": "This publication evidence follows the validated commit and is published as an additional documentation commit. Connector write permission was unavailable; PR created using the existing Git authentication."
+}

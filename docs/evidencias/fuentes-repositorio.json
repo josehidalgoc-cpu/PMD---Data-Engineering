@@ -1,0 +1,3231 @@
+{
+  "source_commit": "a08ba63240569820422616c768e1f84b8f832984",
+  "dataset_sha256": "0ba66f26d054e341ac9ad914fd95104732b8b5deb2d8edbdb1adf32690aa17f9",
+  "files": [
+    {
+      "path": "cartografia/areas_km2.json",
+      "bytes": 442,
+      "sha256": "46b4b8fa05b54eeb698b5a29e8b8c5360093d231638f85c08ce1aecb969e8f5e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "cartografia/provincias.geojson",
+      "bytes": 14127212,
+      "sha256": "3562ebf871d33b7f0202a5946f3dd1cc601fd4e2972f3b12673d7a67f126ab2b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "chirps/lluvia_diaria_provincia.csv",
+      "bytes": 3609437,
+      "sha256": "0720315c8e21f4f5896c9413fc7d50213cb3593d0d213a8c37dc7db80e4546db",
+      "lfs_pointer": false,
+      "rows": 60648,
+      "columns": [
+        "provincia_id",
+        "fecha",
+        "lluvia_mm",
+        "celdas",
+        "cobertura_pct",
+        "metodo_espacial"
+      ],
+      "null_counts": {
+        "provincia_id": 0,
+        "fecha": 0,
+        "lluvia_mm": 0,
+        "celdas": 0,
+        "cobertura_pct": 0,
+        "metodo_espacial": 0
+      },
+      "provinces": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "date_range": [
+        "2019-12-01",
+        "2026-10-31"
+      ],
+      "duplicate_keys": 0,
+      "numeric": {
+        "lluvia_mm": {
+          "observed": 60648,
+          "min": 0.0,
+          "max": 185.38,
+          "invalid": 0
+        }
+      },
+      "declared_units": {
+        "lluvia_mm": "mm/dia"
+      },
+      "availability_columns": []
+    },
+    {
+      "path": "msp/manifest_descargas.jsonl",
+      "bytes": 142668,
+      "sha256": "9e170eeb52315c4d9ad1cc38fa5eab729f6b3865a35288b618be8e5acb693b36",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__01__VECTORES-0120.pdf",
+      "bytes": 1662178,
+      "sha256": "748c8f428848206a97044680a31d10843765f5cf2c8caf97157ab3eea847fe53",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__02__VECTORES-SE-05-2020.pdf",
+      "bytes": 1829894,
+      "sha256": "fc7ebf88410ba1a5db94f50b54fa5fb9f0fc0174ef3b7477d7d2a86fa604ba64",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__02__VECTORES-SE-06-2020.pdf",
+      "bytes": 1829040,
+      "sha256": "ae8cdd731be937cd6669696a39588119ba57ab813e40c0ec72a5d5919a06f081",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__02__VECTORES-SE07_2020.pdf",
+      "bytes": 2854875,
+      "sha256": "a986c7e53c067f78ef63d3d3b1ae56e629ce7bc960ae1778b6ea3346f7b95efb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__02__VECTORES_02_2020.pdf",
+      "bytes": 1676093,
+      "sha256": "1935722c9b29fe3c557c659ad8f8f82f9ef00f2a2c78821a41031207e6ed19ea",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__02__VECTORES_03_2020.pdf",
+      "bytes": 1769437,
+      "sha256": "e2c8dbbbb90cedf7f1f9dbfb0d9eec86d118ddc553c00014342d21dd35b6fc79",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__02__VECTORES_04_2020.pdf",
+      "bytes": 1825882,
+      "sha256": "b58cccb02259848540f7b18da15b1958d1dc450fb9a85bf7aa21fb1433fa5b4e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__03__GACET_VECTORES-11_2020.pdf",
+      "bytes": 2222019,
+      "sha256": "ec202f3a1c3e55be38c272c34c32e9e8fd74e27e86527b3b78786cb630991ff9",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__03__VECTORES-08-2020.pdf",
+      "bytes": 2806739,
+      "sha256": "ab5498167ba5fa70c9f6fbd20915f96ef9c9b18b51b5a9434be7ae79588a6ec1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__03__VECTORES-10_20.pdf",
+      "bytes": 1662178,
+      "sha256": "748c8f428848206a97044680a31d10843765f5cf2c8caf97157ab3eea847fe53",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__03__gaceta-vectores-SE-9-2020.pdf",
+      "bytes": 2590622,
+      "sha256": "21621242dde794f394c1e6ef3c8b671e9b757bbb6c47acb7ec02601616133fe9",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__04__VECTORES-12-2020-gaceta.pdf",
+      "bytes": 2104947,
+      "sha256": "77392e6911febb8ec5e4ddbf385acb66f0af03f2f0c4c8baf5a436da42e32c99",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__04__VECTORES-14_GACETA_2020.pdf",
+      "bytes": 2109430,
+      "sha256": "0f60bf4d156ed863adfc4fbb3560e5b1de0ef03f08cd9d2bd500de467e4010c4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__04__VECTORES-SE_13_2020.pdf",
+      "bytes": 2109628,
+      "sha256": "3a9cd43896e10d057fe223a555a4f8972cc41810ac971fdf3aa33437f90e7c18",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__05__VECTORES-15-20.pdf",
+      "bytes": 1995965,
+      "sha256": "3acc74f97bf1a3cb4459b1f5ddd12769e37ab44614bd127b3da4e3d3547b4619",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__05__VECTORES-SE-16_2020.pdf",
+      "bytes": 1442585,
+      "sha256": "828d62db4de2087b1c80f202dca88ff0d350eea6dc23cd20b1ab67ac42c2a7e4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__05__VECTORES-_SE_19_2020.pdf",
+      "bytes": 2172433,
+      "sha256": "229bb901821f566f0450552634676fb5dffd16109ce72a219adb49115f5ba853",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__05__VECTORES_SE_17_2020.pdf",
+      "bytes": 2177678,
+      "sha256": "955d711d60e982ba03b6a9d3074e71d32dcbae03ff7aa9246b0d4fc73feab53b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__05__VECTORES_SE_18_2020.pdf",
+      "bytes": 2171051,
+      "sha256": "c4f5ee7c90fb0b0a349040417c69d9ac5ea9cc1e1c25467663a43a53da0a722c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__06__ETV-SE-22_2020.pdf",
+      "bytes": 3540509,
+      "sha256": "9e2d8eae3a64f7681720f15760364f7f2aa4160754dfe673751fc0eb14bd059e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__06__ETV-SE-23_2020.pdf",
+      "bytes": 3545572,
+      "sha256": "480e8e5db81ff492a2489ffad99548542f44e42ebedbfb18611aaa50edb2da27",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__06__ETV-SE-24_2020.pdf",
+      "bytes": 2787249,
+      "sha256": "645d0c1fce39aad0ceeafb6f698d5e39d29717e8d020fb930cfde0fd8e1593a3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__06__ETV-SE20_2020.pdf",
+      "bytes": 2940864,
+      "sha256": "b8a7cb5db72b2d3de645e4adc60d381cb16276f78c13053721e8c52681e3c3e8",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__06__VECTORES-SE21_2020.pdf",
+      "bytes": 3543045,
+      "sha256": "36124584307107769c3c6ad40329c6a0c2c803b72fd68c77c4f408be7dc9d7de",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__07__ETV-SE-26.pdf",
+      "bytes": 2561151,
+      "sha256": "3218f4092eb1f6cf1d2dfec8d8ddaf748e1005bccdd2390eaf426df64bbc97f1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__07__ETV-SE-27.pdf",
+      "bytes": 1670796,
+      "sha256": "4310c6a6ec56ec5d6140b1eb5ad66ae8dc21a2ab69513c5526346968b2b56817",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__07__VECTORES-SE-29.pdf",
+      "bytes": 2093842,
+      "sha256": "f8a8ed9ea95ed05c501e421539630a08929923a4cf6358af2b7d8172ccd0a0ce",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__07__Vectoriales-SE28.pdf",
+      "bytes": 621805,
+      "sha256": "d4538253793029afda8087dd39de2925c951085473ec5a303f683511393039ef",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__08__VECTORES-SE-32.pdf",
+      "bytes": 2298019,
+      "sha256": "31ed70f4f120aa2d3d95bb7a0fa0e1ca813d9d3ef6fd780deefa1541ae6d4d7f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__08__Vectores-SE-30.pdf",
+      "bytes": 2368776,
+      "sha256": "0da0102cd22e0fec91ba4e868bf42f59615b4f5d14a67a8fb7b2590100d13cbb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__08__Vectores-SE-31.pdf",
+      "bytes": 2366209,
+      "sha256": "88ff9d3204f166943e9a8bfcb647c0ea5dc5c00df8db7c07c966d400573e5f06",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__08__Vectores-SE-33.pdf",
+      "bytes": 2121582,
+      "sha256": "7a8e7d193852919b17783d8ce3727f108ce759436e5f0b970db393c971ab8e39",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__08__Vectores-SE-34.pdf",
+      "bytes": 2316145,
+      "sha256": "fa5c198293fd9e597ff0dfd3d6918f51a8d1ada642cec00edb50daeea20bc7ca",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__09__VECTORES-SE-36.pdf",
+      "bytes": 2346422,
+      "sha256": "b61906f9d83947016c78b7983ae025663b2b9889ff043af6f5a46ce056be80f1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__09__Vectores-SE-35.pdf",
+      "bytes": 2571761,
+      "sha256": "12455f1b257d658082bb4d86f48561dd75800e6c0cdc378fdc4bae918f5cf789",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__09__Vectores-SE-37.pdf",
+      "bytes": 2282856,
+      "sha256": "5689f959cf24b0e62e8c14b7c32a70e25191ef843772b8850bfc26c112365afe",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__09__Vectores-SE-38.pdf",
+      "bytes": 2352905,
+      "sha256": "cebec16cb525044b573104f5da88f3489c85308d49093bd0174a6d23e9af1444",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2020__10__Vectores-SE-39.pdf",
+      "bytes": 2241969,
+      "sha256": "2580798ef2b49a79ce4dfb40b8a22f81c521653d00063d0bd0d38a635e9df489",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-40.pdf",
+      "bytes": 2257018,
+      "sha256": "0e37c8588b8aca434000ff9ab4079b819fec2ae87c822da0955aa7240fabae71",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-41.pdf",
+      "bytes": 2485201,
+      "sha256": "34b7cda1d97143d8350614d4cbfdeb4e04a1b24c1418d27a389de887a682bb7e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-42.pdf",
+      "bytes": 2210496,
+      "sha256": "3ed7e165b91a19b2fc0c9cd4f69390d7cac2a750a4552bb53a4941006c7cc4dd",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-43.pdf",
+      "bytes": 2261185,
+      "sha256": "6c1a2dc4848248fe570b28e91565af3f02ace656a86b9741adb737f7f470eeeb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-44.pdf",
+      "bytes": 2481115,
+      "sha256": "c5e0770ea7d5a619eca34459a2ee172ecad12e11c1f8f13dbad9cca1e2de003f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-45.pdf",
+      "bytes": 2259468,
+      "sha256": "6ee3732eca916f0354028bd34a6241d370b8ef15323f5976d343112f5f45c7e3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-46.pdf",
+      "bytes": 2412498,
+      "sha256": "63f541a58cac1a765c7e6f97c8ebcbd3e545b925f4def2dee2ce408f782abb73",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-47.pdf",
+      "bytes": 2432414,
+      "sha256": "a72106a723554f9067043e0070eb64e4d8a18620e1a6c2ac8b28e4d85dfa8944",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-48.pdf",
+      "bytes": 2645305,
+      "sha256": "515d0d0788729a631a762097b71d3494f6e865343d7ae84ce9777f15ffc506f0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-49.pdf",
+      "bytes": 2438722,
+      "sha256": "a7bd0db2db60a32a47f459dbc0cfe53257f3fabec708705b1cb0992f534c0f4e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-50.pdf",
+      "bytes": 2438525,
+      "sha256": "7a97dc463eaeed81c67fc35b9ba42df630362eedf647f916bb1306aa6cbfc738",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-51.pdf",
+      "bytes": 2776999,
+      "sha256": "053ed882272cf04b07263284912e5fa0d02756421e0d967f8ed246fdca2e4fff",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-52.pdf",
+      "bytes": 2601372,
+      "sha256": "518454564901dc208a8a1a0ab73412196d1bf1044e6a53e5a37065f47e5e5da7",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2021__01__Vectores-SE-53.pdf",
+      "bytes": 2601523,
+      "sha256": "f7421183b60364f18f1dc97f166e1e61ae2eb585925b31dbe6a6cc6a1cab486d",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2022__01__GACETA-GENERAL-VECTORIALES-SE-52.pdf",
+      "bytes": 2702283,
+      "sha256": "4b88a8272f43785bfe73c8ed00e1c36b8fcf74830d3c5855c1e0612c2d676a4f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2023__01__VECTORIALES-SE-52.pdf",
+      "bytes": 1759656,
+      "sha256": "ab5eca99c5d0c465c2ad82e267a1c2096887ee4abcdfd890704775d97df10390",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2024__02__Gaceta-de-Vectoriales-SE-52.pdf",
+      "bytes": 1065731,
+      "sha256": "803c65b1e6b09c1e2829a09e3d952846423a827c14e749213cc973730a8314fe",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2025__01__Eventos-VECTORES-DNVE-SE-52.pdf",
+      "bytes": 835580,
+      "sha256": "31c896657dbc0c1acf7f28523d3c37c03931dcd3a8facc9473b3d1c8c6a8f46b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2026__01__Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-53.pdf",
+      "bytes": 1208818,
+      "sha256": "c44b829b5e74b71467f424922d0cd9b4142dab08cd31c74e1825f57ca5c5141b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/vectores/2026__12__ETV_Gaceta_48.pdf",
+      "bytes": 1233088,
+      "sha256": "8498d5576beb56d662336ac2f097210b7b57d8f61e8d34eeebde2bb2b36b27c0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__02__ZOONOTICAS-04_2020.pdf",
+      "bytes": 794274,
+      "sha256": "b7f35406e6269ae14083464e0d8dd239a9f7d7212f698c42e0a5304fd255bbc1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__02__ZOONOTICAS-06_2020.pdf",
+      "bytes": 822040,
+      "sha256": "bc07156a2787fff14738705bc6923c3209a2fcaafcae455c1b6f9fa54c10f94a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__02__ZOONOTICAS_03_2020.pdf",
+      "bytes": 794274,
+      "sha256": "a4d7a0f32504928441712199b93052e463a58600af608d63880a23a32d16636f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__02__ZOONÓTICAS_02_2020.pdf",
+      "bytes": 630516,
+      "sha256": "719020cb287cff1f56fe58386a6a5618dd63b04ef692e58240f19a951f315df4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__03__ZOONOTICAS-07.pdf",
+      "bytes": 1606904,
+      "sha256": "7e08814815c8d226b9d68c95bfd95dd350354e04f855ae56cd2c660ba1da976a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__03__ZOONOTICAS-08.pdf",
+      "bytes": 1539395,
+      "sha256": "a68cf2fe94f6894ddfa67b6d825c63e0c29aaf123ef28a53fc01363d52f3a79a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__03__ZOONOTICAS-10.pdf",
+      "bytes": 1420862,
+      "sha256": "d3f1d9e9009c026d5a2ff9b93eec3910909f7075d560b060d88a2b0952df5f80",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__03__ZOONOTICAS-11.pdf",
+      "bytes": 1246577,
+      "sha256": "c01fbbae8a10bbd5e83e95c0c0057e8bbfb66fdae7305877ff1acd46773bc472",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__03__ZOONOTICAS-SE-09_2020.pdf",
+      "bytes": 1421402,
+      "sha256": "f69c2d0082ea8eb7ecd0e8bab3e973bc2938762894c844154e905fd52764fe1c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__04__ZOONOTICAS-12.pdf",
+      "bytes": 1245385,
+      "sha256": "3b30703b89eb4d01adb2ea939f354ce095d30cfb2bcfbc313d341d0f30e54a8e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__04__ZOONOTICAS-14_GACETA_2020.pdf",
+      "bytes": 1246677,
+      "sha256": "7523bede4307fe66e84da94562846988b0427dae3f9407bed3481f375d51a3dc",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__04__ZOONOTICAS-SE_13_2020.pdf",
+      "bytes": 969162,
+      "sha256": "ed0d57400574959da5da53078b12636be15692f171e363ed5d61ccd56803e72d",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__05__ZOONOTICAS-15.pdf",
+      "bytes": 893320,
+      "sha256": "815e00c126a172e3c4a3a937c81e0464f48d10dd3b3f9ce0d14f4490bd761611",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__05__ZOONOTICAS-SE-16_2020.pdf",
+      "bytes": 887463,
+      "sha256": "0bd190ba0a2320d8a9cff97129b1533a7e049371a5075762796741b77496b18b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__05__ZOONOTICAS_SE_17_2020.pdf",
+      "bytes": 1277245,
+      "sha256": "7aa4450a24a5c8ef117cf4d50fbdc156de76f19366c936ba8fa26ce63d951012",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__05__ZOONOTICAS_SE_18_2020.pdf",
+      "bytes": 1273054,
+      "sha256": "d6e059987a689ce7c440448eafda44dc89f24cb28d7ad3136df0b41592936794",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__05__ZOONOTICAS_SE_19_2020.pdf",
+      "bytes": 1273369,
+      "sha256": "fdde58874f566054cdc07b15514c0224b85bf5c6741273bb2cc48be913939d38",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__06__BRUSELOSIS-Y-LEPTOSPIRA-SE-24_2020.pdf",
+      "bytes": 1665693,
+      "sha256": "b5acaa1eb326d94292a132a78e5b789f103436f492feffffeaaa6585cb99351a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__06__LEPTOSPIRA-Y-BRUSELOSIS-SE21_2020.pdf",
+      "bytes": 2463055,
+      "sha256": "729083ff30c953efcdd5eeab546ba3d9714f593d298389267c459a27296e0dc0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__06__ZOONOTICAS-SE-22_2020.pdf",
+      "bytes": 2464949,
+      "sha256": "7372f4dbcf39166903777adcd41497ed3d19d9803c953b713491f131a0da217e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__06__ZOONOTICAS-SE-23_2020.pdf",
+      "bytes": 2468605,
+      "sha256": "64951cff129b0b50fdc009943be4da8ec794d16e4d336702c3811bdd45662aeb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__07__Leptospira-SE-28.pdf",
+      "bytes": 264775,
+      "sha256": "9f6b097f89e8dcda8dcb8bd25e95888aecc9ae14d1aa771f903ead2907d91e2f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__07__Leptospira-SE-29-zoonosis.pdf",
+      "bytes": 448025,
+      "sha256": "83118681c0bb197f40b0d376f7aec44caa69bb1108efe7c6a7d25a921bdf773c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__07__Leptospirosis-SE-26.pdf",
+      "bytes": 665748,
+      "sha256": "da764cae4942b331d5a025764264839533b461d85c54684b94c0d4e1f62170d8",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__07__Leptospirosis-SE-27.pdf",
+      "bytes": 671243,
+      "sha256": "f45075c0f13d4d34fd3be117dd729565331b935d2700e403f79fa62a5885ae45",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__08__Leptospira-SE-31.pdf",
+      "bytes": 448194,
+      "sha256": "e3ec13f6dad864ff9c4b16021264136f9067e296f87d23b20d86a9e3f3575703",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__08__Leptospira-SE-32.pdf",
+      "bytes": 448375,
+      "sha256": "41e77704a3a236e5e0b0529d5fead0f18190193e9a87ed03b96aa4dbde34e8e7",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__08__Leptospira-SE-33.pdf",
+      "bytes": 450188,
+      "sha256": "101314b9ce69bff7389e9b10d3de692f924952cbef602cd200360155c7e94027",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__08__Leptospira-SE-34.pdf",
+      "bytes": 451213,
+      "sha256": "d4cde2efa17755fa86995e61628cf48a833cb66f8a28dc0f2889042dc1967211",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__08__Leptospirosis-SE-30-Zoonoticas.pdf",
+      "bytes": 448192,
+      "sha256": "a24bda8d1c6b62df09edf8519b0c8da93b352531a526db6a2a14be4b0f8ab694",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__09__Leptospira-SE-35.pdf",
+      "bytes": 455767,
+      "sha256": "66502a82e7840fbdd9d34569f755d56969da80fd66ad3daa75d3a16e71b14d8e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__09__Leptospira-SE-36.pdf",
+      "bytes": 451547,
+      "sha256": "85602fc09b20a217666d53996d89e7606e30671cac5ca8b6c958fdb747c35fde",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__09__Leptospira-SE-37.pdf",
+      "bytes": 451290,
+      "sha256": "20b1b07e3c38945eb786c86aae40952bf8328a587983351bd1a377dac2b60ffb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__09__Leptospira-SE-38.pdf",
+      "bytes": 451335,
+      "sha256": "a1e724e3648dcda4f52dafb314b61f9edaf06c1005b721ee146dbf0057a87ab5",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2020__10__Leptospira-SE-39.pdf",
+      "bytes": 262928,
+      "sha256": "8928a3da4a109868a60641bcb4f57d52bdb6c2f2488e76ef022b2f227e6b39ad",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-03.pdf",
+      "bytes": 649123,
+      "sha256": "3c051378a9b1693b4a82db7363f02401c940c3c7aaf04b2836a7932da2dc4a07",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-1.pdf",
+      "bytes": 641756,
+      "sha256": "7fa0f54ec35b293ec7c7b415b5003a34fcea86c1a7181b99032aaf5d95eb94ba",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-40.pdf",
+      "bytes": 262972,
+      "sha256": "c9b7063d2c30ab2e83841fba30c3b3f3810efd5a7070e8c5979d8ee8a1ce8fc8",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-41.pdf",
+      "bytes": 262845,
+      "sha256": "93b97c6d894d8231d06de6b8def2e3af3026271794176f189193b314918d303a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-42.pdf",
+      "bytes": 262367,
+      "sha256": "721ffc75f1b9c53a5678025f004bb3b2bed4e7eb077c5dc53d30758265b702e1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-43.pdf",
+      "bytes": 263314,
+      "sha256": "4b58404e49f27fc2586d268ea587fd9b8e8c0e9c0fbfc76fb36282891a20b6e0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-44.pdf",
+      "bytes": 263065,
+      "sha256": "c74a2c3f05232dd6d8df0c9cd4e965b2018adfa971a66dc4cbfde7664aaeaf69",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-45.pdf",
+      "bytes": 263971,
+      "sha256": "4584d4e10340d2e781674963b59fa911bf8b4563f8796bc4db6804e19f6d7037",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-46.pdf",
+      "bytes": 419068,
+      "sha256": "4d14b4e9432b654b230abcb3c197d033864f63f890998fccb16c3b33083cc252",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-47.pdf",
+      "bytes": 418338,
+      "sha256": "6803572eb04d247f18c1017fe3d9bb6290a6e84593b6a1ba6a36c53f8a3cb914",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-48.pdf",
+      "bytes": 418400,
+      "sha256": "4b927c82cf7687a6f253fb9eecadcdcd492feba8f9d6b7cca3cc76d4b1186b17",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-49.pdf",
+      "bytes": 418372,
+      "sha256": "b042d8316de4104c19c25b65e186ad60286e687651fe1bdc9dfbea28da5b14bb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-50.pdf",
+      "bytes": 417698,
+      "sha256": "ae5d91fd0e15f37b4ead44b76876fedfc3432783f373ef8a0d2b63a369f254b1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-51.pdf",
+      "bytes": 419919,
+      "sha256": "a7bdeca99e77f618b912c73e049bb21599e3d37b552e71f0281ebf5588309cc9",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-52.pdf",
+      "bytes": 420407,
+      "sha256": "c08bb2ea0fa013fe600a48a3851134ef181f287b217011364008d3b9bf7849dc",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__01__Leptospira-SE-53.pdf",
+      "bytes": 421001,
+      "sha256": "4cdacea1e62115d186fee73fbca59759d3af1db550f8161254f33e093c715bde",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__02__Leptospira-SE-04.pdf",
+      "bytes": 648436,
+      "sha256": "ee47eba6bf77e10b499d55af27e0cf0f3769280f146b0e41048c3d15f4a7eea5",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__02__Leptospira-SE-05.pdf",
+      "bytes": 643425,
+      "sha256": "7a28e968ccd7322b99243299e64ca91c70d7fcd948d07b46ac9bd5b72d48bc2e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__02__Leptospira-SE-07.pdf",
+      "bytes": 638557,
+      "sha256": "306b7697a6457a231b7ee380f8dd66b372df85e1abbbee2aeb8d9d599783a2cf",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__02__Leptospira-SE-6.pdf",
+      "bytes": 638412,
+      "sha256": "42c29c9f95d331ea2f60e4676c927f755d9df9790f839ad1592111356b5c6e5a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__03__Leptospira-SE-09.pdf",
+      "bytes": 643120,
+      "sha256": "db93966bc944fd89ae4140ada0d127980386a853666598e2cbdceedc58ebd172",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__03__Leptospira-SE-10.pdf",
+      "bytes": 648198,
+      "sha256": "6e214a7377ef92ce692c318e9086a23f0e8f958437f0e8e4058d7a2b8668f159",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__03__Leptospira-SE-11.pdf",
+      "bytes": 653101,
+      "sha256": "ae204c880ce426fae859c2308e8ac5eb75ed5d8a00e8ea353a29542864271d13",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__04__Leptospira-SE-14.pdf",
+      "bytes": 653905,
+      "sha256": "216e5d17de722dec379e652e6f07f28ad45f415405ab80527a69cd656c9f38c3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__05__Leptospira-SE-18.pdf",
+      "bytes": 651002,
+      "sha256": "d62edeaea5ebace5c423588c4133a86b1e5e56a730bcba02f0a00a6cb810b7c0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__05__Leptospira-SE-20.pdf",
+      "bytes": 654333,
+      "sha256": "31c940b85f61d879c4790e2fbe5772d84171dac2cbc764859e69996ecaa11435",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__06__GACETA-Leptospira-SE-21.pdf",
+      "bytes": 653931,
+      "sha256": "18487e9e44c2f54ceb32e86be93c2042713f1f16f888db526c30afe538de7cc9",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__06__Leptospira-SE-22.pdf",
+      "bytes": 654639,
+      "sha256": "730d7d4133e706a0a1866664006b506aa6395ab81b94cc0ba1c4a8f5df8fd7fe",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__06__Leptospira-SE-23.pdf",
+      "bytes": 488914,
+      "sha256": "becb85c19622e0e151921a154d2c4c356bb0d312f5f0b99c6b5189f26e1e37ec",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__07__GACETA-Leptospira-SE-27.pdf",
+      "bytes": 489128,
+      "sha256": "84a0de5f39b10f49ad2af0bcbf495e399b6a76697bf53d2cc4120b22e12ae538",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__07__GACETA-Leptospira-SE-28.pdf",
+      "bytes": 489889,
+      "sha256": "83d6dca4209139c110be76400005e5eabdd68f3c1bc49b79ef276b2b244e8649",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__07__GACETA-ZOONOTICAS-SE-26.pdf",
+      "bytes": 489126,
+      "sha256": "0aaed12711e00d54842cb25e5855dbe99532779b59fed8cd11683d09e9d629fb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__07__GACETA-ZOONOTICAS-SEM-25.pdf",
+      "bytes": 489840,
+      "sha256": "a6696862da719d3cde51d43d266fa374fa010aace8be0c534b9fc216f9f3da9c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__07__Leptospira-SE-24-1.pdf",
+      "bytes": 490206,
+      "sha256": "83df19c65075433e3a8ccc69357ce1bd0096e8784d6c6945ea7f30d2b4823a53",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__08__Leptospira-SE-29.pdf",
+      "bytes": 490307,
+      "sha256": "1c529fdde5f7627b98bcd2f39d537b46480601fa4633a45b2317daf2d5523947",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__08__Leptospira-SE-30.pdf",
+      "bytes": 490847,
+      "sha256": "28b5449606765a877ed2322562fb78929ca796899054a7deba4fb39d52a1f663",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__08__Leptospira-SE-32.pdf",
+      "bytes": 489861,
+      "sha256": "7e12cce580ca735cd31bb27c2bb913d17c2bb121bacf0f11799f1d4d9a24b786",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__09__Leptospira-SE-33.pdf",
+      "bytes": 489955,
+      "sha256": "50742d13c353e2160c0fa675217794115a2b7f70c53a70bc5c0fae44df2c0b14",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__09__Leptospira-SE-34.pdf",
+      "bytes": 493841,
+      "sha256": "f2576ea2f01046b64f93a0d301306305ed4581701a3acb3c67c2161fec97afa5",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__09__Leptospira-SE-36.pdf",
+      "bytes": 490796,
+      "sha256": "fb52d6678d9be6ccfad8c78728374b25368b65bd9ad6bd4f4c0efcc340279ffa",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__10__Leptospira-SE-37.pdf",
+      "bytes": 489649,
+      "sha256": "badadc231e6815a18f62c58ba49e16c8731d2ceeff5cc61f1b919534348fbc48",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__10__Leptospira-SE-38.pdf",
+      "bytes": 490116,
+      "sha256": "d0fe06ea2d593fcf2e56b6d2e951c837f8c67d11e4946bd9e4fec341fbaf2789",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__10__Leptospira-SE-39.pdf",
+      "bytes": 489479,
+      "sha256": "c362b486189403f5f578f2442d8e14f3a0de1417502496c0584e8167fdda5750",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__10__Leptospira-SE-40.pdf",
+      "bytes": 490304,
+      "sha256": "8f2b213e3f75441e1284c4e1bc56158ca0deddc1d0b4a364bd253849a62228b0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__11__Leptospira-SE-41.pdf",
+      "bytes": 489406,
+      "sha256": "9bca7ce681b4b31ab411c8f5cbb0262c4a321dc5996f038064c84ef7bee51938",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__11__Leptospira-SE-42.pdf",
+      "bytes": 480837,
+      "sha256": "215d2a9ccf43bc999dc9a4b6ba1aab7c93a6959884520ade7a621bf1d8b6d05c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__11__Leptospira-SE-43.pdf",
+      "bytes": 481625,
+      "sha256": "d320912fc50c27ac321c5b04c2eb7f0dfd29101b4c1dd49d932edd25f621588b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__11__Leptospira-SE-44.pdf",
+      "bytes": 480471,
+      "sha256": "ef7d19ecf27668051db3623ae0fdbce8569ed96c873321608b4ab0e46db9f98c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__12__Gaceta-Leptospira-SE-48.pdf",
+      "bytes": 480774,
+      "sha256": "18cd00aa67bf21a3ee02856c2f307555e8cccfdd27f4d21d39f4aaf25b58efb4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__12__Gaceta-Leptospira-SE-49.pdf",
+      "bytes": 481299,
+      "sha256": "603eba3d9df9a52af570c8c63042a4558ed3a333c052a317b75f665b7e049510",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__12__Leptospira-SE-45.pdf",
+      "bytes": 481352,
+      "sha256": "59cc14ec87cf142ae62950eb029f3aac218177e59baed20a6bf6e09fe9cc500f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__12__Leptospira-SE-46.pdf",
+      "bytes": 481722,
+      "sha256": "f5c9ba5b4248f8aaa9e7fdc9c51d42d7d18c1a652d57ec1daa05b9125c327df9",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__12__Leptospira-SE-47.pdf",
+      "bytes": 481488,
+      "sha256": "b6299537b31b40db46666d22c221df4529fdc201d6bba0acb893f83f67ff67fb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2021__12__Leptospira-SE-50.pdf",
+      "bytes": 480475,
+      "sha256": "3067e5bbea2cdea61376f4250e7e59d46d935159dd4f0634a1ba792ea0603d1a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__01__Gaceta-Leptospira-SE-52.pdf",
+      "bytes": 465945,
+      "sha256": "d00b4cec0e7603bcd75357f80fd979f514d372c82a893a88640edb5d9c817e99",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__01__Leptospira-SE-51.pdf",
+      "bytes": 481054,
+      "sha256": "b0f406267d0809a30ceaa598105433da4354c75529baa3b07effd3f47356471d",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__02__Gaceta-Leptospira-3.pdf",
+      "bytes": 673267,
+      "sha256": "5c4c3483cf480865e187b30f594267c10df95467555e268c3f543d2136b25496",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__02__Gaceta-Leptospira-4.pdf",
+      "bytes": 675337,
+      "sha256": "f2bd84457ca1e89636a5201640b210c9eef6aa5901d7abd9fba19ee6d7e77ae6",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__02__Gaceta-Leptospira-5.pdf",
+      "bytes": 676451,
+      "sha256": "83a3b882dd83bc28d6620d448bb6040df3257969915e87ee25ef6891961777ac",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__02__Gaceta-Leptospira-6.pdf",
+      "bytes": 679729,
+      "sha256": "bd29278b5f039d4c984f26d060d8a1ce2bc9d38d0bf396eabd8a0d00ca8547ad",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__02__Gaceta-Leptospira-SE-1.pdf",
+      "bytes": 687297,
+      "sha256": "8ea256f40e1dbb030adaa1cadc78713b6f9ed5c4ae9276506485ec87348938f0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__02__Leptospira-SEM-02.pdf",
+      "bytes": 667668,
+      "sha256": "554fcd5f51ebfeac8b20627af4931f567dac3f761799dd6ffe0abac537ac75ef",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__03__Gaceta-Leptospira-71.pdf",
+      "bytes": 679395,
+      "sha256": "c9ce143548a7785c08791856754ce1ea06932414f1d2b324b3d92f62a3b8aa00",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__03__Gaceta-Leptospira-SE-101.pdf",
+      "bytes": 680493,
+      "sha256": "0c1e1299b2f627430cb8c29499ce790fa2227e7575ccf6f74e37a42967307f59",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__03__Gaceta-Leptospira-SE-11.pdf",
+      "bytes": 684134,
+      "sha256": "158db0399dd3939741651d30b9a5ce4448de7dc6f8725c9a3a3c6bdffac30147",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__03__Gaceta-Leptospira-SE-8.pdf",
+      "bytes": 682170,
+      "sha256": "3cc3f7117c6a40d6306944865b7937867f96cc34d8813df0ba4915e9b19e6189",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__03__Gaceta-Leptospira-SE-9.pdf",
+      "bytes": 679598,
+      "sha256": "29ca1688e2dfbf4519d6a5448836cad603bdffe1881d8eaec34a4f2efb9e5cd3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__04__Gaceta-Leptospira-13.pdf",
+      "bytes": 686724,
+      "sha256": "8c0b435900ffc0ea46bfdf5988485b9d38df3820e1fd3dc6ad254034289abf27",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__04__Gaceta-Leptospira-SE-12.pdf",
+      "bytes": 684361,
+      "sha256": "e1857500740f7d0b0830823574c3326f0c3b6618db8168708832778aaace217c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__05__Gaceta-Leptospira-161.pdf",
+      "bytes": 687499,
+      "sha256": "4da0d93ca20c933fec45cdf28355b9d84996021d49afd4d0b455cb0572380b29",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__05__Gaceta-Leptospira-17.pdf",
+      "bytes": 688252,
+      "sha256": "7340c79841f26919f1fc4a11dcc6508fc672426f36acf3ffb017d672cf90962e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__05__Gaceta-Leptospira-18.pdf",
+      "bytes": 687988,
+      "sha256": "87150e8801c26ec2153159362daed3b818533c4666fc4ea1d073032c5ebdaa09",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__05__Gaceta-Leptospira-19.pdf",
+      "bytes": 688647,
+      "sha256": "3bfd2391cb292e78a5c9cc9cb332aec5a689feca67f147c2cd6370708e375c4f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__06__Gaceta-Leptospira-20.pdf",
+      "bytes": 833068,
+      "sha256": "2cc911f34f33ececfbd85b74b1eb94ca4104b6744c40a533ff0ef5ce6809b299",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__06__Gaceta-Leptospira-21.pdf",
+      "bytes": 685836,
+      "sha256": "be7a941e967848912d9255ffc3a296d07e3141df1f5b663d816f9706afa3c8be",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__06__ZOONOTICAS-SE_23.pdf",
+      "bytes": 1090125,
+      "sha256": "229b421188915d07b032b13f6bfdc7ca43e6b266cf257909fb7a628ff598e4e3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__06__Zoonoticas-SE_24.pdf",
+      "bytes": 1042363,
+      "sha256": "6357b5156d292e3e496225079b9400853a0f5f992751faa83904bd179be724b3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__07__ZOONOTICAS-SE_25.pdf",
+      "bytes": 1056282,
+      "sha256": "4827fcf47e4e76282c5c935d0fa5c3c38d882a4631caf0744a8754b4feaa9e08",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__07__ZOONOTICAS-SE_26.pdf",
+      "bytes": 1066090,
+      "sha256": "bdcb253352b3424c063230f8990f873a28f63d47467b3180679a26ef82070d31",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__07__Zoonoticas-SE_27.pdf",
+      "bytes": 1066421,
+      "sha256": "1d05828a991044aad455126a2cad63ca282db44c4673bce352110b067495c08a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__07__Zoonoticas-SE_28.pdf",
+      "bytes": 1070575,
+      "sha256": "176b1f32d82995d9fdbff08267387f47c5e751481bc2d1ee0eb1e6ec9b42dfeb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__08__ZOONOTICAS-SE_32.pdf",
+      "bytes": 1075055,
+      "sha256": "18a8ee2e534999a911e9fa8c431b99909cb0f8ce3187bbfa878a83e0c8e6be4c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__08__ZOONOTICAS-SE_33.pdf",
+      "bytes": 1082258,
+      "sha256": "73863b3d808872f16257115bfc52c154fdf55eb27a9bf4526fe157d64a90c4b6",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__08__Zoonoticas-SE_29.pdf",
+      "bytes": 1070575,
+      "sha256": "176b1f32d82995d9fdbff08267387f47c5e751481bc2d1ee0eb1e6ec9b42dfeb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__08__Zoonoticas-SE_30.pdf",
+      "bytes": 1073247,
+      "sha256": "8b67b018b89ceddb3f0d663baa94f8a0481327ae9b73bece2cc284e4f11fcfd1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__08__Zoonoticas-SE_31.pdf",
+      "bytes": 1087294,
+      "sha256": "745dbf45e4bc1b75dc6e0fde7b05a6e9d16fe2271cb971ff9f9ef04438b6f716",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__12__GACETA-ZOONOTICA-SE-42.pdf",
+      "bytes": 721339,
+      "sha256": "ea3a3ffd7318898bedc0bdb9e8bedf596f7a45de384f6884eaa65d05db466926",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__12__GACETA-ZOONOTICA-SE-43.pdf",
+      "bytes": 719389,
+      "sha256": "a161cccf0906bbb9c806ddafd0059ce241cef73ffaa1e3fdb7dcd421ff4dcb0c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__12__GACETA-ZOONOTICA-SE-45.pdf",
+      "bytes": 720046,
+      "sha256": "1d90fc0bdc8f59760615fb6bc8e6fe619087d7cecd8617e75b4e0831f0e9f888",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__12__GACETA-ZOONOTICA-SE-46.pdf",
+      "bytes": 720525,
+      "sha256": "ab4c881a165e54aee348c6cf82deeb7499d3455adc576151d170bc6d773f4156",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__12__GACETA-ZOONOTICAS-SE-44.pdf",
+      "bytes": 720427,
+      "sha256": "1873e445b17133da94e30d2249d14ce0e8c3a321f0fdfc589b782481edd72128",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2022__12__GACETA-ZOONOTICAS-SE-47.pdf",
+      "bytes": 712589,
+      "sha256": "55d4f522d2b98fa5f15d9f03256a38f5a05603da0b3d69626ea747a553e96ddd",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__01__GACETA-ZOON-SE-48.pdf",
+      "bytes": 720395,
+      "sha256": "189e1020f1cc93412e4f9328b8954449e07b503735628e404b94b29f554a232e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__01__GACETA-ZOONOTICA-SE-51.pdf",
+      "bytes": 714835,
+      "sha256": "f2d857a9871ded9fd614f4fa0b3721ff7a2bf770c5cfb9826ebe1d4e4b422187",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__01__GACETA-ZOONOTICAS-SE-52.pdf",
+      "bytes": 715366,
+      "sha256": "cca8441ad8d8ae58c77135f8e96d3181f26b6124accff38bfb092629deab4a04",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__01__Gaceta-Zoonoticas-SE-49.pdf",
+      "bytes": 710547,
+      "sha256": "4dc4306720d0c4e3316c2460585721fb8c32db686f2ce9b8d03dbd049852fc2d",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__01__Gacetas-Zoonoticas-SE-50.pdf",
+      "bytes": 711813,
+      "sha256": "2eca2c1543eac40e5f704b6b1352e8a47822bf2e87855de23d34db4ec4b8b7d9",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-1.pdf",
+      "bytes": 184321,
+      "sha256": "6ebbe1402f9b9d8f6d131c538bb08b624dd7ed0499065b663d163c165cefb9ff",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-10.pdf",
+      "bytes": 472119,
+      "sha256": "0af953a28c1ea5414307222e1ddc3849c5f1632c8a2a38ce616c8767eac18ceb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-11.pdf",
+      "bytes": 348844,
+      "sha256": "c436d2d1304abde1d97f6a52964cc5cb2759ccc31dbd2f0f7e62af166096dff0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-12.pdf",
+      "bytes": 351477,
+      "sha256": "eae740e3a6dccd5316e5e14e4c56a5963bbba32ab72ba5d20f7322eb84ccff44",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-14.pdf",
+      "bytes": 309569,
+      "sha256": "2b35ad3f5ce886b11748cad5a418a529e621c50c1465b9a919bc03be35c46866",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-15.pdf",
+      "bytes": 310105,
+      "sha256": "19d9f6065d3b71094ba389e55a4c0aa1afa5a1a477d261a8b96b32005eaac10c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-16.pdf",
+      "bytes": 312155,
+      "sha256": "bc4a51f6377ff349a0200570cc38a13caaa0cba2f9e56a90f04886a4e24b8b6c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-17.pdf",
+      "bytes": 312923,
+      "sha256": "ef83940e39efa9939132447fd5b536a935157bd689b8a30846f25a7fbd8edd74",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-18.pdf",
+      "bytes": 313069,
+      "sha256": "53dc977bc57a89b68a9bc62b9fe2ea1cdfcc1dc381ffe01a3615cb4b6e0d1b78",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-19.pdf",
+      "bytes": 313166,
+      "sha256": "987b2fc4655b6040ae7fb897e80bf66e025c2d8cc96d0f34b27e7bdf92ea924b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-2.pdf",
+      "bytes": 194205,
+      "sha256": "b355966ee9ce0d8faf2a0b0acdc48f592ff4651f4fed6d9c813e1793a7584b12",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-20.pdf",
+      "bytes": 313407,
+      "sha256": "1c32a048168c4df04c74ddd7603b594fd12cb566a5a2418aaeb3a6f4e4673c84",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-21.pdf",
+      "bytes": 501312,
+      "sha256": "3891dcef1d3e4a493693d34b49db706d7706974b629f59248c5b16707025a886",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-22.pdf",
+      "bytes": 307876,
+      "sha256": "033e3c5c87890a2581e3afe2993f3410f03f7ff7482553a58902da2460c8bd17",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-23.pdf",
+      "bytes": 308018,
+      "sha256": "3059349ea980e6c12fd73521d00b95c9a1e6d359b7d811ffcb3062fe4eec012c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-24.pdf",
+      "bytes": 309354,
+      "sha256": "77bd084c5d89428ae76befb667630a9b0bcef3ae51972a0826713c6955fa8c7a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-25.pdf",
+      "bytes": 502618,
+      "sha256": "920fff4830ccb304325cf4c9fb54677ed2d64ce4e1abec165404fce7d494edf4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-26.pdf",
+      "bytes": 503180,
+      "sha256": "99d6f55082e019fb319105b802307014e0820c175e0fff483ebf06764d199e66",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-27.pdf",
+      "bytes": 502987,
+      "sha256": "8206fafdd0c743f79e689043289a60a04a0fbc520d8217b374cdef99b1f79ac2",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-3.pdf",
+      "bytes": 194745,
+      "sha256": "5b840d5f0e64d2a46cdcba90b8eae4c89219e14557f519daeb5f3fb677e867a9",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-31-1.pdf",
+      "bytes": 510714,
+      "sha256": "ca3f2b2a45b81605f4a935d3e40602090a5cb0ebe5b32e479230eb6062fea75a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-32-1.pdf",
+      "bytes": 509122,
+      "sha256": "2be0417c8fbacb75ef46294fe028dcea6e156f4dc00552305ef7656ae9cad1e8",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-33-1.pdf",
+      "bytes": 505522,
+      "sha256": "9b7f79708b52fbabe2b88ab2813d242fef01574541b086cf65547bf5c74c0644",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-34-1.pdf",
+      "bytes": 505720,
+      "sha256": "9acdf7f3e53c62bf14e7d5a63eebc4060594a787cfcb5ba6aa21b1699724ff6b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-35-1.pdf",
+      "bytes": 507401,
+      "sha256": "1d388b41a411a583a1b6b3076890126cb6eaba12c3dbdc8544eab90a2acf7e28",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-36-1.pdf",
+      "bytes": 507438,
+      "sha256": "63c81c7b346dd4952b2a9eda9398a108faa18b36778e6f0b2a90113c670ef2c3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-39-1.pdf",
+      "bytes": 508684,
+      "sha256": "9f421dcf32b08a669592ab6f5277bed81849251c3c67be8310c893ce4f1f0d97",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-39.pdf",
+      "bytes": 508684,
+      "sha256": "9f421dcf32b08a669592ab6f5277bed81849251c3c67be8310c893ce4f1f0d97",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-4.pdf",
+      "bytes": 272571,
+      "sha256": "073b330d1af6f43d57855b010daa43c9e146be3ab33ef1cb9a9ed53b686a62d6",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-5.pdf",
+      "bytes": 812276,
+      "sha256": "0fe277b4dcef51a471e376b55a6bdbf4610267b2146862dd70e8dc43a2598e55",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-6.pdf",
+      "bytes": 835087,
+      "sha256": "0eaa29ce88bef93a3c50bdce87ce51405cd1aa4a74d3af4c7fafa7c6b2036ea1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-7.pdf",
+      "bytes": 814884,
+      "sha256": "106b5a0289debf1fce711ec8db57e8355e72effedc9d8a623a39064eebe31821",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-de-zoonoticas-SE-8-1.pdf",
+      "bytes": 468150,
+      "sha256": "676ebff2b9d8c41e11f5b846134013384067b382dfc8ee95e2fa4e337bacaef2",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-zoonoticas-SE-37-1.pdf",
+      "bytes": 507497,
+      "sha256": "6436902b302d80459643b6de04a72240734199df9712ce1c806e56fa2eddfb3b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-zoonoticas-SE-40-1.pdf",
+      "bytes": 508668,
+      "sha256": "6a4c4119a4ee251f65c08c8988594c601435e57582565294ab2637d6606ee755",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-zoonoticas-SE-41-1.pdf",
+      "bytes": 508853,
+      "sha256": "9f3dec232d65b0eadf0243dfdef1be5c006ee075a124d549ab5d440497b9d414",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2023__11__Gaceta-zoonoticas-SE-42-1.pdf",
+      "bytes": 508896,
+      "sha256": "5d8d5edd4fc2cc96c9da67e0251b5f4c2a6d30f919129390a8d5769f196cd805",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-43.pdf",
+      "bytes": 509540,
+      "sha256": "366f8383f424cb90eca119606345d99906ede52c95062d406dba4c2e4ffd28e6",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-44.pdf",
+      "bytes": 510060,
+      "sha256": "12c13dd78ecf10f51bf84d5f3e66639e8215faba280b0deeba5e632590bde2da",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-45.pdf",
+      "bytes": 510336,
+      "sha256": "b0c185c996e43c66364766154d2cd35ff1ffadd51cfc815d31dac95b702aa5e1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-46.pdf",
+      "bytes": 510358,
+      "sha256": "d1977b44e3de90220631a1c2ca9a94b3965b642b459af1e502ed797431d7408e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-47.pdf",
+      "bytes": 510404,
+      "sha256": "ce9b02c29f91ba336c8883d83595647ebac3c0a1438dff6ed5414fc500161688",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-48.pdf",
+      "bytes": 511277,
+      "sha256": "48676bd10f75d5f56924edf910c50351f77efef8a6b51810f91d8a7f4af5300a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-49.pdf",
+      "bytes": 511500,
+      "sha256": "a39c2455d1734ba15a3e6a801eea3208063c3d69df52302b56b5d68febc88ced",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-50.pdf",
+      "bytes": 511730,
+      "sha256": "74428d56a0d7a518b1367e93a706d2b448fb51178b0cf809da7f9e7421aae4db",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-51.pdf",
+      "bytes": 512076,
+      "sha256": "3fd197033604825a3fd758c9dc9258c886afd92b2670445980d521a7a8c9b20b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Gaceta-de-zoonoticas-SE-52.pdf",
+      "bytes": 516740,
+      "sha256": "3ba71175f7b5f7a09b12e11bb1d849a31ef54a7fab5495759b3e5ff16d83c130",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Zoonoticas-SE-01-2024.pdf",
+      "bytes": 478333,
+      "sha256": "2b23470b7c16f14c6fe6ba7cf034497414285a6c8bbab8963d2eb0ae88fd9c54",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Zoonoticas-SE-02-2024.pdf",
+      "bytes": 481829,
+      "sha256": "455c7fee6fca0d0f20e12b062fd93561dfa84cf96e3d3675f8784bed19ffd5ac",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Zoonoticas-SE-03-2024.pdf",
+      "bytes": 491952,
+      "sha256": "223a59697b5c448eaeb0dbba13a153c81ea91e330015de35d4912e39e9ac3b6b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Zoonoticas-SE-04-2024.pdf",
+      "bytes": 492210,
+      "sha256": "7f981921c13df8ce5810e9c5dbd5db816e02158dfe65a15e8eea4502e8d04f65",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__02__Zoonoticas-SE-05-2024.pdf",
+      "bytes": 492326,
+      "sha256": "5aba370bd9f898d50dfcb70c90ac740e50b544f093238bb47cacbdf6e5e7b491",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__05__Evento-Zoonoticas-SE-17-.pdf",
+      "bytes": 402873,
+      "sha256": "40375cfd7d5db246ee1e7ca2aaaa01b568694acc8dd6a96c2c251af3e5f5877e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__05__Eventos-ZOONOTICAS-SE-18-.pdf",
+      "bytes": 403474,
+      "sha256": "981ab26306b81c465402ec2405f71840bf06138c36aabfe55bd949d02a97fcbd",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__05__Eventos-ZOONOTICAS-SE-19-.pdf",
+      "bytes": 407022,
+      "sha256": "2d26f08c5ecbfadc8784454ed1c00cb771932e969ada1713b1ffe1cad02c5b34",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__05__Eventos-zOONOTICAS-se-15.pdf",
+      "bytes": 400381,
+      "sha256": "493c589edb41e04f537c832a9fa63aa8bdf3ef48eb2ace4c74e196ef0211335a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__07__Eventos_Zoo_DNVE-SE-21-4.pdf",
+      "bytes": 377019,
+      "sha256": "7058b7e8871f6bc32db31495de6a520a11f23993cbdb9a7b23c134b6ed2c8b49",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__07__Eventos_Zoo_DNVE-SE-22.pdf",
+      "bytes": 377257,
+      "sha256": "5b1bdfc46c6634e99ff9a9a553274bd85fa4ccb0249d7d0f8b1a42041a22535c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__07__Eventos_zoo_DNVE_SE20.pdf",
+      "bytes": 451477,
+      "sha256": "42bf27931ad63f355545ccb57247e83d276805aaddb91f863658dd58d93dfb07",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__08__Eventos_Zoo_DNVE-SE-24.pdf",
+      "bytes": 377860,
+      "sha256": "fcc43dd3863f6cc5f073fc90cce654b72361e3e4b4c075dd9ad076b506f3225b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__08__Eventos_Zoo_DNVE-SE-25.pdf",
+      "bytes": 387966,
+      "sha256": "e349ca0b268b945df325e27bc8f6d79fb75317b2d80b17aa8c08a1919859a93a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__08__Eventos_Zoo_DNVE-SE-26.pdf",
+      "bytes": 383797,
+      "sha256": "36c441a37113f5540741ff0fb161db95fc3d02cf16aa8c440f5030a988f2c74f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__08__Eventos_Zoo_DNVE-SE-27.pdf",
+      "bytes": 387053,
+      "sha256": "005782b4be0f72c8fb5a2f78ab41c3d230b984e5411ce941c68a52b090bbcae1",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__08__Eventos_Zoo_DNVE-SE-28.pdf",
+      "bytes": 390518,
+      "sha256": "1cf04698afdd105cbc1ace100deb846930b5c80fe33d9838b4bb87c5ba1bab62",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__08__Eventos_Zoo_DNVE-SE-29.pdf",
+      "bytes": 390617,
+      "sha256": "e342e9c8f7eda7ab63d17f12b3c75b426a9fc7168e4395e75d60a2f994c4edc7",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__08__Eventos_zoo_DNVE_SE23.pdf",
+      "bytes": 377440,
+      "sha256": "46c3c5029ff0bb6460eaf3532a30b02e6f7eebd62f7846f047b71fe3c8c270e4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__09__Eventos_Zoo_DNVE-SE-30.pdf",
+      "bytes": 451189,
+      "sha256": "59a30ee5d6935bdb2079ea89a366920f3c0786552f0299f9b0229607bd64f13b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__09__Eventos_Zoo_DNVE-SE31-.pdf",
+      "bytes": 390983,
+      "sha256": "52c89ee252b6f681d4089bc20fb8f99bdd1a0b3a6c8998d0d4910d877b6fb961",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-SE-33.pdf",
+      "bytes": 389035,
+      "sha256": "7176866be7301b45f912058049c1c419aa0c5bf8a87da06226abf63e5a15dcbd",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-SE-34.pdf",
+      "bytes": 392302,
+      "sha256": "cbed772505e4366774ee75769f2ea547a428f351645b8019552f2ae4622083cb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-SE-35-1.pdf",
+      "bytes": 392569,
+      "sha256": "6eea2aa6391449cd5ca1ba07ce2078f021797a2ad412106c52d3e4a94d15d6b6",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-SE-36.pdf",
+      "bytes": 395254,
+      "sha256": "47c198ff548e920771fdb381bb6be12933baa88444e9a8f08684309560d0278e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-SE-37.pdf",
+      "bytes": 395294,
+      "sha256": "f820b3f8c2428b0742df14140ccf0d0835e3b3922d13cf9dc4387f316ddfe6e7",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-SE-38.pdf",
+      "bytes": 398549,
+      "sha256": "866d424ee05e543ad7700cee6083d71aef76922da608f0a4dd9d8db7599bf78e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-SE-39.pdf",
+      "bytes": 395764,
+      "sha256": "0618b995d1a367c6e9402a4f8d8d42bccbd66709cd6850ecc71288407fe441ae",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-SE-40.pdf",
+      "bytes": 396048,
+      "sha256": "762a849e8a6c315bbc417fecf7003209363075c27d882ad90e31fc995d7f6298",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-SE-41.pdf",
+      "bytes": 390355,
+      "sha256": "460f4942ad8eabf033fcb1b54909f0bfc83cb3ac53d3f942436b2eec7b22a265",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__10__Eventos_Zoo_DNVE-_SE_32.pdf",
+      "bytes": 390904,
+      "sha256": "0c75691941740b4579b684574e9686d9ea8688c97959729fc1f4af04c58d59d4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__11__Eventos_Zoo_DNVE-SE-42.pdf",
+      "bytes": 460491,
+      "sha256": "597c6262ec6a629f9123e1a3c48e2b11d809002010429a9266b6ce3c11350867",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__11__Eventos_Zoo_DNVE-SE-43.pdf",
+      "bytes": 398020,
+      "sha256": "224846b58fe47bc77ed52a559f40c872a5e5105be7e26e8fbbe223522bc733ab",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__11__Eventos_Zoo_DNVE-SE-44.pdf",
+      "bytes": 398218,
+      "sha256": "9b3c5133ce41073732d652101e6dd66b7dd9d0490d1b2d04ff2292763beb8d88",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__12__Eventos_Zoo_DNVE-SE-45.pdf",
+      "bytes": 406291,
+      "sha256": "d1e1918e39234e6e19d64221029226015a42d975be5c2efc16c0200f4db3fadb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__12__Eventos_Zoo_DNVE-SE-46.pdf",
+      "bytes": 406435,
+      "sha256": "b0fca36de37e8990fec8f8ff39732f315b65e9461dc4b6978e2a21415668b7ff",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__12__Eventos_Zoo_DNVE-SE-47.pdf",
+      "bytes": 406633,
+      "sha256": "2fc1138d545cbf6172efe50d671ce9a59f7c12fc594c52663dbfe54cec045884",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__12__Eventos_Zoo_DNVE-SE-48.pdf",
+      "bytes": 404476,
+      "sha256": "06cda36729030a3ce3281145424aa117d61d772a4a065996102e0c9e0024a089",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__12__Eventos_Zoo_DNVE-SE-49.pdf",
+      "bytes": 410319,
+      "sha256": "abc248defdb5efdb4aef549881484d7fa8df967892644f28719a2523d2c59c2a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__12__Eventos_Zoo_DNVE-SE-50.pdf",
+      "bytes": 408500,
+      "sha256": "5b47a0c9b06af50875c45ea1d576c7a9e2b31f8aeb114d8635947bf81c1bf39a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2024__12__Eventos_Zoo_DNVE-SE-51.pdf",
+      "bytes": 408477,
+      "sha256": "9736ad29ba0c40b31eb8f367cc6ce56be60fb2d99a970180a189b2ec7fd96df4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__01__Eventos_Zoo_DNVE-SE-52.pdf",
+      "bytes": 479666,
+      "sha256": "df851d6ad75a0f371bffae6da89b0705c81ac800fc67f100cb5cb278d87d865c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__02__Eventos_Zoo_DNVE-SE-01-02_2025.pdf",
+      "bytes": 418954,
+      "sha256": "11f146b76705ce22c9b4e79448386ccb0ad6600e975b83984bd066e172f2b565",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__02__Eventos_Zoo_DNVE-SE-01-03_2025.pdf",
+      "bytes": 427038,
+      "sha256": "20480ce5616d0c93e5ee06e59cb18a6d3cd800550d0947c99b3e692b023ce65f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__02__Eventos_Zoo_DNVE-SE-01-04_2025.pdf",
+      "bytes": 432030,
+      "sha256": "1a5675913bbfaa4f4e0b5634b38cc1df64b3c65316f4c30f39cebc08244b8c43",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__02__Eventos_Zoo_DNVE-SE-01-05_2025.pdf",
+      "bytes": 437220,
+      "sha256": "f86434e9c12dc895b6f0ed30891aa260f27142d4704550a3da89cdd7fdfd338d",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__02__Eventos_Zoo_DNVE-SE-01-06_2025.pdf",
+      "bytes": 438918,
+      "sha256": "fd95c9adbba53dcf077688b9832432501220324520638e3d5536937599a1f168",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__02__Eventos_Zoo_DNVE-SE-01-07_2025.pdf",
+      "bytes": 439003,
+      "sha256": "2133e1010da48e73b637cef787d30e67c87e978b7c989fc8e94ef23a3e603df9",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__02__Eventos_Zoo_DNVE-SE-01-08_2025.pdf",
+      "bytes": 439317,
+      "sha256": "2ca415ceebb9963383d8a0746b149b5ee8278e61c793fccd2401a05e20b1e9f0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__02__Eventos_Zoo_DNVE-SE-01_2025.pdf",
+      "bytes": 404898,
+      "sha256": "0edd1c55724b419929767af9a67d15976ca7eb650a3db220f3d83aba0aa8134b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__03__Eventos_Zoo_DNVE-SE-01-09_2025.pdf",
+      "bytes": 439336,
+      "sha256": "a02757840f350badd82c3d9ab08738983629cc87b618e240d438715f2240ec60",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__03__Eventos_Zoo_DNVE-SE-01-10_2025-1.pdf",
+      "bytes": 446798,
+      "sha256": "252b8232c7d0ee567d863e6e573e1ed8be2660da4c420e973bbffea24febc710",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__03__Eventos_Zoo_DNVE-SE-01-11_2025.pdf",
+      "bytes": 442489,
+      "sha256": "f20225be3e9a707e07189a781de960523af19fc5ac57fa32c1dbe1618f02af8d",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__04__Eventos_Zoo_DNVE-SE-01-12_2025.pdf",
+      "bytes": 445211,
+      "sha256": "b0e3d154f714736ffb579720b62624be21f34a526236ed89f947147646f01df0",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__04__Eventos_Zoo_DNVE-SE-01-13_2025.pdf",
+      "bytes": 454699,
+      "sha256": "282e68813d243266c05a860f594fdc72f2fbb69ffe733d7f9ad441bbdf0b1a32",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__04__Eventos_Zoo_DNVE-SE-01-14_2025.pdf",
+      "bytes": 455006,
+      "sha256": "4d43452442136d4842b78251222d54b6d6b52eb64d5f367f5b3df6661ad04f57",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__04__Eventos_Zoo_DNVE-SE-01-15_2025.pdf",
+      "bytes": 456720,
+      "sha256": "586d04c09ebec403574d0cabea71c778ff6e72b3d3668d93d66506611a93d39f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__04__Eventos_Zoo_DNVE-SE-01-16_2025.pdf",
+      "bytes": 468962,
+      "sha256": "d1bef1368b4deb76cf0660ccd5ddfaf1cd25e3a0189ab2e038d060c9c6224b14",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__04__Eventos_Zoo_DNVE-SE-01-17_2025.pdf",
+      "bytes": 469248,
+      "sha256": "cdcabfd3416d6ac414fee901c419b62d8415199f8205550b938e030ad0158e2a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__05__Eventos_Zoo_DNVE-SE-01-18_2025.pdf",
+      "bytes": 460600,
+      "sha256": "2438872fc5167e056be3aaa9bca4af15cd2f7badcf372d5c19bda752bad64db7",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__05__Eventos_Zoo_DNVE-SE-01-19_2025.pdf",
+      "bytes": 470538,
+      "sha256": "14dffc2004f74613609c52de045a87c4e6c5d7d8cc32f22cfd3569d0c010973d",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__05__Eventos_Zoo_DNVE-SE-01-20_2025-1.pdf",
+      "bytes": 468090,
+      "sha256": "eb493b0eebaaa1b393903365946e3b080538aec00bfc8701b086815b1da6c23b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__05__Eventos_Zoo_DNVE-SE-01-21_2025.pdf",
+      "bytes": 468297,
+      "sha256": "8cae6efe8198ea2aa23327f1732c5b808dd8963e8ca375d11362cf1ef49188af",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__06__Eventos_Zoo_DNVE-SE-01-22_2025.pdf",
+      "bytes": 468452,
+      "sha256": "4725170facd69764d40b722caa8b31d95ff6386a61cc323282bb042b83ab78bd",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__06__Eventos_Zoo_DNVE-SE-01-23_2025.pdf",
+      "bytes": 1634724,
+      "sha256": "ae801cea179282bb2582564f49a8aba77d5d84225b0d2ce5f06131c24b5c32c6",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__06__Eventos_Zoo_DNVE-SE-01-24_2025.pdf",
+      "bytes": 1632578,
+      "sha256": "66b03908bdb05cb787af6dca6c23c6cd88e0b8e4ce740243b9607245669137c3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__06__Eventos_Zoo_DNVE-SE-01-25_2025.pdf",
+      "bytes": 1634276,
+      "sha256": "acb003ca51b8287264f7ccd6738e203739f38633c14900213f77b70e2372f3e3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__07__Eventos_Zoo_DNVE-SE-01-26_2025.pdf",
+      "bytes": 1101327,
+      "sha256": "e9df025fdb55a09d2e9794a10c23d1fa144a770f2fcf02a4554b5544f1641d82",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__07__Eventos_Zoo_DNVE-SE-01-27_2025.pdf",
+      "bytes": 1101006,
+      "sha256": "41fe49fdcc0936cee70138b2c2ff8e7ae4660bb37e1eb80c22b6531393fd9595",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__07__Eventos_Zoo_DNVE-SE-01-28_2025.pdf",
+      "bytes": 1091334,
+      "sha256": "63adf6020daeba1429d0b5db46642c248fd1d282ca5dd1cfee3a121d2911613d",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__07__Eventos_Zoo_DNVE-SE-01-29_2025.pdf",
+      "bytes": 1090644,
+      "sha256": "147a289f30bab165e21ba047229b1d5f533cade493c43d1c41c57342ae0cd6d7",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__08__Eventos_Zoo_DNVE-SE-01-30_2025.pdf",
+      "bytes": 1090283,
+      "sha256": "c688bf0c8e0041b483a8ab71305a02fbeb4ac56b3776bcd5f626f3af39464372",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__08__Eventos_Zoo_DNVE-SE-01-31_2025.pdf",
+      "bytes": 1090501,
+      "sha256": "d8d5faae5693bd15e8bdbc4aa5df76a480b9b12844db73a0efbed8100ffef25e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__08__Eventos_Zoo_DNVE-SE-01-32_2025.pdf",
+      "bytes": 1090065,
+      "sha256": "3e134b0cd079f423ca5e1f89ff1735f4225a6bf15499c3a09e0da9b6cc24fdb3",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__08__Eventos_Zoo_DNVE-SE-01-33_2025.pdf",
+      "bytes": 1090675,
+      "sha256": "e2e85922f77eecf8c3c36ebcd7540e1138b38cb702c563e4b8c12b62e17ba9e5",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__08__Eventos_Zoo_DNVE-SE-01-34_2025-1.pdf",
+      "bytes": 1091644,
+      "sha256": "d53ef6bc8e27b275af75b4f92c66dbd2f11ba32dd69a6578fddf21d1e46b3b1f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__09__Eventos_Zoo_DNVE-SE-01-35_2025.pdf",
+      "bytes": 1091205,
+      "sha256": "33251c34e1a79fc289750bc4e5449d270e3262a64019150446fcc7cc42b98229",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__09__Eventos_Zoo_DNVE-SE-01-36_2025.pdf",
+      "bytes": 475580,
+      "sha256": "b5413d742f20b2f7ae4ef7de074aace52d8a373e6fe187f47a8f0810b16aa576",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__09__Eventos_Zoo_DNVE-SE-01-37_2025.pdf",
+      "bytes": 479847,
+      "sha256": "196ae71bc4ebc66d01b537a19e414f8eea82f479ee07cd2048c905eb0829f4bd",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__09__Eventos_Zoo_DNVE-SE-01-38_2025.pdf",
+      "bytes": 480484,
+      "sha256": "f4202a9c97e0bf07664fc83392130709ac0bcf4f0974bb53439be83f67ce04a2",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__10__Eventos_Zoo_DNVE-SE-01-39_2025.pdf",
+      "bytes": 480552,
+      "sha256": "88ff8b6f23aa841e1f6624e6d2a3304e7ce2f9bf25508e0180e07a5681516695",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__10__Eventos_Zoo_DNVE-SE-01-40_2025.pdf",
+      "bytes": 494100,
+      "sha256": "c4b5b98e6d691a141e39660b74ebcec82b74558aaaeb8177a1efccb370ddcb0e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__10__Eventos_Zoo_DNVE-SE-01-41_2025.pdf",
+      "bytes": 494601,
+      "sha256": "1ef934f56106d2dc3e1b59a7a3cb3523d138e9a1b315eacc3ddd99a532158301",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__10__Eventos_Zoo_DNVE-SE-01-42_2025.pdf",
+      "bytes": 494893,
+      "sha256": "b8f8ec4b89d3cbe36d578958135af4919bbb0f992f3f961930261382830447e8",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__10__Eventos_Zoo_DNVE-SE-01-43_2025-1.pdf",
+      "bytes": 495275,
+      "sha256": "8a739de2016cfd4ebc9d0ab1b9b2dec6b5923622469518a9e9fa8d847a280206",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__11__Eventos_Zoo_DNVE-SE-01-44_2025.pdf",
+      "bytes": 423729,
+      "sha256": "a970c6c13df468c3e1bfe80d23ab1152cd30765a31e12b1018b3cc0b2c61db3e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__11__Eventos_Zoo_DNVE-SE-01-45_2025.pdf",
+      "bytes": 432856,
+      "sha256": "c20bac9970dc48ce9cdcd997c011028b8e8fd069fba0404ce5c4d74d2ccb8d89",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__11__Eventos_Zoo_DNVE-SE-01-46_2025.pdf",
+      "bytes": 500792,
+      "sha256": "d5976a53d86d7e4662d60e93ec72569b103d5b580b79f3292b06aae3a24cf598",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__12__Eventos_Zoo_DNVE-SE-01-49_2025-1.pdf",
+      "bytes": 502191,
+      "sha256": "a2bc49527bfeef6a9d81e29f866f776232f51635190904e099fbba26e8b6dac8",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2025__12__Eventos_Zoo_DNVE-SE-01-50_2025.pdf",
+      "bytes": 501767,
+      "sha256": "54ebcff683b691fa27f73e1e391c15fdcd031b28fa2aa97f4a49f66c31b249e7",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__01__Eventos_Zoo_DNVE-SE-01-51_2025.pdf",
+      "bytes": 503333,
+      "sha256": "26f6edf7120ace720a76919a50f6ef95328b2c8a2a420e6692c343ae7eb8b742",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__01__Eventos_Zoo_DNVE-SE-01-52_2025.pdf",
+      "bytes": 503430,
+      "sha256": "d24c698d60d4b35552b01077398c29beb4c1f62d438e1be11a2a0dbdd122e97b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__01__Eventos_Zoo_DNVE-SE-01-52_2026.pdf",
+      "bytes": 421978,
+      "sha256": "51ead15181ac57948f6ac681b8bd1c8bb9a74255f536116b902e923d2f8e4268",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__01__Eventos_Zoo_DNVE-SE-01-53_2025.pdf",
+      "bytes": 501310,
+      "sha256": "dec908d76e7b2b8a13f4281cd7ac420bc95117efee254902c03f600e62b02c49",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__01__Eventos_Zoo_DNVE-SE-02-52_2026.pdf",
+      "bytes": 443153,
+      "sha256": "04c3d453521396f59361bb202ba7969e14b18ed654b44ed053fac3242bb5026e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__01__Eventos_Zoo_DNVE-SE-03_2026.pdf",
+      "bytes": 441337,
+      "sha256": "e88d7eb1babb144ef30cd8859cca56c85219ba7097b2b67f9a68d9a2b375b06a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__02__Eventos_Zoo_DNVE-SE-04_2026.pdf",
+      "bytes": 441254,
+      "sha256": "a4988e18bc293ec369acdcd56d08d8caadfee342b9092570d8dcb35aba074a11",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__02__Eventos_Zoo_DNVE-SE-05_2026.pdf",
+      "bytes": 446218,
+      "sha256": "66c9d73df59b69b431b63e597937c20cf3be48b4fb79c0723545a10343830ad2",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__02__Eventos_Zoo_DNVE-SE-06_2026-1.pdf",
+      "bytes": 446032,
+      "sha256": "be710fa9595cad35be581d716fab8ac6edd0a2debd0e08e99d1fb1b23ae4f24b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__03__Eventos_Zoo_DNVE-SE-07_2026.pdf",
+      "bytes": 447917,
+      "sha256": "7598859774ed10351f4dbb973e966f69113551a4b6dc818de2c1a9ac3720ff47",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__03__Eventos_Zoo_DNVE-SE-08_2026.pdf",
+      "bytes": 448231,
+      "sha256": "b2b8d0037035fdc72f4074ae5719432ccecb53c3cb24226e64a699febbe0b521",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__03__Eventos_Zoo_DNVE-SE-09_2026.pdf",
+      "bytes": 450392,
+      "sha256": "2d61270c7a78cf58b2238f5135e436bac0dccbe1f4d7311aa8d443035b94942b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__03__Eventos_Zoo_DNVE-SE-10_2026.pdf",
+      "bytes": 463527,
+      "sha256": "58c266e9d73deb58a6f954d0e04064db51efb3420bb618be35fe6dd0f6f8501e",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__03__Eventos_Zoo_DNVE-SE-11_2026.pdf",
+      "bytes": 463799,
+      "sha256": "062b8c644ea17fafc5a44e531ce4e85d515373307e2a22f964de947d50433a77",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__03__Eventos_Zoo_DNVE-SE-12_2026.pdf",
+      "bytes": 466561,
+      "sha256": "52748b0f8cdba23e9889661fe68b2c068d08438e983ad14d4f5a71d9faced93b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__04__Eventos_Zoo_DNVE-SE-13_2026.pdf",
+      "bytes": 479599,
+      "sha256": "e03c1b0551ef19a4fa596b20bb0dce743e22546bcb6e1a875b811f06bf93d36f",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__04__Eventos_Zoo_DNVE-SE-14_2026.pdf",
+      "bytes": 402339,
+      "sha256": "a63654fe8909f0879aa3ea0768ce8d17e04fe215789799acd3743122c83a46ee",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__04__Eventos_Zoo_DNVE-SE-15_2026.pdf",
+      "bytes": 481864,
+      "sha256": "7148afb32da455f43f21ccedc8b527ba105d5646ac04e47bdff44b25ad157fc4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__04__Eventos_Zoo_DNVE-SE-16_2026.pdf",
+      "bytes": 485108,
+      "sha256": "36b8a44f79d72392983976e6793548abf399d3ca1e0271b662064ea3908920af",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__05__Eventos_Zoo_DNVE-SE-17_2026-1.pdf",
+      "bytes": 404195,
+      "sha256": "523d21846d997309ac4c187854620011be818a53444454018e462f42edbb6b77",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__05__Eventos_Zoo_DNVE-SE-18_2026.pdf",
+      "bytes": 486513,
+      "sha256": "1f0681f0b062c85e73313b224d0d95a09c4ad5d9532af6b7ff7b48760fdb0352",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__05__Eventos_Zoo_DNVE-SE-19_2026.pdf",
+      "bytes": 486650,
+      "sha256": "8c679dd282f8aa71b60576f4dfaabe66831475c2a0a1009c59ecfda804e3a077",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__05__Eventos_Zoo_DNVE-SE-20_2026.pdf",
+      "bytes": 419209,
+      "sha256": "39f6bac21370a80634a7796eb9dafac7a6446e44c36afed48476473c795f6953",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__06__Eventos_Zoo_DNVE-SE-21_2026.pdf",
+      "bytes": 473833,
+      "sha256": "4ea77d2f6836f87996a5d07ff740887c85387d750b2311b0befdbd7cf90e2fd5",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__06__Eventos_Zoo_DNVE-SE-22_2026.pdf",
+      "bytes": 473934,
+      "sha256": "ece3b1df5ea5aa9b42e372a9dd71a7bc8ca4c7cf30185db256324da255ea46f5",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__06__Eventos_Zoo_DNVE-SE-23_2026.pdf",
+      "bytes": 487296,
+      "sha256": "45bf7da81880e5267eab56b9195aaca418e2dee2ac0eb2db614652dd942c4dbf",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__06__Eventos_Zoo_DNVE-SE-24_2026.pdf",
+      "bytes": 473743,
+      "sha256": "5ec7802af4a04baad307d74aad5a08566ab4b890d10e773fc04d9a81d7dc1bb8",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__07__Eventos_Zoo_DNVE-SE-25_2026.pdf",
+      "bytes": 474832,
+      "sha256": "78bc316adcc0b793c9a025f396f7258c14a5cf70528aa43753be90a4085f9db2",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__07__Eventos_Zoo_DNVE-SE-26_2026.pdf",
+      "bytes": 470524,
+      "sha256": "afea3e61d07a37cbab3af68fdbe8ff1749cb0f49f7365e63ee5cd7446e46a46a",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__07__Eventos_Zoo_DNVE-SE-27_2026.pdf",
+      "bytes": 471144,
+      "sha256": "936a3e2c876ae8422a52a9e82f40a6d8a17499990e991733355740d1504345c4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__07__Eventos_Zoo_DNVE-SE-28_2026_v2025.3.pdf",
+      "bytes": 404351,
+      "sha256": "857cfeb1481677f731e3c1383f0c2058756b4c97db0bff9cb3cfd890a8640ddb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__07__Eventos_Zoo_DNVE-SE-29_2026_v2025.3.pdf",
+      "bytes": 402624,
+      "sha256": "6919af2e08ab1724b198bdb36f035e059103da735fbce579e2d96f7c94437fed",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__08__Eventos_Zoo_DNVE-SE-30_2026_v2025.3.pdf",
+      "bytes": 401405,
+      "sha256": "023de3417216e5c96d4b5b949c7dea243c495e30cd8cfc4cf608aeb2e067ed54",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__08__Eventos_Zoo_DNVE-SE-31_2026_v2025.3.pdf",
+      "bytes": 405909,
+      "sha256": "52fb139574db8ea4dcd1e271588f141f3bfa12f96431982331aeaf013ea61775",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__08__Eventos_Zoo_DNVE-SE-32_2026_v2025.3.pdf",
+      "bytes": 407088,
+      "sha256": "82e070a8f5dbbdb0a38f3ab8da4ae343eb236d5ac5db057d9995928062ceef70",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__08__Eventos_Zoo_DNVE-SE-333_2026_v2025.3.pdf",
+      "bytes": 406597,
+      "sha256": "ac7ff5e1d844c75fca6ffe5e0d1ad2cfd7ad31f56d75000ffde43f9c44539dd4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__09__Eventos_Zoo_DNVE-SE-34_2026_v2025.3.pdf",
+      "bytes": 416803,
+      "sha256": "8dfb5cac9eef9553a335a97b5b5300b0b500a5fc9aa2d42efe17627d98d6e5c7",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__09__Eventos_Zoo_DNVE-SE-35_2026_v2025.3.pdf",
+      "bytes": 419044,
+      "sha256": "ea51ed8bc6d314c857110bb5dad37da31b8788623ba9f47e5819e26c8825daeb",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__09__Eventos_Zoo_DNVE-SE-36_2026_v2025.3.pdf",
+      "bytes": 483637,
+      "sha256": "bca91774dea04d5286b0718dea1fdd39f64b8d4ef296057b1413d750c108f6cc",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__09__Eventos_Zoo_DNVE-SE-37_2026_v2025.3.pdf",
+      "bytes": 484044,
+      "sha256": "b86a1a64beb381896ac319bdcc2a99e65c84f77f786d384d2e7ffe8e6aa8c9f2",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__10__Eventos_Zoo_DNVE-SE-38_2026_v2025.3_v2026.1.pdf",
+      "bytes": 478485,
+      "sha256": "92e6cf1d71413b1bd151bfbd96a5fba534c94763502730ad0143a76da105ab5d",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__10__Eventos_Zoo_DNVE-SE-39_2026_v2025.3_v2026.1.pdf",
+      "bytes": 416586,
+      "sha256": "c61a66fbd41020d5639788ea982fb86c70b2a8995e32f546c1664e3b876e442b",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__10__Eventos_Zoo_DNVE-SE-40_2026_v2025.3_v2026.1.pdf",
+      "bytes": 419486,
+      "sha256": "a398cb6d75b1a9b404f8949602b8c4ca6a47b57be1c8131af06b49e78c95b724",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__10__Eventos_Zoo_DNVE-SE-41_2026_v2025.3_v2026.1.pdf",
+      "bytes": 419690,
+      "sha256": "d4f0943faaf72244f52d82a5915780f661757931c5d2565b20adb07f3d4f6e36",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__10__Eventos_Zoo_DNVE-SE-42_2026_v2025.3_v2026.1.pdf",
+      "bytes": 419845,
+      "sha256": "99ccd33ec0a300f7e473ef7ad980eb1ad4b122bd4de1a6f7b38e596b1cda8d5c",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__11__Eventos_Zoo_DNVE-SE-43_2026_v2025.3_v2026.1.pdf",
+      "bytes": 419920,
+      "sha256": "1f2fbc834733b80816ca9f357c79225787d5a51d43c6cb7cc4823e532838d739",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__11__Eventos_Zoo_DNVE-SE-44_2026_v2025.3_v2026.1.pdf",
+      "bytes": 482720,
+      "sha256": "789a3a5b98b4e040ef0961a5019f17d62dd31659cdad643e90306e5da5c2ad42",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__11__Eventos_Zoo_DNVE-SE-45_2026_v2025.3_v2026.1.pdf",
+      "bytes": 416517,
+      "sha256": "aa0161304410322c092f022f90ec3dc415aa5812f9b8ad605b723fc22c785478",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__11__Eventos_Zoo_DNVE-SE-46_2026_v2025.3_v2026.1.pdf",
+      "bytes": 417108,
+      "sha256": "c6622ee2e122b08a9498eb1dd69cfb82656c5180a7225f763ac008dcc6f784f4",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__12__Eventos_Zoo_DNVE-SE-47_2026_v2025.3_v2026.1.pdf",
+      "bytes": 414662,
+      "sha256": "bed8d228c75f4f438ac3dbc8ba526a5dcd7839534de6a8e76fc4b0465d4dd315",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/pdf/zoonoticas/2026__12__Eventos_Zoo_DNVE-SE-48_2026_v2025.3_v2026.1.pdf",
+      "bytes": 414756,
+      "sha256": "7e02fa1974e90478355aba8e6bf28b2dee3e8ce14a04a350e5789520a9408b72",
+      "lfs_pointer": false
+    },
+    {
+      "path": "msp/serie_msp_provincia_semana.csv",
+      "bytes": 2261379,
+      "sha256": "585119e6e180321404b88822c3f565a479eedfe3bdcdf174b85aa73e8edbd7bc",
+      "lfs_pointer": false,
+      "rows": 17568,
+      "columns": [
+        "enfermedad",
+        "provincia_id",
+        "anio",
+        "semana_epidemiologica",
+        "casos",
+        "flag",
+        "metodo",
+        "validada",
+        "disponible_desde",
+        "fecha_corte_gaceta",
+        "url_gaceta"
+      ],
+      "null_counts": {
+        "enfermedad": 0,
+        "provincia_id": 0,
+        "anio": 0,
+        "semana_epidemiologica": 0,
+        "casos": 5276,
+        "flag": 12292,
+        "metodo": 4176,
+        "validada": 0,
+        "disponible_desde": 4176,
+        "fecha_corte_gaceta": 17568,
+        "url_gaceta": 4176
+      },
+      "provinces": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "epi_range": [
+        [
+          2020,
+          1
+        ],
+        [
+          2026,
+          52
+        ]
+      ],
+      "weeks": 366,
+      "duplicate_keys": 0,
+      "numeric": {
+        "casos": {
+          "observed": 12292,
+          "min": 0.0,
+          "max": 689.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "casos": "casos nuevos/semana"
+      },
+      "availability_columns": [
+        "disponible_desde"
+      ]
+    },
+    {
+      "path": "msp/tablas_extraidas/acumulados_vectores.csv",
+      "bytes": 302660,
+      "sha256": "5a40f9a298331fec3d0b71802c1fd87f0d9ef53a0cbbbd475f33e62cc537b0ca",
+      "lfs_pointer": false,
+      "rows": 1258,
+      "columns": [
+        "estado",
+        "tipo",
+        "url",
+        "ruta",
+        "sha256",
+        "bytes",
+        "last_modified",
+        "descargado_en",
+        "enfermedad",
+        "anio",
+        "se_titulo",
+        "ultima_semana",
+        "provincia_id",
+        "acumulado_casos",
+        "fecha_corte_gaceta",
+        "pagina"
+      ],
+      "null_counts": {
+        "estado": 0,
+        "tipo": 0,
+        "url": 0,
+        "ruta": 1255,
+        "sha256": 0,
+        "bytes": 1255,
+        "last_modified": 0,
+        "descargado_en": 0,
+        "enfermedad": 3,
+        "anio": 3,
+        "se_titulo": 27,
+        "ultima_semana": 3,
+        "provincia_id": 3,
+        "acumulado_casos": 3,
+        "fecha_corte_gaceta": 1218,
+        "pagina": 3
+      },
+      "provinces": [
+        "",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "numeric": {
+        "acumulado_casos": {
+          "observed": 1255,
+          "min": 1.0,
+          "max": 15896.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "acumulado_casos": "casos acumulados, no usar como casos nuevos"
+      },
+      "availability_columns": []
+    },
+    {
+      "path": "msp/tablas_extraidas/acumulados_zoonoticas.csv",
+      "bytes": 1875683,
+      "sha256": "ae7b21f94f4e8eac12e689359a2f88f48578e0854933b26ace6e90a0a95d8ce1",
+      "lfs_pointer": false,
+      "rows": 7386,
+      "columns": [
+        "tipo",
+        "enfermedad",
+        "anio",
+        "se_titulo",
+        "ultima_semana",
+        "provincia_id",
+        "acumulado_casos",
+        "estado",
+        "fecha_corte_gaceta",
+        "pagina",
+        "url",
+        "sha256",
+        "last_modified",
+        "descargado_en",
+        "ruta",
+        "bytes"
+      ],
+      "null_counts": {
+        "tipo": 0,
+        "enfermedad": 9,
+        "anio": 9,
+        "se_titulo": 2240,
+        "ultima_semana": 9,
+        "provincia_id": 9,
+        "acumulado_casos": 9,
+        "estado": 0,
+        "fecha_corte_gaceta": 7386,
+        "pagina": 9,
+        "url": 0,
+        "sha256": 0,
+        "last_modified": 0,
+        "descargado_en": 0,
+        "ruta": 7377,
+        "bytes": 7377
+      },
+      "provinces": [
+        "",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "numeric": {
+        "acumulado_casos": {
+          "observed": 7377,
+          "min": 0.0,
+          "max": 355.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "acumulado_casos": "casos acumulados, no usar como casos nuevos"
+      },
+      "availability_columns": []
+    },
+    {
+      "path": "msp/tablas_extraidas/casos_semanales.csv",
+      "bytes": 1364371,
+      "sha256": "34e61563598d494eae2cfd41973240ae6d4e60e1bc7c47d5060c53d27214ce56",
+      "lfs_pointer": false,
+      "rows": 8127,
+      "columns": [
+        "enfermedad",
+        "provincia_id",
+        "anio",
+        "semana_epidemiologica",
+        "casos",
+        "flag",
+        "metodo",
+        "acumulado_casos",
+        "validada",
+        "disponible_desde",
+        "fecha_corte_gaceta",
+        "url_gaceta"
+      ],
+      "null_counts": {
+        "enfermedad": 0,
+        "provincia_id": 0,
+        "anio": 0,
+        "semana_epidemiologica": 0,
+        "casos": 1187,
+        "flag": 6940,
+        "metodo": 0,
+        "acumulado_casos": 0,
+        "validada": 0,
+        "disponible_desde": 0,
+        "fecha_corte_gaceta": 8111,
+        "url_gaceta": 0
+      },
+      "provinces": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "epi_range": [
+        [
+          2020,
+          2
+        ],
+        [
+          2026,
+          46
+        ]
+      ],
+      "weeks": 298,
+      "numeric": {
+        "casos": {
+          "observed": 6940,
+          "min": 0.0,
+          "max": 239.0,
+          "invalid": 0,
+          "non_integer": 0
+        },
+        "acumulado_casos": {
+          "observed": 8127,
+          "min": 0.0,
+          "max": 10450.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "casos": "casos nuevos/semana",
+        "acumulado_casos": "casos acumulados, no usar como casos nuevos"
+      },
+      "availability_columns": [
+        "disponible_desde"
+      ]
+    },
+    {
+      "path": "msp/tablas_extraidas/dengue_graficos.csv",
+      "bytes": 2242413,
+      "sha256": "4fe540e0210ece07965894d85a8d65acf27077e7f6d4eac6421bf4f069d6daa0",
+      "lfs_pointer": false,
+      "rows": 7950,
+      "columns": [
+        "provincia_id",
+        "provincia_texto",
+        "pagina",
+        "gaceta_se",
+        "gaceta_anio",
+        "url",
+        "sha256",
+        "last_modified",
+        "descargado_en",
+        "enfermedad",
+        "anio",
+        "semana_epidemiologica",
+        "casos",
+        "valor_leido",
+        "flag",
+        "estado_grafico",
+        "leyenda",
+        "metodo"
+      ],
+      "null_counts": {
+        "provincia_id": 0,
+        "provincia_texto": 0,
+        "pagina": 0,
+        "gaceta_se": 0,
+        "gaceta_anio": 0,
+        "url": 0,
+        "sha256": 0,
+        "last_modified": 0,
+        "descargado_en": 0,
+        "enfermedad": 0,
+        "anio": 0,
+        "semana_epidemiologica": 0,
+        "casos": 0,
+        "valor_leido": 0,
+        "flag": 7938,
+        "estado_grafico": 0,
+        "leyenda": 0,
+        "metodo": 0
+      },
+      "provinces": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "epi_range": [
+        [
+          2014,
+          10
+        ],
+        [
+          2026,
+          53
+        ]
+      ],
+      "weeks": 347,
+      "numeric": {
+        "casos": {
+          "observed": 7950,
+          "min": 1.0,
+          "max": 689.0,
+          "invalid": 0,
+          "non_integer": 0
+        }
+      },
+      "declared_units": {
+        "casos": "casos nuevos/semana"
+      },
+      "availability_columns": []
+    },
+    {
+      "path": "msp/tablas_extraidas/dengue_graficos_calibracion.csv",
+      "bytes": 9493,
+      "sha256": "2b85cc09f827847e599036e82236011ae7ff438f7d9eb6f3d3c31b9766f2157f",
+      "lfs_pointer": false,
+      "rows": 33,
+      "columns": [
+        "provincia_id",
+        "provincia_texto",
+        "pagina",
+        "gaceta_se",
+        "gaceta_anio",
+        "url",
+        "sha256",
+        "last_modified",
+        "descargado_en",
+        "estado",
+        "n_etiquetas",
+        "err_max",
+        "leyenda",
+        "anios"
+      ],
+      "null_counts": {
+        "provincia_id": 0,
+        "provincia_texto": 0,
+        "pagina": 0,
+        "gaceta_se": 0,
+        "gaceta_anio": 0,
+        "url": 0,
+        "sha256": 0,
+        "last_modified": 0,
+        "descargado_en": 0,
+        "estado": 0,
+        "n_etiquetas": 0,
+        "err_max": 0,
+        "leyenda": 0,
+        "anios": 0
+      },
+      "provinces": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "declared_units": {},
+      "availability_columns": []
+    },
+    {
+      "path": "msp/tablas_extraidas/filas_crudas_vectores.csv",
+      "bytes": 202782,
+      "sha256": "6e7d325398861f71068b9086f571f816c2e2cbff8263d1db2a5113e4cf0153b1",
+      "lfs_pointer": false,
+      "rows": 1380,
+      "columns": [
+        "url",
+        "pagina",
+        "provincia_id",
+        "total",
+        "texto",
+        "enteros",
+        "x"
+      ],
+      "null_counts": {
+        "url": 0,
+        "pagina": 0,
+        "provincia_id": 125,
+        "total": 0,
+        "texto": 0,
+        "enteros": 0,
+        "x": 0
+      },
+      "provinces": [
+        "",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "declared_units": {},
+      "availability_columns": []
+    },
+    {
+      "path": "msp/tablas_extraidas/filas_crudas_zoonoticas.csv",
+      "bytes": 732337,
+      "sha256": "0fbb98bd4de0bf0ff3627415e4595577372b2bef3ae469403be923439918bca5",
+      "lfs_pointer": false,
+      "rows": 5277,
+      "columns": [
+        "url",
+        "pagina",
+        "provincia_id",
+        "total",
+        "texto",
+        "enteros",
+        "x"
+      ],
+      "null_counts": {
+        "url": 0,
+        "pagina": 0,
+        "provincia_id": 391,
+        "total": 0,
+        "texto": 0,
+        "enteros": 0,
+        "x": 0
+      },
+      "provinces": [
+        "",
+        "01",
+        "02",
+        "03",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "declared_units": {},
+      "availability_columns": []
+    },
+    {
+      "path": "openmeteo/clima_diario_provincia.csv",
+      "bytes": 2865951,
+      "sha256": "5f8e1df9ffd4d60ff7608fc0c83b748e8fd37843a103d669a785b71f045a7583",
+      "lfs_pointer": false,
+      "rows": 61488,
+      "columns": [
+        "provincia_id",
+        "fecha",
+        "temperatura_media_c",
+        "humedad_media_pct",
+        "n_puntos",
+        "fuente"
+      ],
+      "null_counts": {
+        "provincia_id": 0,
+        "fecha": 0,
+        "temperatura_media_c": 0,
+        "humedad_media_pct": 0,
+        "n_puntos": 0,
+        "fuente": 0
+      },
+      "provinces": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "date_range": [
+        "2019-12-01",
+        "2026-12-05"
+      ],
+      "duplicate_keys": 0,
+      "numeric": {
+        "temperatura_media_c": {
+          "observed": 61488,
+          "min": 7.617,
+          "max": 29.562,
+          "invalid": 0
+        },
+        "humedad_media_pct": {
+          "observed": 61488,
+          "min": 33.917,
+          "max": 100.0,
+          "invalid": 0
+        }
+      },
+      "declared_units": {
+        "temperatura_media_c": "grados Celsius",
+        "humedad_media_pct": "humedad relativa, %"
+      },
+      "availability_columns": []
+    },
+    {
+      "path": "poblacion/poblacion_provincias.csv",
+      "bytes": 4333,
+      "sha256": "211fdb5749174c90d457f2b89f76f9f6263ef1dfe4cd3365a21ee9b13a459abe",
+      "lfs_pointer": false,
+      "rows": 24,
+      "columns": [
+        "provincia_id",
+        "poblacion",
+        "anio_referencia",
+        "area_km2",
+        "densidad_poblacional",
+        "fuente_poblacion",
+        "fuente_area"
+      ],
+      "null_counts": {
+        "provincia_id": 0,
+        "poblacion": 0,
+        "anio_referencia": 0,
+        "area_km2": 0,
+        "densidad_poblacional": 0,
+        "fuente_poblacion": 0,
+        "fuente_area": 0
+      },
+      "provinces": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "duplicate_keys": 0,
+      "numeric": {
+        "densidad_poblacional": {
+          "observed": 24,
+          "min": 3.5753,
+          "max": 324.2447,
+          "invalid": 0
+        }
+      },
+      "declared_units": {
+        "densidad_poblacional": "habitantes/km2",
+        "poblacion": "habitantes",
+        "area_km2": "km2"
+      },
+      "availability_columns": []
+    },
+    {
+      "path": "sentinel1/agua_estancada_semanal.csv",
+      "bytes": 822874,
+      "sha256": "ce8257fa8a1554ca898c6c61cab15d9488115d23ffeb19d33230fed589a37442",
+      "lfs_pointer": false,
+      "rows": 8688,
+      "columns": [
+        "provincia_id",
+        "anio",
+        "semana_epidemiologica",
+        "agua_estancada_pct",
+        "cobertura_valida_pct",
+        "n_imagenes",
+        "umbral_db",
+        "polarizacion",
+        "escala_m",
+        "denominador"
+      ],
+      "null_counts": {
+        "provincia_id": 0,
+        "anio": 0,
+        "semana_epidemiologica": 0,
+        "agua_estancada_pct": 1310,
+        "cobertura_valida_pct": 0,
+        "n_imagenes": 0,
+        "umbral_db": 0,
+        "polarizacion": 0,
+        "escala_m": 0,
+        "denominador": 0
+      },
+      "provinces": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "epi_range": [
+        [
+          2020,
+          1
+        ],
+        [
+          2026,
+          48
+        ]
+      ],
+      "weeks": 362,
+      "duplicate_keys": 0,
+      "numeric": {
+        "agua_estancada_pct": {
+          "observed": 7378,
+          "min": 0.0,
+          "max": 14.841,
+          "invalid": 0
+        }
+      },
+      "declared_units": {
+        "agua_estancada_pct": "% area observada elegible (no area provincial total)"
+      },
+      "water_observed_below_60pct_coverage": 0,
+      "water_observed_provinces": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "water_observed_by_year": {
+        "2023": 978,
+        "2020": 1115,
+        "2021": 1111,
+        "2022": 895,
+        "2024": 962,
+        "2025": 1185,
+        "2026": 1132
+      },
+      "denominators": [
+        "area_observada_no_permanente_pendiente<5_hand<=15m"
+      ],
+      "availability_columns": []
+    }
+  ],
+  "availability": "Publication timestamps not verified; null remains unknown. Retrospective evaluation only."
+}

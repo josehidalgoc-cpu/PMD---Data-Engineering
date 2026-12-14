@@ -1,113 +1,69 @@
-# Sistema de alerta temprana de brotes post-inundación (dengue y leptospirosis) — Data Engineering
+# AfterRain · alerta temprana post-inundación
 
-Proyecto de Procesamiento Masivo de Datos (UEES). Objetivo: predecir, por **provincia × semana epidemiológica**,
-el riesgo de brote de dengue o leptospirosis en Ecuador después de inundaciones, combinando casos del MSP, lluvia,
-clima y agua estancada detectada por satélite.
+Integración del trabajo de **José Luis (Data Engineering)** y **Justin (ML, streaming y dashboard)** sobre el historial oficial de [PMD---Data-Engineering](https://github.com/josehidalgoc-cpu/PMD---Data-Engineering). Unidad: provincia × semana epidemiológica; dengue y leptospirosis, horizontes de 2, 3 y 4 semanas.
 
-Esta parte (José Luis) cubre infraestructura, ingesta, integración batch y productores Kafka. La parte de
-Justin (modelo, streaming, alertas, dashboard) consume las salidas descritas en el contrato
-`contratos/CONTRATO_INTEGRACION_Justin_Jose_Luis.md` (v1.0).
+## Arranque
 
-## 1. Arquitectura
+Desde **WSL2 Ubuntu-24.04**, con su Docker Engine disponible:
 
-```
- Fuentes                     Ingesta (Python)                HDFS /raw            Spark batch             HDFS /processed
- MSP gacetas PDF  ───────►  ingesta/msp         ───────►  /raw/msp        ─┐
- CHIRPS (GEE)     ───────►  ingesta/chirps      ───────►  /raw/chirps      │
- Open-Meteo API   ───────►  ingesta/openmeteo   ───────►  /raw/openmeteo   ├─► integrar_historico ─► historico-semanal (Parquet)
- Sentinel-1 (GEE) ───────►  ingesta/sentinel1   ───────►  /raw/sentinel1   │                         + _metadata (manifiesto)
- INEC población   ───────►  ingesta/poblacion   ───────►  /raw/poblacion   │
- Límites HDX/INEC ───────►  ingesta/cartografia ───────►  /raw/cartografia ┘
-                                                                                      │
-                                          productores/replay_producer ◄───────────────┘
-                                                      │
-                                        Kafka: casos-reportados, clima ──► (Justin) Spark Streaming → alertas-riesgo → dashboard
-```
-
-| Fuente | Qué aporta | Cómo se obtiene |
-|---|---|---|
-| MSP – Gacetas de enfermedades vectoriales | Casos de dengue por provincia y semana | PDF semanales; extracción de tablas (PyMuPDF) y de gráficos vectoriales por provincia |
-| MSP – Gacetas de eventos zoonóticos | Casos de leptospirosis por provincia y semana | PDF semanales; extracción de tablas |
-| CHIRPS diario (UCSB-CHG) | Lluvia (mm) | Google Earth Engine, media por provincia |
-| Open-Meteo Historical API | Temperatura y humedad | Punto en la capital de cada provincia |
-| Sentinel-1 GRD (ESA/Copernicus) | % del área provincial con agua estancada | Google Earth Engine, detección de cambio (UN-SPIDER) |
-| INEC Censo 2022 + límites HDX | Densidad poblacional y GeoJSON de 24 provincias | Archivos estáticos |
-
-## 2. Levantar el clúster
 ```bash
-cp .env.example .env
-docker compose up --build -d     # HDFS + Kafka + Spark; crea /raw, /processed, /models y los tópicos
-docker compose ps                # 5 contenedores en "Up"
+cd /mnt/d/AfterRain
+DATA_MODE=real docker compose up -d --build
 ```
-UIs: HDFS `http://localhost:9870` · Spark master `http://localhost:8080` · Kafka desde el host `localhost:29092`.
 
-Versiones fijadas: Hadoop 3.3.6, Kafka 3.8.0 (KRaft), Spark 3.5.3 (Scala 2.12, Java 17), Python 3.11 en las imágenes,
-conector `spark-sql-kafka-0-10_2.12:3.5.3`. Los datos de HDFS no persisten con `docker compose down`; se vuelven a
-cargar con el pipeline.
+Para una demostración con datos sintéticos explícitamente identificados:
 
-## 3. Pipeline completo
-La ingesta puede correr en local escribiendo a `data/almacen/` o dentro del contenedor escribiendo a HDFS, según `HDFS_URI`:
 ```bash
-export HDFS_URI="file://$PWD/data/almacen"     # local
+DATA_MODE=mock docker compose up -d --build
 ```
+
+No se necesita copiar `.env`, descargar fuentes, generar fixtures ni entrenar manualmente. El primer arranque extrae los PDF ya publicados, integra las fuentes, entrena y recarga los modelos, inicia streaming, reproduce dos semanas y verifica el dashboard. Puede tardar varios minutos. Los siguientes arranques reutilizan artefactos compatibles. La demostración sintética nueva usa `mock-v2`, manteniendo aparte los modelos `mock-v1` anteriores. Las dependencias de las imágenes y el conector Spark–Kafka requieren red en la primera construcción.
+
+Abrir [AfterRain](http://localhost:8501), [HDFS](http://localhost:9870) y [Spark](http://localhost:8080). Kafka externo: `localhost:29092`. Usar el mismo Engine de Ubuntu, no el Engine separado de Docker Desktop.
+
+El proyecto Compose se llama **alerta-integrado**, para reutilizar el clúster existente al mover el checkout. Antes de arrancar otra copia, comprobar `docker compose ls` y `docker ps`. No iniciar dos copias simultáneamente. Se conservan los volúmenes `alerta-integrado_namenode-data`, `alerta-integrado_datanode-data` y `alerta-integrado_kafka-logs-v2`. No usar `down -v`.
+
+## Flujo y persistencia
+
+```mermaid
+flowchart LR
+  R[Fuentes versionadas: MSP, CHIRPS, ERA5, SAR, población] --> B[Extracción y batch Spark]
+  B --> H[HDFS: Parquet provincial semanal]
+  H --> M[MLlib: Random Forest y GBT]
+  H --> P[Replay Kafka: casos-reportados y clima]
+  M --> S[Spark Structured Streaming]
+  P --> S
+  S --> K[Kafka: alertas-riesgo]
+  S --> D[AfterRain: mapa, ranking y series]
+```
+
+Hadoop 3.3.6, Kafka 3.8.0 KRaft, Spark 3.5.3 / Scala 2.12 / Java 17; conector `spark-sql-kafka-0-10_2.12:3.5.3`. Los datos procesados son Parquet Snappy, particionados por `anio` y `semana_epidemiologica`.
+
+- `/raw`: fuentes publicadas; no se vuelven a descargar. Las extracciones anteriores se preservan durante la transición.
+- `/processed/_sources/<huella>`: tablas y serie MSP con control de calidad; no sobrescriben los CSV fuente.
+- `/processed/historico-semanal-versiones/<huella>`: versiones del histórico; la ruta contractual `/processed/historico-semanal` expone el histórico activo. Se archiva el histórico anterior.
+- `/processed/_metadata`: manifiestos, nulos, cobertura provincial/semanal y validación.
+- `/models/real-a08ba63-<huellas>`: modelos y manifiesto. La huella depende de datos y código; los antiguos `real-a08ba63-v1` se conservan y no se seleccionan automáticamente.
+- `outputs/`, `models/`, `.ivy2/`, checkpoints y SQLite son regenerables e ignorados por Git. Estados y checkpoints se separan por versión y modo.
+
+## Datos y límites
+
+El commit oficial `a08ba63` incluye 378 PDF MSP, series/tablas extraídas, CHIRPS, Open-Meteo, Sentinel-1, población y cartografía de las 24 provincias. La [auditoría de fuentes](docs/evidencias/fuentes-repositorio.json) registra hashes, cobertura, columnas y nulos. Los originales de `data/` se conservan sin modificaciones.
+
+Open-Meteo aporta 61.488 filas diarias, sin nulos climáticos (2019-12-01–2026-12-05), muestreadas en una capital por provincia. Sentinel-1 aporta 8.688 filas semanales: 7.378 porcentajes y 1.310 nulos; solo se aceptan valores con cobertura ≥60%. **Su denominador es el área observada elegible, no el área provincial completa.** El modelo lo denomina `agua_estancada_area_elegible_pct_t`; no se declara cumplida la variable provincial exacta del enunciado. Ver la [aclaración contractual](contratos/ADENDA_FUENTES_REALES.md).
+
+Los incrementos de casos proceden de tablas reconciliadas y gráficos calibrados de los PDF existentes. Huecos y revisiones negativas permanecen nulos. HTTP Last-Modified no se acepta como publicación: las fechas de disponibilidad desconocidas permanecen nulas. Calendario: convención domingo–sábado del módulo original, pendiente de verificación oficial completa.
+
+La evaluación es **retrospectiva**, incluye clima/SAR contemporáneos observados hasta la semana de origen y usa una referencia poblacional 2022 constante. No demuestra operación histórica as-of; la máscara JRC de agua permanente tampoco es una versión histórica de cada origen. `as_of` excluye valores con disponibilidad desconocida o futura.
+
+RF y GBT se comparan en 2024, entrenando con objetivos anteriores; el ganador se reajusta con objetivos hasta 2024 y se evalúa una sola vez en 2025–2026. Se purgan etiquetas que alcancen el primer origen de validación/test; imputadores ajustados dentro de cada corte. Recall es prioritario porque omitir brotes impide priorizar intervención, pero se reportan también precisión, F1, AUC y matrices de confusión. Scores y niveles son experimentales, sin calibración sanitaria.
+
+## Pruebas y entrega
+
 ```bash
-# Cartografía y población
-python -m ingesta.cartografia.preparar_cartografia --entrada data/local/ecu_admin1.shp
-python -m ingesta.poblacion.preparar_poblacion                    # usa data/static/poblacion_censo2022.csv
-
-# MSP: descarga (~380 PDF), extracción, serie semanal y unión
-python -m ingesta.msp.descargar_gacetas --tipo vectores   --indice <URL índice anual>
-python -m ingesta.msp.descargar_gacetas --tipo zoonoticas --indice <URL índice anual>
-make extraer-msp
-
-# Clima y satélite (Earth Engine, proyecto GEE propio)
-python -m ingesta.chirps.gee_chirps              --proyecto <GEE> --desde 2019-12-01 --hasta 2026-11-30
-python -m ingesta.openmeteo.descargar_openmeteo  --desde 2019-12-01 --hasta 2026-12-05
-python -m ingesta.sentinel1.gee_sentinel1_agua   --proyecto <GEE> --desde 2019-12-29 --hasta 2026-12-05
-
-# Integración y streaming
-make batch                        # -> /processed/historico-semanal + manifiesto (FECHA_CORTE en .env)
-make replay && make verify-kafka  # publica semanas históricas en Kafka y verifica que llegan
+docker compose --profile tests run --build --rm tests
 ```
-Earth Engine requiere `earthengine authenticate` una vez. El mapa de agua estancada para el informe está en
-`ingesta/sentinel1/mapa_agua_estancada.js` (pegar en code.earthengine.google.com). Guía de capturas: `docs/guia_capturas.md`.
 
-## 4. Salidas
-* `/processed/historico-semanal`: Parquet particionado por `anio` y `semana_epidemiologica`; 8 688 filas
-  (24 provincias × 362 semanas, SE 1/2020 a SE 48/2026). Columnas según el contrato: casos de dengue y leptospirosis,
-  lluvia, temperatura, humedad, agua estancada, densidad, fecha de corte y disponibilidad.
-* `/processed/_metadata/historico-semanal.json`: manifiesto de calidad (nulls por columna y provincia, fuentes, métodos).
-* `/processed/_metadata/validacion_historico.json`: validaciones (duplicados, rangos, fechas futuras), todas en OK.
-* `/raw/cartografia/provincias.geojson` y tópicos Kafka `casos-reportados` y `clima`.
+La suite de pruebas se ejecuta en una imagen aislada basada en el runtime Spark del proyecto. Los filtros, mapa, ranking y series se validan adicionalmente con Streamlit AppTest y navegador. [Auditoría final](docs/AUDITORIA_FINAL.md), [integración](docs/INFORME_INTEGRACION_FINAL.md), [demostración](docs/GUIA_DEMOSTRACION.md) y [enunciado original](docs/enunciado-original.txt).
 
-**Fecha de corte de los datos:** 2026-12-10. Los datos del MSP son preliminares y pueden cambiar en revisiones posteriores.
-
-## 5. Cómo se extraen los datos del MSP
-* Cada gaceta trae, por provincia, el **acumulado del año** y el dato de la última semana. La serie semanal se obtiene
-  **restando acumulados de gacetas consecutivas**. Una gaceta solo se usa si la suma provincial coincide con el total
-  nacional impreso; si no trae total, se usa marcada `validada = false`.
-* **Dengue 2021–2026** sale de los gráficos vectoriales por provincia de la gaceta SE 48/2026 (los valores exactos están
-  incrustados en el PDF) y se valida contra las tablas de cierre de cada año. **Dengue 2020** y **leptospirosis**
-  salen de las tablas semanales.
-* Regla del contrato: un dato faltante es **null**, nunca 0, y nunca se reparten ni se interpolan casos.
-  La columna `flag` indica por qué falta (`falta_gaceta`, `revision_negativa`, `provincia_sin_grafico`, etc.).
-
-## 6. Limitaciones
-* **Dengue 2021** está incompleto (≈ 2/3 del total oficial): en los gráficos la serie de ese año aparece cortada.
-* **Carchi y Tungurahua** no tienen gráfico en la gaceta: su dengue semanal desde 2021 es null.
-* **Leptospirosis**: hay dato en 50–84 % de las semanas según el año, y pocos casos (cientos al año en todo el país).
-* **Retraso de publicación**: la gaceta de la SE *n* informa hasta la SE *n−1*.
-* **Sentinel-1**: 15 % de semanas sin imagen (null), más en 2022–2024 porque Sentinel-1B dejó de funcionar en
-  diciembre de 2021. Los arrozales inundados de Guayas y Los Ríos cuentan como agua estancada (también son criaderos).
-  Tungurahua tiene poca área plana y baja, así que su porcentaje es ruidoso.
-* **CHIRPS** en Earth Engine llega hasta 2026-10-31: la lluvia de noviembre de 2026 es null.
-* **Clima**: un solo punto por provincia (la capital); no representa toda la provincia en zonas de mucha altitud.
-* `clima_disponible_desde` es null (no recuperable); una sola versión retrospectiva no demuestra capacidad
-  predictiva operativa.
-
-## 7. Pruebas
-```bash
-pip install -r requirements-dev.txt && python -m pytest tests -q
-```
-Los fixtures sintéticos para desarrollo están en `contratos/fixtures/sintetico/`
-(`HDFS_URI=file://$PWD/contratos/fixtures/sintetico`).
+Los informes de preintegración conservan el contexto de su fecha; sus afirmaciones sobre fuentes ausentes quedan sustituidas por esta auditoría del repositorio oficial. [README original de José Luis](docs/historico/README_Data_Engineering_a08ba63.md).

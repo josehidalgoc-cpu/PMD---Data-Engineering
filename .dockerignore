@@ -1,0 +1,15 @@
+.git
+.ivy2
+.env*
+models
+outputs
+data/almacen/raw
+streaming/state
+streaming/output
+_validation
+_state
+data/almacen/derived
+__pycache__
+**/__pycache__
+*.py[cod]
+.taste-skill

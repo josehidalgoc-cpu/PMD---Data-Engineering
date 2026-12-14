@@ -94,7 +94,7 @@ def test_suma_que_no_cuadra_se_marca_revisar():
 def test_serie_semanal_diferencias_y_flags():
     def g(ult, tot09, **kw):
         return {"enfermedad": "dengue", "provincia_id": "09", "anio": 2026, "ultima_semana": ult, "acumulado_casos": tot09,
-                "estado": "ok", "descargado_en": "2026-12-01", "last_modified": "Fri, 13 Nov 2026 10:00:00 GMT", **kw}
+                "estado": "ok", "url": f'test://gaceta/{ult}', "descargado_en": "2026-12-01", "last_modified": "Fri, 13 Nov 2026 10:00:00 GMT", **kw}
     df = pd.DataFrame([g(1, 50), g(2, 80), g(3, 75), g(5, 120)])   # SE3 revisión negativa; SE4 no existe
     out = construir(df).set_index("semana_epidemiologica")
     assert out.loc[1, "casos"] == 50                                 # semana 1 = acumulado

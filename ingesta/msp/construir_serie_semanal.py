@@ -36,6 +36,12 @@ def construir(acum: pd.DataFrame) -> pd.DataFrame:
     # se usa, pero la semana queda marcada validada=False (transparencia en el manifiesto/informe)
     usables = acum["estado"].isin(["ok", "sin_total_para_validar"])
     df = acum[usables & acum["ultima_semana"].notna() & acum["anio"].notna() & acum["acumulado_casos"].notna()].copy()
+    if df.empty:
+        return pd.DataFrame(columns=['enfermedad', 'provincia_id', 'anio', 'semana_epidemiologica',
+                                     'casos', 'flag', 'metodo', 'acumulado_casos', 'validada',
+                                     'disponible_desde', 'fecha_corte_gaceta', 'url_gaceta'])
+    if 'url' not in df:
+        raise ValueError('Los acumulados utilizables requieren URL de procedencia')
     df["anio"] = df["anio"].astype(int)
     df["ultima_semana"] = df["ultima_semana"].astype(int)
     df["acumulado_casos"] = pd.to_numeric(df["acumulado_casos"])

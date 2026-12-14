@@ -1,0 +1,22 @@
+{
+  "command": "DATA_MODE=real docker compose up -d --build",
+  "strategy": "same Compose project, stop clean checkout then start official root; existing volumes preserved",
+  "sources": "reused",
+  "historical": "reused",
+  "models": "six independently reloaded from HDFS, reused",
+  "model_version": "real-a08ba63-0ba66f26d054-bd60344f-d49d2b95",
+  "trained_at_utc_before": "2026-12-14T15:15:42.172729+00:00",
+  "trained_at_utc_after": "2026-12-14T15:15:42.172729+00:00",
+  "alerts_sha256_before": "5951a26ea343633a662a7561111aba48762caffa1a10abc29da4e4ab7bcfbdcb",
+  "alerts_sha256_after": "5951a26ea343633a662a7561111aba48762caffa1a10abc29da4e4ab7bcfbdcb",
+  "unchanged": true,
+  "previous_models_preserved": "/models/real-a08ba63-v1",
+  "previous_historical_preserved": "/processed/historico-semanal-versiones/legacy-before-official",
+  "compose_exit_code": 0,
+  "acceptance": "passed",
+  "persistent_services_healthy": 7,
+  "initializers_exit_zero": 8,
+  "e2e_after_return": "passed; 288 unique alerts confirmed in Kafka; all six filters passed",
+  "replay": "reused; no new replay",
+  "active_checkout": "D:/AfterRain"
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfterRain, hoja de marca</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#123B4A;--water:#1F7A8C;--mist:#F5F8F8;--ink:#10252D;--low:#F2D675;--mid:#E07B39;--high:#9E2A2B;--none:#D9DEE0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:40px 24px}
+main,.head{max-width:820px;margin:auto}
+main{padding:8px 24px 40px}
+.head{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:44px;line-height:1.1}
+h2{font-size:18px;margin:32px 0 12px;color:var(--deep)}
+header p{margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sw{height:104px;padding:12px;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end}
+.sw b{font-weight:700}
+.panel{background:#fff;border:1px solid var(--none);border-radius:6px;padding:16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--none)}
+.tag{display:inline-block;padding:2px 10px;border-radius:4px;font-weight:500}
+pre{background:var(--ink);color:#fff;padding:16px;border-radius:6px;overflow-x:auto;font-size:13px}
+small{color:#4A626B}
+</style>
+</head>
+<body>
+<header>
+ <div class="head">
+  <svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Logo AfterRain: gota con ondas">
+   <path d="M36 6C36 6 22 24 22 34a14 14 0 0 0 28 0C50 24 36 6 36 6Z" fill="#fff"/>
+   <g fill="none" stroke="#6FC1CF" stroke-width="4" stroke-linecap="round"><path d="M16 54q20 9 40 0"/><path d="M8 63q28 13 56 0"/></g>
+  </svg>
+  <div><h1>AfterRain</h1><p>Alerta de brotes de dengue y leptospirosis con 2 a 4 semanas de anticipación</p></div>
+ </div>
+</header>
+<main>
+ <h2>Colores de marca</h2>
+ <div class="grid">
+  <div class="sw" style="background:#123B4A;color:#fff"><b>Deep water</b>#123B4A, cabecera y títulos</div>
+  <div class="sw" style="background:#1F7A8C;color:#fff"><b>Current</b>#1F7A8C, botones y enlaces</div>
+  <div class="sw" style="background:#F5F8F8;border:1px solid #D9DEE0"><b>Mist</b>#F5F8F8, fondo</div>
+  <div class="sw" style="background:#10252D;color:#fff"><b>Ink</b>#10252D, texto</div>
+ </div>
+
+ <h2>Colores de riesgo, solo para datos</h2>
+ <div class="grid">
+  <div class="sw" style="background:var(--low)"><b>Bajo</b>#F2D675</div>
+  <div class="sw" style="background:var(--mid)"><b>Medio</b>#E07B39</div>
+  <div class="sw" style="background:var(--high);color:#fff"><b>Alto</b>#9E2A2B</div>
+  <div class="sw" style="background:var(--none)"><b>Sin datos</b>#D9DEE0</div>
+ </div>
+
+ <h2>Tipografía y ranking</h2>
+ <div class="panel">
+  <p style="margin-top:0">IBM Plex Sans: 700 para títulos, 500 para etiquetas y 400 para texto. Números tabulares.</p>
+  <table>
+   <tr><th>Provincia (ejemplo ficticio)</th><th>Score</th><th>Riesgo</th></tr>
+   <tr><td>Provincia A</td><td>0,81</td><td><span class="tag" style="background:var(--high);color:#fff">Alto</span></td></tr>
+   <tr><td>Provincia B</td><td>0,47</td><td><span class="tag" style="background:var(--mid)">Medio</span></td></tr>
+   <tr><td>Provincia C</td><td>0,08</td><td><span class="tag" style="background:var(--low)">Bajo</span></td></tr>
+  </table>
+  <small>Scores experimentales. No son probabilidades calibradas ni un aviso epidemiológico oficial.</small>
+ </div>
+
+ <h2>Reglas para Codex</h2>
+ <ul>
+  <li>Los colores de riesgo nunca se usan en botones ni decoración.</li>
+  <li>Cada nivel lleva su nombre escrito, no solo el color.</li>
+  <li>Mostrar nombres de provincia y score con dos decimales.</li>
+  <li>Opciones técnicas (run_id, modelo, ruta) dentro de un desplegable.</li>
+  <li>No cambiar la lógica de datos ni los umbrales de riesgo.</li>
+ </ul>
+
+ <h2>.streamlit/config.toml</h2>
+<pre>[theme]
+base = "light"
+primaryColor = "#1F7A8C"
+backgroundColor = "#F5F8F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#10252D"</pre>
+</main>
+</body>
+</html>

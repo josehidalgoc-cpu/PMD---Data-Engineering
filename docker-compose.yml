@@ -2,16 +2,22 @@
 # Un solo comando:   docker compose up --build
 # Versiones fijadas (contrato §2): Hadoop 3.3.6, Kafka 3.8.0 (KRaft), Spark 3.5.3 / Scala 2.12 / Java 17.
 # Conector Spark-Kafka a usar en streaming: org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3
-name: alerta-temprana
+name: alerta-integrado
 
 x-spark: &spark
-  image: ${SPARK_IMAGE:-apache/spark:3.5.3-scala2.12-java17-python3-ubuntu}
+  image: ${SPARK_RUNTIME_IMAGE:-alerta-integrado-spark:3.5.3}
+  pull_policy: never
   user: root
   volumes:
     - ./:/app
+    - ${MODEL_STORE:-./models}:/app/models
+    - ${OUTPUT_STORE:-./outputs}:/app/outputs
+    - ${STREAM_STATE_STORE:-./streaming/state}:/app/streaming/state
+    - ${STREAM_OUTPUT_STORE:-./streaming/output}:/app/streaming/output
   working_dir: /app
   environment: &spark-env
     PYTHONPATH: /app
+    DATA_MODE: ${DATA_MODE:-mock}
     HDFS_URI: ${HDFS_URI:-hdfs://namenode:9000}
     KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
     SPARK_MASTER: ${SPARK_MASTER:-spark://spark-master:7077}
@@ -24,11 +30,25 @@ x-spark: &spark
     TOPIC_ALERTS: ${TOPIC_ALERTS:-alertas-riesgo}
 
 services:
+  tests:
+    image: alerta-integrado-tests:local
+    build: {context: ., dockerfile: infraestructura/Dockerfile.tests, provenance: false}
+    profiles: ["tests"]
+    user: root
+    volumes: ["./:/app"]
+    environment:
+      PYTHONPATH: /app
+      SPARK_MASTER: local[2]
+      SPARK_SHUFFLE_PARTITIONS: 4
+    working_dir: /app
+    command: ["/opt/spark/bin/spark-submit", "--master", "local[2]", "/app/infraestructura/run_all_tests.py"]
   # ---------------- HDFS ----------------
   namenode:
     image: ${HADOOP_IMAGE:-apache/hadoop:3.3.6}
     hostname: namenode
     command: ["hdfs", "namenode"]
+    volumes:
+      - namenode-data:/tmp/hadoop-hadoop/dfs/name
     env_file: [./infraestructura/hadoop.env]
     environment:
       ENSURE_NAMENODE_DIR: /tmp/hadoop-hadoop/dfs/name
@@ -36,7 +56,7 @@ services:
       - "9870:9870"   # NameNode UI / WebHDFS
       - "9000:9000"   # RPC
     healthcheck:
-      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/9870'"]
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/9870 && </dev/tcp/namenode/9000'"]
       interval: 10s
       timeout: 5s
       retries: 18
@@ -46,9 +66,17 @@ services:
     image: ${HADOOP_IMAGE:-apache/hadoop:3.3.6}
     hostname: datanode
     command: ["hdfs", "datanode"]
+    volumes:
+      - datanode-data:/tmp/hadoop-hadoop/dfs/data
     env_file: [./infraestructura/hadoop.env]
     ports:
       - "9864:9864"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/9864 && </dev/tcp/localhost/9866'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
     depends_on:
       namenode: {condition: service_healthy}
 
@@ -60,10 +88,44 @@ services:
       - ./infraestructura/init:/init:ro
     depends_on:
       namenode: {condition: service_healthy}
-      datanode: {condition: service_started}
+      datanode: {condition: service_healthy}
+    restart: "no"
+
+  raw-data-init:   # carga una sola vez las fuentes versionadas por José Luis
+    image: ${HADOOP_IMAGE:-apache/hadoop:3.3.6}
+    env_file: [./infraestructura/hadoop.env]
+    environment:
+      HDFS_URI: ${HDFS_URI:-hdfs://namenode:9000}
+    entrypoint: ["bash", "/init/raw-data-init.sh"]
+    volumes:
+      - ./infraestructura/init:/init:ro
+      - ./data/almacen/raw:/sources:ro
+    depends_on:
+      hdfs-init: {condition: service_completed_successfully}
     restart: "no"
 
   # ---------------- Kafka (KRaft, sin ZooKeeper) ----------------
+  sources-init:
+    image: alerta-integrado-extract:local
+    build: {context: ., dockerfile: infraestructura/Dockerfile.extract, provenance: false}
+    volumes: ["./:/app"]
+    environment:
+      PYTHONPATH: /app
+      DATA_MODE: ${DATA_MODE:-mock}
+      HDFS_URI: hdfs://namenode:9000
+      WEBHDFS_URL: http://namenode:9870
+    depends_on:
+      raw-data-init: {condition: service_completed_successfully}
+    restart: "no"
+
+  batch-init:
+    <<: *spark
+    command: ["bash", "/app/infraestructura/pipeline_stage.sh", "batch"]
+    depends_on:
+      sources-init: {condition: service_completed_successfully}
+      spark-worker: {condition: service_healthy}
+    restart: "no"
+
   kafka:
     image: ${KAFKA_IMAGE:-apache/kafka:3.8.0}
     hostname: kafka
@@ -83,8 +145,9 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
     volumes:
-      - kafka-data:/var/lib/kafka/data
+      - kafka-logs-v2:/var/lib/kafka/data
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
       interval: 10s
@@ -109,6 +172,12 @@ services:
   # ---------------- Spark standalone ----------------
   spark-master:
     <<: *spark
+    build:
+      context: .
+      dockerfile: infraestructura/Dockerfile.spark
+      provenance: false
+      args:
+        SPARK_BASE: ${SPARK_IMAGE:-apache/spark:3.5.3-scala2.12-java17-python3-ubuntu}
     hostname: spark-master
     command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
     ports:
@@ -130,6 +199,11 @@ services:
       SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-2g}
     ports:
       - "8081:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/8081'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
     depends_on:
       spark-master: {condition: service_healthy}
 
@@ -186,11 +260,113 @@ services:
     depends_on:
       kafka-init: {condition: service_completed_successfully}
 
-  # ---------------- Servicios de Justin (agregar al integrar) ----------------
-  # streaming:  spark-submit ... --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3 streaming/...
-  # dashboard:  puerto 8501 (propuesta)
+  # ---------------- Justin: ML, Structured Streaming, dashboard ----------------
+  train-mock:
+    <<: *spark
+    profiles: ["jobs"]
+    command: ["/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077", "--conf", "spark.jars.ivy=/tmp/.ivy2", "/app/infraestructura/run_ml_training.py", "--historical", "/app/contratos/fixtures/historico-semanal", "--calendar", "/app/contratos/fixtures/calendario-mock.json", "--output", "/app/models", "--mode", "retrospectivo", "--model-version", "mock-v2"]
+    environment:
+      <<: *spark-env
+      PYTHONPATH: /app
+      SPARK_MASTER: ${SPARK_MASTER:-spark://spark-master:7077}
+    depends_on:
+      spark-worker: {condition: service_started}
+
+  verify-mock-models:
+    <<: *spark
+    profiles: ["jobs"]
+    command: ["/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077", "--conf", "spark.jars.ivy=/tmp/.ivy2", "/app/infraestructura/run_ml_verify.py", "--historical", "/app/contratos/fixtures/historico-semanal", "--calendar", "/app/contratos/fixtures/calendario-mock.json", "--models", "/app/models", "--output", "/app/outputs/alertas-mock-verificadas.jsonl", "--version", "mock-v2"]
+    environment:
+      <<: *spark-env
+      PYTHONPATH: /app
+      SPARK_MASTER: ${SPARK_MASTER:-spark://spark-master:7077}
+    depends_on:
+      spark-worker: {condition: service_healthy}
+
+  models-init:
+    <<: *spark
+    command: ["bash", "/app/infraestructura/pipeline_stage.sh", "models"]
+    environment:
+      <<: *spark-env
+      PYTHONPATH: /app
+    depends_on:
+      spark-master: {condition: service_healthy}
+      spark-worker: {condition: service_healthy}
+      hdfs-init: {condition: service_completed_successfully}
+      batch-init: {condition: service_completed_successfully}
+    restart: "no"
+
+  streaming:
+    <<: *spark
+    command: ["bash", "/app/infraestructura/pipeline_stage.sh", "streaming"]
+    environment:
+      <<: *spark-env
+      PYTHONPATH: /app
+    healthcheck:
+      test: ["CMD", "python3", "/app/infraestructura/check_streaming_ready.py", "/app/streaming/state/${DATA_MODE:-mock}-demo.ready"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 180s
+    restart: unless-stopped
+    depends_on:
+      models-init: {condition: service_completed_successfully}
+      kafka-init: {condition: service_completed_successfully}
+      hdfs-init: {condition: service_completed_successfully}
+      raw-data-init: {condition: service_completed_successfully}
+      spark-master: {condition: service_healthy}
+      spark-worker: {condition: service_healthy}
+
+  dashboard:
+    image: alerta-integrado-dashboard:latest
+    build: {context: ., dockerfile: dashboard/Dockerfile, provenance: false}
+    command: ["python", "/app/dashboard/startup.py"]
+    volumes:
+      - ./:/app
+      - ${OUTPUT_STORE:-./outputs}:/app/outputs
+      - ${STREAM_STATE_STORE:-./streaming/state}:/app/streaming/state
+      - ${STREAM_OUTPUT_STORE:-./streaming/output}:/app/streaming/output
+    working_dir: /app
+    environment:
+      PYTHONPATH: /app
+      DATA_MODE: ${DATA_MODE:-mock}
+      ALERTS_PATH: /app/streaming/output/alertas-${DATA_MODE:-mock}.jsonl
+      HISTORICAL_PATH_LOCAL: /app/outputs/${DATA_MODE:-mock}/historico-dashboard.parquet
+      GEOJSON_PATH_LOCAL: /app/outputs/${DATA_MODE:-mock}/provincias.geojson
+      DASHBOARD_READY_TIMEOUT: 1800
+    ports: ["8501:8501"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 1800s
+    depends_on:
+      streaming: {condition: service_healthy}
+      replay-mock: {condition: service_completed_successfully}
+
+  replay-mock:
+    <<: *spark
+    command: ["bash", "/app/infraestructura/pipeline_stage.sh", "replay"]
+    environment:
+      <<: *spark-env
+      SPARK_MASTER: local[1]
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
+      spark-master: {condition: service_healthy}
+      streaming: {condition: service_healthy}
+
+  dashboard-ready:
+    image: alerta-integrado-dashboard:latest
+    command: ["python", "-c", "import os; print('DASHBOARD_READY mode=' + os.environ['DATA_MODE'] + ' url=http://localhost:8501')"]
+    environment:
+      DATA_MODE: ${DATA_MODE:-mock}
+    depends_on:
+      dashboard: {condition: service_healthy}
+    restart: "no"
 
 volumes:
   namenode-data:
   datanode-data:
   kafka-data:
+  kafka-logs-v2:

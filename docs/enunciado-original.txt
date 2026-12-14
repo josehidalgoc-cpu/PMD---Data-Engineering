@@ -1,0 +1,123 @@
+Proyecto final: Sistema de alerta temprana de brotes post-inundación (dengue y leptospirosis)
+
+
+1
+
+Después del fenómeno de El Niño, el agua estancada, el calor y la humedad favorecen la reproducción del mosquito Aedes aegypti (dengue) y la propagación de la leptospirosis, que se transmite por contacto con agua o suelo contaminados con orina de animales infectados. Los brotes suelen aparecer entre 2 y 6 semanas después de las lluvias intensas. Si se detectan a tiempo, el MSP y los GAD pueden enviar fumigación, brigadas y campañas de prevención a las zonas con más riesgo antes de que los casos se disparen.
+
+2. Objetivo general
+Construir un sistema de procesamiento masivo que reciba datos epidemiológicos, climáticos y satelitales, y que prediga el riesgo de brote de dengue o leptospirosis por provincia con 2 a 4 semanas de anticipación. El sistema debe entregar un ranking de provincias para priorizar la intervención.
+
+3. Fuentes de datos
+Unidad de análisis: provincia × semana epidemiológica.
+
+3.1 Datos epidemiológicos (MSP Ecuador)
+Gacetas de Enfermedades Transmitidas por Vectores (dengue)
+
+PDF semanal con casos por provincia y semana epidemiológica.
+Ejemplo: https://www.salud.gob.ec/wp-content/uploads/2026/11/ETV_Gaceta_45.pdf
+El nombre de los archivos cambió con los años. Por ejemplo:
+2020: DENGUE-SE_14_2020_GACETA.pdf
+2025: Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-XX.pdf
+2026: ETV_Gaceta_XX.pdf
+Gacetas de Eventos Zoonóticos (leptospirosis)
+
+Ejemplo: https://www.salud.gob.ec/wp-content/uploads/2025/06/Eventos_Zoo_DNVE-SE-01-25_2025.pdf
+3.2 Datos satelitales
+Sentinel-1 SAR (radar): detección de agua estancada
+
+Catálogo en Google Earth Engine: https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD
+Guía de mapeo de inundaciones (UN-SPIDER): https://un-spider.org/advisory-support/recommended-practices/recommended-practice-google-earth-engine-flood-mapping/step-by-step
+Hay imágenes desde octubre de 2014, con revisita cada 6 días. Se recomienda la polarización VH.
+Earth Engine requiere una cuenta académica gratuita.
+CHIRPS: lluvia diaria a 0,05°, desde 1981
+
+Sitio oficial (UCSB): https://www.chc.ucsb.edu/data/chirps
+Descarga por subconjuntos (NOAA ERDDAP): https://coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalDailyP05.html
+Google Earth Engine: https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY
+La copia de Earth Engine se actualiza con retraso. Para los datos más recientes usen UCSB o ERDDAP.
+3.3 Datos climáticos
+Open-Meteo Historical Weather API (ERA5): temperatura y humedad
+
+https://open-meteo.com/en/docs/historical-weather-api
+Es gratuita y no requiere clave. Se recomienda usarla para el productor de Kafka.
+3.4 Cartografía y población
+INEC, Geoportal y Marco Geoestadístico: https://www.ecuadorencifras.gob.ec/documentos/web-inec/Geografia_Estadistica/Micrositio_geoportal/index.html
+Límites administrativos de Ecuador (HDX), alternativa en shapefile: https://data.humdata.org/dataset/ab3c7592-3b0c-41cd-999a-2919a6b243f2
+3.5 Fuentes complementarias (contexto y validación)
+OPS/PLISA (dengue en las Américas): https://www.paho.org/plisa
+OpenDengue (base global, licencia CC BY-SA): https://opendengue.org/data.html
+3.6 Consideraciones
+Extraer las tablas de los PDF del MSP (con pdfplumber, Camelot o similares) es parte de la ingesta y se evalúa.
+Los datos del MSP son preliminares y pueden cambiar en revisiones posteriores. Deben documentar la fecha de corte que usaron.
+Periodo de trabajo: entrenamiento con 2020–2024 (incluye El Niño 2023–24) y prueba con 2025–2026.
+Opcional: el análisis por cantón da puntos extra si el grupo consigue los datos mediante una solicitud formal de acceso a la información (LOTAIP) al MSP.
+4. Requisitos técnicos
+4.1 Infraestructura
+
+El clúster debe desplegarse con Docker Compose (HDFS, Kafka y Spark).
+El repositorio debe permitir levantar todo con un solo comando.
+4.2 Almacenamiento (HDFS)
+
+Usar las zonas /raw, /processed y /models.
+Guardar los datos procesados en Parquet, particionados por año y semana epidemiológica.
+4.3 Ingesta (Kafka)
+
+Crear como mínimo los tópicos casos-reportados, clima y alertas-riesgo.
+Programar productores que reproduzcan los datos históricos como si llegaran en tiempo real.
+4.4 Procesamiento (Spark)
+
+Limpieza, integración y cálculo de variables en batch sobre el histórico.
+Un pipeline de Spark Structured Streaming que consuma de Kafka, calcule el riesgo y publique las alertas en alertas-riesgo.
+Variables mínimas:
+lluvia acumulada con rezagos de 1 a 4 semanas
+porcentaje del área provincial con agua estancada (Sentinel-1)
+temperatura media y humedad
+casos de semanas anteriores
+densidad poblacional
+4.5 Modelo predictivo
+
+Definición de brote: la semana se considera brote cuando los casos superan el canal endémico (media histórica + 2 desviaciones estándar).
+Algoritmos: comparar al menos dos con Spark MLlib (por ejemplo, Random Forest y GBT).
+Validación: temporal. No se acepta partición aleatoria.
+Métricas: Recall, F1 y AUC. Deben justificar por qué el recall es prioritario en salud pública.
+4.6 Visualización
+
+Un dashboard con:
+mapa de riesgo por provincia (bajo, medio, alto)
+evolución temporal de los casos frente a la lluvia
+ranking de las provincias que deben recibir intervención primero
+5. Entregables
+1. Repositorio en GitHub
+
+Código, docker-compose.yml y README con las instrucciones de despliegue.
+2. Informe en formato de artículo o ensayo académico
+
+Extensión: 15 a 20 páginas.
+Normas APA 7: portada, fuente, interlineado, citas en el texto y lista de referencias.
+Estructura mínima:
+Resumen y palabras clave
+Introducción
+Marco teórico o estado del arte
+Metodología (arquitectura y datos)
+Resultados
+Discusión
+Conclusiones
+Referencias
+Debe incluir capturas de pantalla numeradas y con título, de acuerdo con APA 7:
+clúster levantado en Docker
+interfaz web de HDFS con la estructura de directorios
+tópicos de Kafka con mensajes fluyendo
+Spark UI mostrando los jobs ejecutados
+mapa de agua estancada en Earth Engine
+métricas del modelo
+dashboard final
+3. Video
+
+Duración máxima: 10 minutos.
+Debe explicar el problema y la arquitectura, y mostrar el flujo completo en funcionamiento: dato en Kafka → Spark → alerta → dashboard.
+Deben participar al menos 1 estudiante del grupo
+Se entrega como enlace de YouTube (no listado) o de Google Drive con acceso abierto.
+4. Dashboard funcional
+
+Debe ser accesible localmente o publicado en línea.

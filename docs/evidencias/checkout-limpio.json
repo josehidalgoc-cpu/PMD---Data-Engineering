@@ -1,0 +1,28 @@
+{
+  "checkout_commit": "ba62162f9eef78ad76a49398eada98586d882277",
+  "git_status_before": [],
+  "regenerable_paths_present_before": {
+    "models": false,
+    "outputs": false,
+    ".ivy2": false,
+    "streaming/state": false,
+    "streaming/output": false,
+    "contratos/fixtures/historico-semanal": false
+  },
+  "real_alerts_sha256_before": "5951a26ea343633a662a7561111aba48762caffa1a10abc29da4e4ab7bcfbdcb",
+  "real_trained_at_before": "2026-12-14T15:15:42.172729+00:00",
+  "strategy": "same Compose project alerta-integrado and existing named volumes; sequential checkouts, never concurrent clusters",
+  "command": "DATA_MODE=mock docker compose up -d --build",
+  "compose_exit_code": 0,
+  "acceptance": "passed",
+  "fixture_regenerated": true,
+  "model_pipelines_regenerated": 6,
+  "historical_rows": 8640,
+  "scored_alerts": 288,
+  "kafka_confirmed": true,
+  "all_six_filters_passed": true,
+  "model_reload_verified": true,
+  "model_manifest_feature_columns": 17,
+  "persistent_services_healthy": 7,
+  "initializers_exit_zero": 8
+}

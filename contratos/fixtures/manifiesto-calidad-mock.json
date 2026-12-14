@@ -1,0 +1,14 @@
+{
+  "mock": true,
+  "warning": "Datos deterministas inventados para validar software; no son evidencia epidemiológica",
+  "schema_version": 1,
+  "row_count": 8640,
+  "province_count": 24,
+  "first_week": "2020-01-05",
+  "last_week": "2026-11-22",
+  "cutoff": "2026-11-30",
+  "calendar": "MOCK_NO_OFICIAL",
+  "null_handling": "null distinto de cero",
+  "sources": [],
+  "validation": "correcta"
+}

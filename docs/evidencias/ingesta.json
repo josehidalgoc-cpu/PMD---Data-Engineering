@@ -1,0 +1,120 @@
+{
+  "mock": false,
+  "source_commit": "a08ba63",
+  "pdfs_sha256_verified": 378,
+  "extractor_revision": "98dd5ab1700c",
+  "errors": [],
+  "adapter_revision": "4937398625af",
+  "dataset_sha256": "0ba66f26d054e341ac9ad914fd95104732b8b5deb2d8edbdb1adf32690aa17f9",
+  "curated_series": "/processed/_sources/0ba66f26d054/serie_msp_provincia_semana.csv",
+  "table_status": {
+    "tabla_no_encontrada": 12,
+    "ok": 8431,
+    "revisar_suma_27837_vs_[27838, 27838]": 24,
+    "revisar_suma_53057_vs_[61, 54363]": 24,
+    "revisar_suma_14_vs_[32, 47]": 8,
+    "sin_total_para_validar": 8,
+    "revisar_suma_87_vs_[123]": 13,
+    "revisar_suma_104_vs_[134]": 14,
+    "revisar_suma_106_vs_[134]": 14,
+    "revisar_suma_95_vs_[126]": 14,
+    "revisar_suma_177_vs_[181]": 20,
+    "revisar_suma_193_vs_[197]": 20,
+    "revisar_suma_875_vs_[889]": 21,
+    "revisar_suma_862_vs_[906]": 21
+  },
+  "calibration_status": {
+    "ok": 33
+  },
+  "weekly_rows": 17376,
+  "weekly_non_null_cases": 12323,
+  "coverage": [
+    {
+      "disease": "dengue",
+      "year": 2020,
+      "rows": 1272,
+      "observed": 980
+    },
+    {
+      "disease": "dengue",
+      "year": 2021,
+      "rows": 1248,
+      "observed": 717
+    },
+    {
+      "disease": "dengue",
+      "year": 2022,
+      "rows": 1248,
+      "observed": 766
+    },
+    {
+      "disease": "dengue",
+      "year": 2023,
+      "rows": 1248,
+      "observed": 855
+    },
+    {
+      "disease": "dengue",
+      "year": 2024,
+      "rows": 1248,
+      "observed": 1027
+    },
+    {
+      "disease": "dengue",
+      "year": 2025,
+      "rows": 1272,
+      "observed": 1020
+    },
+    {
+      "disease": "dengue",
+      "year": 2026,
+      "rows": 1152,
+      "observed": 956
+    },
+    {
+      "disease": "leptospirosis",
+      "year": 2020,
+      "rows": 1272,
+      "observed": 850
+    },
+    {
+      "disease": "leptospirosis",
+      "year": 2021,
+      "rows": 1248,
+      "observed": 800
+    },
+    {
+      "disease": "leptospirosis",
+      "year": 2022,
+      "rows": 1248,
+      "observed": 620
+    },
+    {
+      "disease": "leptospirosis",
+      "year": 2023,
+      "rows": 1248,
+      "observed": 810
+    },
+    {
+      "disease": "leptospirosis",
+      "year": 2024,
+      "rows": 1248,
+      "observed": 848
+    },
+    {
+      "disease": "leptospirosis",
+      "year": 2025,
+      "rows": 1272,
+      "observed": 1024
+    },
+    {
+      "disease": "leptospirosis",
+      "year": 2026,
+      "rows": 1152,
+      "observed": 1050
+    }
+  ],
+  "availability_warning": "Retrospective PDF snapshots; Last-Modified is not verified historical publication time; as-of unavailable.",
+  "missing_sources": [],
+  "population": "INEC 2022 reference provided in repository; secondary transcription, constant density; not historical as-of."
+}
