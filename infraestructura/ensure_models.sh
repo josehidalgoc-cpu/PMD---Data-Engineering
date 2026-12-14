@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MODEL_ROOT=/app/models/mock-v1
+MODEL_ROOT=/app/models/mock-v2
 VERIFY=/app/infraestructura/run_ml_load_models.py
 TRAIN=/app/infraestructura/run_ml_training.py
 HIST=/app/contratos/fixtures/historico-semanal
@@ -20,7 +20,7 @@ models_exist() {
 verify_models() {
   /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
     --conf "spark.jars.ivy=$IVY" \
-    "$VERIFY" --models /app/models --version mock-v1
+    "$VERIFY" --models /app/models --version mock-v2
 }
 
 if [[ ! -f "$HIST/_SUCCESS" ]]; then
@@ -36,6 +36,6 @@ echo "MODELS_READY source=training reason=missing_or_failed_verification"
 /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
   --conf "spark.jars.ivy=$IVY" \
   "$TRAIN" --historical "$HIST" --calendar "$CAL" \
-  --output /app/models --mode retrospectivo
+  --output /app/models --mode retrospectivo --model-version mock-v2
 verify_models
 echo "MODELS_READY source=trained verified=6"

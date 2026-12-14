@@ -10,7 +10,7 @@ from streamlit.testing.v1 import AppTest
 
 ROOT = Path('/app')
 mode = os.getenv('DATA_MODE', 'real')
-runtime = json.loads((ROOT/'outputs/real/runtime.json').read_text()) if mode == 'real' else {'model_version':'mock-v1'}
+runtime = json.loads((ROOT/'outputs/real/runtime.json').read_text()) if mode == 'real' else {'model_version':'mock-v2'}
 version = runtime['model_version']
 alerts = [json.loads(s) for s in (ROOT/f'streaming/output/alertas-{mode}.jsonl').read_text().splitlines() if s]
 alerts = [r for r in alerts if r['modelo_version'] == version]

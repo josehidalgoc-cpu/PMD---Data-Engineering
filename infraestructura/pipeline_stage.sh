@@ -23,7 +23,7 @@ case "$1" in
     ;;
   streaming)
     if [[ "$MODE" == mock ]]; then
-      HIST=/app/contratos/fixtures/historico-semanal; CAL=/app/contratos/fixtures/calendario-mock.json; MODELS=/app/models; VER=mock-v1
+      HIST=/app/contratos/fixtures/historico-semanal; CAL=/app/contratos/fixtures/calendario-mock.json; MODELS=/app/models; VER=mock-v2
     else
       CAL=/app/outputs/real/calendar.json; MODELS=hdfs://namenode:9000/models
     fi

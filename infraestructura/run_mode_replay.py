@@ -7,7 +7,7 @@ from ml.riesgo_justin.spark import create_spark
 
 mode = os.getenv("DATA_MODE", "mock")
 from infraestructura.runtime_config import current
-runtime = current() if mode == 'real' else {'model_version': 'mock-v1'}
+runtime = current() if mode == 'real' else {'model_version': 'mock-v2'}
 marker = Path(f"/app/streaming/state/{runtime['model_version']}-replay.json")
 existing_output = Path(f"/app/streaming/output/alertas-{mode}.jsonl")
 if mode == "mock" and marker.exists() and existing_output.exists() and existing_output.stat().st_size:
