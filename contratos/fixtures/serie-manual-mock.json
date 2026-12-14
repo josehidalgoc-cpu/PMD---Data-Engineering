@@ -1,0 +1,52 @@
+{
+  "mock": true,
+  "warning": "Serie corta inventada para cálculos manuales; no es dato epidemiológico",
+  "calendar": "MOCK_NO_OFICIAL",
+  "rows": [
+    {
+      "provincia_id": "09",
+      "anio": 2023,
+      "semana_epidemiologica": 51,
+      "fecha_inicio_semana": "2023-12-17",
+      "casos_dengue": 0,
+      "casos_leptospirosis": null,
+      "lluvia_mm": 0.0
+    },
+    {
+      "provincia_id": "09",
+      "anio": 2023,
+      "semana_epidemiologica": 52,
+      "fecha_inicio_semana": "2023-12-24",
+      "casos_dengue": 2,
+      "casos_leptospirosis": 0,
+      "lluvia_mm": 10.0
+    },
+    {
+      "provincia_id": "09",
+      "anio": 2023,
+      "semana_epidemiologica": 53,
+      "fecha_inicio_semana": "2023-12-31",
+      "casos_dengue": null,
+      "casos_leptospirosis": 1,
+      "lluvia_mm": null
+    },
+    {
+      "provincia_id": "09",
+      "anio": 2024,
+      "semana_epidemiologica": 1,
+      "fecha_inicio_semana": "2024-01-07",
+      "casos_dengue": 3,
+      "casos_leptospirosis": 2,
+      "lluvia_mm": 30.0
+    },
+    {
+      "provincia_id": "09",
+      "anio": 2024,
+      "semana_epidemiologica": 2,
+      "fecha_inicio_semana": "2024-01-14",
+      "casos_dengue": 7,
+      "casos_leptospirosis": 3,
+      "lluvia_mm": 40.0
+    }
+  ]
+}

@@ -1,0 +1,2526 @@
+{
+  "mock": true,
+  "warning": "No es calendario oficial MSP",
+  "weeks": [
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 1,
+      "fecha_inicio_semana": "2020-01-05",
+      "fecha_fin_semana": "2020-01-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 2,
+      "fecha_inicio_semana": "2020-01-12",
+      "fecha_fin_semana": "2020-01-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 3,
+      "fecha_inicio_semana": "2020-01-19",
+      "fecha_fin_semana": "2020-01-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 4,
+      "fecha_inicio_semana": "2020-01-26",
+      "fecha_fin_semana": "2020-02-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 5,
+      "fecha_inicio_semana": "2020-02-02",
+      "fecha_fin_semana": "2020-02-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 6,
+      "fecha_inicio_semana": "2020-02-09",
+      "fecha_fin_semana": "2020-02-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 7,
+      "fecha_inicio_semana": "2020-02-16",
+      "fecha_fin_semana": "2020-02-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 8,
+      "fecha_inicio_semana": "2020-02-23",
+      "fecha_fin_semana": "2020-02-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 9,
+      "fecha_inicio_semana": "2020-03-01",
+      "fecha_fin_semana": "2020-03-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 10,
+      "fecha_inicio_semana": "2020-03-08",
+      "fecha_fin_semana": "2020-03-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 11,
+      "fecha_inicio_semana": "2020-03-15",
+      "fecha_fin_semana": "2020-03-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 12,
+      "fecha_inicio_semana": "2020-03-22",
+      "fecha_fin_semana": "2020-03-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 13,
+      "fecha_inicio_semana": "2020-03-29",
+      "fecha_fin_semana": "2020-04-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 14,
+      "fecha_inicio_semana": "2020-04-05",
+      "fecha_fin_semana": "2020-04-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 15,
+      "fecha_inicio_semana": "2020-04-12",
+      "fecha_fin_semana": "2020-04-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 16,
+      "fecha_inicio_semana": "2020-04-19",
+      "fecha_fin_semana": "2020-04-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 17,
+      "fecha_inicio_semana": "2020-04-26",
+      "fecha_fin_semana": "2020-05-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 18,
+      "fecha_inicio_semana": "2020-05-03",
+      "fecha_fin_semana": "2020-05-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 19,
+      "fecha_inicio_semana": "2020-05-10",
+      "fecha_fin_semana": "2020-05-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 20,
+      "fecha_inicio_semana": "2020-05-17",
+      "fecha_fin_semana": "2020-05-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 21,
+      "fecha_inicio_semana": "2020-05-24",
+      "fecha_fin_semana": "2020-05-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 22,
+      "fecha_inicio_semana": "2020-05-31",
+      "fecha_fin_semana": "2020-06-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 23,
+      "fecha_inicio_semana": "2020-06-07",
+      "fecha_fin_semana": "2020-06-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 24,
+      "fecha_inicio_semana": "2020-06-14",
+      "fecha_fin_semana": "2020-06-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 25,
+      "fecha_inicio_semana": "2020-06-21",
+      "fecha_fin_semana": "2020-06-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 26,
+      "fecha_inicio_semana": "2020-06-28",
+      "fecha_fin_semana": "2020-07-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 27,
+      "fecha_inicio_semana": "2020-07-05",
+      "fecha_fin_semana": "2020-07-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 28,
+      "fecha_inicio_semana": "2020-07-12",
+      "fecha_fin_semana": "2020-07-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 29,
+      "fecha_inicio_semana": "2020-07-19",
+      "fecha_fin_semana": "2020-07-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 30,
+      "fecha_inicio_semana": "2020-07-26",
+      "fecha_fin_semana": "2020-08-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 31,
+      "fecha_inicio_semana": "2020-08-02",
+      "fecha_fin_semana": "2020-08-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 32,
+      "fecha_inicio_semana": "2020-08-09",
+      "fecha_fin_semana": "2020-08-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 33,
+      "fecha_inicio_semana": "2020-08-16",
+      "fecha_fin_semana": "2020-08-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 34,
+      "fecha_inicio_semana": "2020-08-23",
+      "fecha_fin_semana": "2020-08-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 35,
+      "fecha_inicio_semana": "2020-08-30",
+      "fecha_fin_semana": "2020-09-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 36,
+      "fecha_inicio_semana": "2020-09-06",
+      "fecha_fin_semana": "2020-09-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 37,
+      "fecha_inicio_semana": "2020-09-13",
+      "fecha_fin_semana": "2020-09-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 38,
+      "fecha_inicio_semana": "2020-09-20",
+      "fecha_fin_semana": "2020-09-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 39,
+      "fecha_inicio_semana": "2020-09-27",
+      "fecha_fin_semana": "2020-10-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 40,
+      "fecha_inicio_semana": "2020-10-04",
+      "fecha_fin_semana": "2020-10-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 41,
+      "fecha_inicio_semana": "2020-10-11",
+      "fecha_fin_semana": "2020-10-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 42,
+      "fecha_inicio_semana": "2020-10-18",
+      "fecha_fin_semana": "2020-10-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 43,
+      "fecha_inicio_semana": "2020-10-25",
+      "fecha_fin_semana": "2020-10-31",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 44,
+      "fecha_inicio_semana": "2020-11-01",
+      "fecha_fin_semana": "2020-11-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 45,
+      "fecha_inicio_semana": "2020-11-08",
+      "fecha_fin_semana": "2020-11-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 46,
+      "fecha_inicio_semana": "2020-11-15",
+      "fecha_fin_semana": "2020-11-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 47,
+      "fecha_inicio_semana": "2020-11-22",
+      "fecha_fin_semana": "2020-11-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 48,
+      "fecha_inicio_semana": "2020-11-29",
+      "fecha_fin_semana": "2020-12-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 49,
+      "fecha_inicio_semana": "2020-12-06",
+      "fecha_fin_semana": "2020-12-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 50,
+      "fecha_inicio_semana": "2020-12-13",
+      "fecha_fin_semana": "2020-12-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 51,
+      "fecha_inicio_semana": "2020-12-20",
+      "fecha_fin_semana": "2020-12-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2020,
+      "semana_epidemiologica": 52,
+      "fecha_inicio_semana": "2020-12-27",
+      "fecha_fin_semana": "2021-01-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 1,
+      "fecha_inicio_semana": "2021-01-03",
+      "fecha_fin_semana": "2021-01-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 2,
+      "fecha_inicio_semana": "2021-01-10",
+      "fecha_fin_semana": "2021-01-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 3,
+      "fecha_inicio_semana": "2021-01-17",
+      "fecha_fin_semana": "2021-01-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 4,
+      "fecha_inicio_semana": "2021-01-24",
+      "fecha_fin_semana": "2021-01-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 5,
+      "fecha_inicio_semana": "2021-01-31",
+      "fecha_fin_semana": "2021-02-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 6,
+      "fecha_inicio_semana": "2021-02-07",
+      "fecha_fin_semana": "2021-02-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 7,
+      "fecha_inicio_semana": "2021-02-14",
+      "fecha_fin_semana": "2021-02-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 8,
+      "fecha_inicio_semana": "2021-02-21",
+      "fecha_fin_semana": "2021-02-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 9,
+      "fecha_inicio_semana": "2021-02-28",
+      "fecha_fin_semana": "2021-03-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 10,
+      "fecha_inicio_semana": "2021-03-07",
+      "fecha_fin_semana": "2021-03-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 11,
+      "fecha_inicio_semana": "2021-03-14",
+      "fecha_fin_semana": "2021-03-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 12,
+      "fecha_inicio_semana": "2021-03-21",
+      "fecha_fin_semana": "2021-03-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 13,
+      "fecha_inicio_semana": "2021-03-28",
+      "fecha_fin_semana": "2021-04-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 14,
+      "fecha_inicio_semana": "2021-04-04",
+      "fecha_fin_semana": "2021-04-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 15,
+      "fecha_inicio_semana": "2021-04-11",
+      "fecha_fin_semana": "2021-04-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 16,
+      "fecha_inicio_semana": "2021-04-18",
+      "fecha_fin_semana": "2021-04-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 17,
+      "fecha_inicio_semana": "2021-04-25",
+      "fecha_fin_semana": "2021-05-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 18,
+      "fecha_inicio_semana": "2021-05-02",
+      "fecha_fin_semana": "2021-05-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 19,
+      "fecha_inicio_semana": "2021-05-09",
+      "fecha_fin_semana": "2021-05-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 20,
+      "fecha_inicio_semana": "2021-05-16",
+      "fecha_fin_semana": "2021-05-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 21,
+      "fecha_inicio_semana": "2021-05-23",
+      "fecha_fin_semana": "2021-05-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 22,
+      "fecha_inicio_semana": "2021-05-30",
+      "fecha_fin_semana": "2021-06-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 23,
+      "fecha_inicio_semana": "2021-06-06",
+      "fecha_fin_semana": "2021-06-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 24,
+      "fecha_inicio_semana": "2021-06-13",
+      "fecha_fin_semana": "2021-06-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 25,
+      "fecha_inicio_semana": "2021-06-20",
+      "fecha_fin_semana": "2021-06-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 26,
+      "fecha_inicio_semana": "2021-06-27",
+      "fecha_fin_semana": "2021-07-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 27,
+      "fecha_inicio_semana": "2021-07-04",
+      "fecha_fin_semana": "2021-07-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 28,
+      "fecha_inicio_semana": "2021-07-11",
+      "fecha_fin_semana": "2021-07-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 29,
+      "fecha_inicio_semana": "2021-07-18",
+      "fecha_fin_semana": "2021-07-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 30,
+      "fecha_inicio_semana": "2021-07-25",
+      "fecha_fin_semana": "2021-07-31",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 31,
+      "fecha_inicio_semana": "2021-08-01",
+      "fecha_fin_semana": "2021-08-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 32,
+      "fecha_inicio_semana": "2021-08-08",
+      "fecha_fin_semana": "2021-08-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 33,
+      "fecha_inicio_semana": "2021-08-15",
+      "fecha_fin_semana": "2021-08-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 34,
+      "fecha_inicio_semana": "2021-08-22",
+      "fecha_fin_semana": "2021-08-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 35,
+      "fecha_inicio_semana": "2021-08-29",
+      "fecha_fin_semana": "2021-09-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 36,
+      "fecha_inicio_semana": "2021-09-05",
+      "fecha_fin_semana": "2021-09-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 37,
+      "fecha_inicio_semana": "2021-09-12",
+      "fecha_fin_semana": "2021-09-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 38,
+      "fecha_inicio_semana": "2021-09-19",
+      "fecha_fin_semana": "2021-09-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 39,
+      "fecha_inicio_semana": "2021-09-26",
+      "fecha_fin_semana": "2021-10-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 40,
+      "fecha_inicio_semana": "2021-10-03",
+      "fecha_fin_semana": "2021-10-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 41,
+      "fecha_inicio_semana": "2021-10-10",
+      "fecha_fin_semana": "2021-10-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 42,
+      "fecha_inicio_semana": "2021-10-17",
+      "fecha_fin_semana": "2021-10-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 43,
+      "fecha_inicio_semana": "2021-10-24",
+      "fecha_fin_semana": "2021-10-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 44,
+      "fecha_inicio_semana": "2021-10-31",
+      "fecha_fin_semana": "2021-11-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 45,
+      "fecha_inicio_semana": "2021-11-07",
+      "fecha_fin_semana": "2021-11-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 46,
+      "fecha_inicio_semana": "2021-11-14",
+      "fecha_fin_semana": "2021-11-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 47,
+      "fecha_inicio_semana": "2021-11-21",
+      "fecha_fin_semana": "2021-11-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 48,
+      "fecha_inicio_semana": "2021-11-28",
+      "fecha_fin_semana": "2021-12-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 49,
+      "fecha_inicio_semana": "2021-12-05",
+      "fecha_fin_semana": "2021-12-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 50,
+      "fecha_inicio_semana": "2021-12-12",
+      "fecha_fin_semana": "2021-12-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 51,
+      "fecha_inicio_semana": "2021-12-19",
+      "fecha_fin_semana": "2021-12-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2021,
+      "semana_epidemiologica": 52,
+      "fecha_inicio_semana": "2021-12-26",
+      "fecha_fin_semana": "2022-01-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 1,
+      "fecha_inicio_semana": "2022-01-02",
+      "fecha_fin_semana": "2022-01-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 2,
+      "fecha_inicio_semana": "2022-01-09",
+      "fecha_fin_semana": "2022-01-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 3,
+      "fecha_inicio_semana": "2022-01-16",
+      "fecha_fin_semana": "2022-01-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 4,
+      "fecha_inicio_semana": "2022-01-23",
+      "fecha_fin_semana": "2022-01-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 5,
+      "fecha_inicio_semana": "2022-01-30",
+      "fecha_fin_semana": "2022-02-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 6,
+      "fecha_inicio_semana": "2022-02-06",
+      "fecha_fin_semana": "2022-02-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 7,
+      "fecha_inicio_semana": "2022-02-13",
+      "fecha_fin_semana": "2022-02-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 8,
+      "fecha_inicio_semana": "2022-02-20",
+      "fecha_fin_semana": "2022-02-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 9,
+      "fecha_inicio_semana": "2022-02-27",
+      "fecha_fin_semana": "2022-03-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 10,
+      "fecha_inicio_semana": "2022-03-06",
+      "fecha_fin_semana": "2022-03-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 11,
+      "fecha_inicio_semana": "2022-03-13",
+      "fecha_fin_semana": "2022-03-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 12,
+      "fecha_inicio_semana": "2022-03-20",
+      "fecha_fin_semana": "2022-03-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 13,
+      "fecha_inicio_semana": "2022-03-27",
+      "fecha_fin_semana": "2022-04-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 14,
+      "fecha_inicio_semana": "2022-04-03",
+      "fecha_fin_semana": "2022-04-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 15,
+      "fecha_inicio_semana": "2022-04-10",
+      "fecha_fin_semana": "2022-04-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 16,
+      "fecha_inicio_semana": "2022-04-17",
+      "fecha_fin_semana": "2022-04-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 17,
+      "fecha_inicio_semana": "2022-04-24",
+      "fecha_fin_semana": "2022-04-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 18,
+      "fecha_inicio_semana": "2022-05-01",
+      "fecha_fin_semana": "2022-05-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 19,
+      "fecha_inicio_semana": "2022-05-08",
+      "fecha_fin_semana": "2022-05-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 20,
+      "fecha_inicio_semana": "2022-05-15",
+      "fecha_fin_semana": "2022-05-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 21,
+      "fecha_inicio_semana": "2022-05-22",
+      "fecha_fin_semana": "2022-05-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 22,
+      "fecha_inicio_semana": "2022-05-29",
+      "fecha_fin_semana": "2022-06-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 23,
+      "fecha_inicio_semana": "2022-06-05",
+      "fecha_fin_semana": "2022-06-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 24,
+      "fecha_inicio_semana": "2022-06-12",
+      "fecha_fin_semana": "2022-06-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 25,
+      "fecha_inicio_semana": "2022-06-19",
+      "fecha_fin_semana": "2022-06-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 26,
+      "fecha_inicio_semana": "2022-06-26",
+      "fecha_fin_semana": "2022-07-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 27,
+      "fecha_inicio_semana": "2022-07-03",
+      "fecha_fin_semana": "2022-07-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 28,
+      "fecha_inicio_semana": "2022-07-10",
+      "fecha_fin_semana": "2022-07-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 29,
+      "fecha_inicio_semana": "2022-07-17",
+      "fecha_fin_semana": "2022-07-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 30,
+      "fecha_inicio_semana": "2022-07-24",
+      "fecha_fin_semana": "2022-07-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 31,
+      "fecha_inicio_semana": "2022-07-31",
+      "fecha_fin_semana": "2022-08-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 32,
+      "fecha_inicio_semana": "2022-08-07",
+      "fecha_fin_semana": "2022-08-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 33,
+      "fecha_inicio_semana": "2022-08-14",
+      "fecha_fin_semana": "2022-08-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 34,
+      "fecha_inicio_semana": "2022-08-21",
+      "fecha_fin_semana": "2022-08-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 35,
+      "fecha_inicio_semana": "2022-08-28",
+      "fecha_fin_semana": "2022-09-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 36,
+      "fecha_inicio_semana": "2022-09-04",
+      "fecha_fin_semana": "2022-09-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 37,
+      "fecha_inicio_semana": "2022-09-11",
+      "fecha_fin_semana": "2022-09-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 38,
+      "fecha_inicio_semana": "2022-09-18",
+      "fecha_fin_semana": "2022-09-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 39,
+      "fecha_inicio_semana": "2022-09-25",
+      "fecha_fin_semana": "2022-10-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 40,
+      "fecha_inicio_semana": "2022-10-02",
+      "fecha_fin_semana": "2022-10-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 41,
+      "fecha_inicio_semana": "2022-10-09",
+      "fecha_fin_semana": "2022-10-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 42,
+      "fecha_inicio_semana": "2022-10-16",
+      "fecha_fin_semana": "2022-10-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 43,
+      "fecha_inicio_semana": "2022-10-23",
+      "fecha_fin_semana": "2022-10-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 44,
+      "fecha_inicio_semana": "2022-10-30",
+      "fecha_fin_semana": "2022-11-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 45,
+      "fecha_inicio_semana": "2022-11-06",
+      "fecha_fin_semana": "2022-11-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 46,
+      "fecha_inicio_semana": "2022-11-13",
+      "fecha_fin_semana": "2022-11-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 47,
+      "fecha_inicio_semana": "2022-11-20",
+      "fecha_fin_semana": "2022-11-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 48,
+      "fecha_inicio_semana": "2022-11-27",
+      "fecha_fin_semana": "2022-12-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 49,
+      "fecha_inicio_semana": "2022-12-04",
+      "fecha_fin_semana": "2022-12-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 50,
+      "fecha_inicio_semana": "2022-12-11",
+      "fecha_fin_semana": "2022-12-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 51,
+      "fecha_inicio_semana": "2022-12-18",
+      "fecha_fin_semana": "2022-12-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2022,
+      "semana_epidemiologica": 52,
+      "fecha_inicio_semana": "2022-12-25",
+      "fecha_fin_semana": "2022-12-31",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 1,
+      "fecha_inicio_semana": "2023-01-01",
+      "fecha_fin_semana": "2023-01-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 2,
+      "fecha_inicio_semana": "2023-01-08",
+      "fecha_fin_semana": "2023-01-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 3,
+      "fecha_inicio_semana": "2023-01-15",
+      "fecha_fin_semana": "2023-01-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 4,
+      "fecha_inicio_semana": "2023-01-22",
+      "fecha_fin_semana": "2023-01-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 5,
+      "fecha_inicio_semana": "2023-01-29",
+      "fecha_fin_semana": "2023-02-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 6,
+      "fecha_inicio_semana": "2023-02-05",
+      "fecha_fin_semana": "2023-02-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 7,
+      "fecha_inicio_semana": "2023-02-12",
+      "fecha_fin_semana": "2023-02-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 8,
+      "fecha_inicio_semana": "2023-02-19",
+      "fecha_fin_semana": "2023-02-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 9,
+      "fecha_inicio_semana": "2023-02-26",
+      "fecha_fin_semana": "2023-03-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 10,
+      "fecha_inicio_semana": "2023-03-05",
+      "fecha_fin_semana": "2023-03-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 11,
+      "fecha_inicio_semana": "2023-03-12",
+      "fecha_fin_semana": "2023-03-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 12,
+      "fecha_inicio_semana": "2023-03-19",
+      "fecha_fin_semana": "2023-03-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 13,
+      "fecha_inicio_semana": "2023-03-26",
+      "fecha_fin_semana": "2023-04-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 14,
+      "fecha_inicio_semana": "2023-04-02",
+      "fecha_fin_semana": "2023-04-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 15,
+      "fecha_inicio_semana": "2023-04-09",
+      "fecha_fin_semana": "2023-04-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 16,
+      "fecha_inicio_semana": "2023-04-16",
+      "fecha_fin_semana": "2023-04-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 17,
+      "fecha_inicio_semana": "2023-04-23",
+      "fecha_fin_semana": "2023-04-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 18,
+      "fecha_inicio_semana": "2023-04-30",
+      "fecha_fin_semana": "2023-05-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 19,
+      "fecha_inicio_semana": "2023-05-07",
+      "fecha_fin_semana": "2023-05-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 20,
+      "fecha_inicio_semana": "2023-05-14",
+      "fecha_fin_semana": "2023-05-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 21,
+      "fecha_inicio_semana": "2023-05-21",
+      "fecha_fin_semana": "2023-05-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 22,
+      "fecha_inicio_semana": "2023-05-28",
+      "fecha_fin_semana": "2023-06-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 23,
+      "fecha_inicio_semana": "2023-06-04",
+      "fecha_fin_semana": "2023-06-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 24,
+      "fecha_inicio_semana": "2023-06-11",
+      "fecha_fin_semana": "2023-06-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 25,
+      "fecha_inicio_semana": "2023-06-18",
+      "fecha_fin_semana": "2023-06-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 26,
+      "fecha_inicio_semana": "2023-06-25",
+      "fecha_fin_semana": "2023-07-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 27,
+      "fecha_inicio_semana": "2023-07-02",
+      "fecha_fin_semana": "2023-07-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 28,
+      "fecha_inicio_semana": "2023-07-09",
+      "fecha_fin_semana": "2023-07-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 29,
+      "fecha_inicio_semana": "2023-07-16",
+      "fecha_fin_semana": "2023-07-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 30,
+      "fecha_inicio_semana": "2023-07-23",
+      "fecha_fin_semana": "2023-07-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 31,
+      "fecha_inicio_semana": "2023-07-30",
+      "fecha_fin_semana": "2023-08-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 32,
+      "fecha_inicio_semana": "2023-08-06",
+      "fecha_fin_semana": "2023-08-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 33,
+      "fecha_inicio_semana": "2023-08-13",
+      "fecha_fin_semana": "2023-08-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 34,
+      "fecha_inicio_semana": "2023-08-20",
+      "fecha_fin_semana": "2023-08-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 35,
+      "fecha_inicio_semana": "2023-08-27",
+      "fecha_fin_semana": "2023-09-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 36,
+      "fecha_inicio_semana": "2023-09-03",
+      "fecha_fin_semana": "2023-09-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 37,
+      "fecha_inicio_semana": "2023-09-10",
+      "fecha_fin_semana": "2023-09-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 38,
+      "fecha_inicio_semana": "2023-09-17",
+      "fecha_fin_semana": "2023-09-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 39,
+      "fecha_inicio_semana": "2023-09-24",
+      "fecha_fin_semana": "2023-09-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 40,
+      "fecha_inicio_semana": "2023-10-01",
+      "fecha_fin_semana": "2023-10-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 41,
+      "fecha_inicio_semana": "2023-10-08",
+      "fecha_fin_semana": "2023-10-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 42,
+      "fecha_inicio_semana": "2023-10-15",
+      "fecha_fin_semana": "2023-10-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 43,
+      "fecha_inicio_semana": "2023-10-22",
+      "fecha_fin_semana": "2023-10-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 44,
+      "fecha_inicio_semana": "2023-10-29",
+      "fecha_fin_semana": "2023-11-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 45,
+      "fecha_inicio_semana": "2023-11-05",
+      "fecha_fin_semana": "2023-11-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 46,
+      "fecha_inicio_semana": "2023-11-12",
+      "fecha_fin_semana": "2023-11-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 47,
+      "fecha_inicio_semana": "2023-11-19",
+      "fecha_fin_semana": "2023-11-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 48,
+      "fecha_inicio_semana": "2023-11-26",
+      "fecha_fin_semana": "2023-12-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 49,
+      "fecha_inicio_semana": "2023-12-03",
+      "fecha_fin_semana": "2023-12-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 50,
+      "fecha_inicio_semana": "2023-12-10",
+      "fecha_fin_semana": "2023-12-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 51,
+      "fecha_inicio_semana": "2023-12-17",
+      "fecha_fin_semana": "2023-12-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 52,
+      "fecha_inicio_semana": "2023-12-24",
+      "fecha_fin_semana": "2023-12-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2023,
+      "semana_epidemiologica": 53,
+      "fecha_inicio_semana": "2023-12-31",
+      "fecha_fin_semana": "2024-01-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 1,
+      "fecha_inicio_semana": "2024-01-07",
+      "fecha_fin_semana": "2024-01-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 2,
+      "fecha_inicio_semana": "2024-01-14",
+      "fecha_fin_semana": "2024-01-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 3,
+      "fecha_inicio_semana": "2024-01-21",
+      "fecha_fin_semana": "2024-01-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 4,
+      "fecha_inicio_semana": "2024-01-28",
+      "fecha_fin_semana": "2024-02-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 5,
+      "fecha_inicio_semana": "2024-02-04",
+      "fecha_fin_semana": "2024-02-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 6,
+      "fecha_inicio_semana": "2024-02-11",
+      "fecha_fin_semana": "2024-02-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 7,
+      "fecha_inicio_semana": "2024-02-18",
+      "fecha_fin_semana": "2024-02-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 8,
+      "fecha_inicio_semana": "2024-02-25",
+      "fecha_fin_semana": "2024-03-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 9,
+      "fecha_inicio_semana": "2024-03-03",
+      "fecha_fin_semana": "2024-03-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 10,
+      "fecha_inicio_semana": "2024-03-10",
+      "fecha_fin_semana": "2024-03-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 11,
+      "fecha_inicio_semana": "2024-03-17",
+      "fecha_fin_semana": "2024-03-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 12,
+      "fecha_inicio_semana": "2024-03-24",
+      "fecha_fin_semana": "2024-03-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 13,
+      "fecha_inicio_semana": "2024-03-31",
+      "fecha_fin_semana": "2024-04-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 14,
+      "fecha_inicio_semana": "2024-04-07",
+      "fecha_fin_semana": "2024-04-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 15,
+      "fecha_inicio_semana": "2024-04-14",
+      "fecha_fin_semana": "2024-04-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 16,
+      "fecha_inicio_semana": "2024-04-21",
+      "fecha_fin_semana": "2024-04-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 17,
+      "fecha_inicio_semana": "2024-04-28",
+      "fecha_fin_semana": "2024-05-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 18,
+      "fecha_inicio_semana": "2024-05-05",
+      "fecha_fin_semana": "2024-05-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 19,
+      "fecha_inicio_semana": "2024-05-12",
+      "fecha_fin_semana": "2024-05-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 20,
+      "fecha_inicio_semana": "2024-05-19",
+      "fecha_fin_semana": "2024-05-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 21,
+      "fecha_inicio_semana": "2024-05-26",
+      "fecha_fin_semana": "2024-06-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 22,
+      "fecha_inicio_semana": "2024-06-02",
+      "fecha_fin_semana": "2024-06-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 23,
+      "fecha_inicio_semana": "2024-06-09",
+      "fecha_fin_semana": "2024-06-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 24,
+      "fecha_inicio_semana": "2024-06-16",
+      "fecha_fin_semana": "2024-06-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 25,
+      "fecha_inicio_semana": "2024-06-23",
+      "fecha_fin_semana": "2024-06-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 26,
+      "fecha_inicio_semana": "2024-06-30",
+      "fecha_fin_semana": "2024-07-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 27,
+      "fecha_inicio_semana": "2024-07-07",
+      "fecha_fin_semana": "2024-07-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 28,
+      "fecha_inicio_semana": "2024-07-14",
+      "fecha_fin_semana": "2024-07-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 29,
+      "fecha_inicio_semana": "2024-07-21",
+      "fecha_fin_semana": "2024-07-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 30,
+      "fecha_inicio_semana": "2024-07-28",
+      "fecha_fin_semana": "2024-08-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 31,
+      "fecha_inicio_semana": "2024-08-04",
+      "fecha_fin_semana": "2024-08-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 32,
+      "fecha_inicio_semana": "2024-08-11",
+      "fecha_fin_semana": "2024-08-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 33,
+      "fecha_inicio_semana": "2024-08-18",
+      "fecha_fin_semana": "2024-08-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 34,
+      "fecha_inicio_semana": "2024-08-25",
+      "fecha_fin_semana": "2024-08-31",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 35,
+      "fecha_inicio_semana": "2024-09-01",
+      "fecha_fin_semana": "2024-09-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 36,
+      "fecha_inicio_semana": "2024-09-08",
+      "fecha_fin_semana": "2024-09-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 37,
+      "fecha_inicio_semana": "2024-09-15",
+      "fecha_fin_semana": "2024-09-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 38,
+      "fecha_inicio_semana": "2024-09-22",
+      "fecha_fin_semana": "2024-09-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 39,
+      "fecha_inicio_semana": "2024-09-29",
+      "fecha_fin_semana": "2024-10-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 40,
+      "fecha_inicio_semana": "2024-10-06",
+      "fecha_fin_semana": "2024-10-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 41,
+      "fecha_inicio_semana": "2024-10-13",
+      "fecha_fin_semana": "2024-10-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 42,
+      "fecha_inicio_semana": "2024-10-20",
+      "fecha_fin_semana": "2024-10-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 43,
+      "fecha_inicio_semana": "2024-10-27",
+      "fecha_fin_semana": "2024-11-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 44,
+      "fecha_inicio_semana": "2024-11-03",
+      "fecha_fin_semana": "2024-11-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 45,
+      "fecha_inicio_semana": "2024-11-10",
+      "fecha_fin_semana": "2024-11-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 46,
+      "fecha_inicio_semana": "2024-11-17",
+      "fecha_fin_semana": "2024-11-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 47,
+      "fecha_inicio_semana": "2024-11-24",
+      "fecha_fin_semana": "2024-11-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 48,
+      "fecha_inicio_semana": "2024-12-01",
+      "fecha_fin_semana": "2024-12-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 49,
+      "fecha_inicio_semana": "2024-12-08",
+      "fecha_fin_semana": "2024-12-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 50,
+      "fecha_inicio_semana": "2024-12-15",
+      "fecha_fin_semana": "2024-12-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 51,
+      "fecha_inicio_semana": "2024-12-22",
+      "fecha_fin_semana": "2024-12-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2024,
+      "semana_epidemiologica": 52,
+      "fecha_inicio_semana": "2024-12-29",
+      "fecha_fin_semana": "2025-01-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 1,
+      "fecha_inicio_semana": "2025-01-05",
+      "fecha_fin_semana": "2025-01-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 2,
+      "fecha_inicio_semana": "2025-01-12",
+      "fecha_fin_semana": "2025-01-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 3,
+      "fecha_inicio_semana": "2025-01-19",
+      "fecha_fin_semana": "2025-01-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 4,
+      "fecha_inicio_semana": "2025-01-26",
+      "fecha_fin_semana": "2025-02-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 5,
+      "fecha_inicio_semana": "2025-02-02",
+      "fecha_fin_semana": "2025-02-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 6,
+      "fecha_inicio_semana": "2025-02-09",
+      "fecha_fin_semana": "2025-02-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 7,
+      "fecha_inicio_semana": "2025-02-16",
+      "fecha_fin_semana": "2025-02-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 8,
+      "fecha_inicio_semana": "2025-02-23",
+      "fecha_fin_semana": "2025-03-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 9,
+      "fecha_inicio_semana": "2025-03-02",
+      "fecha_fin_semana": "2025-03-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 10,
+      "fecha_inicio_semana": "2025-03-09",
+      "fecha_fin_semana": "2025-03-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 11,
+      "fecha_inicio_semana": "2025-03-16",
+      "fecha_fin_semana": "2025-03-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 12,
+      "fecha_inicio_semana": "2025-03-23",
+      "fecha_fin_semana": "2025-03-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 13,
+      "fecha_inicio_semana": "2025-03-30",
+      "fecha_fin_semana": "2025-04-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 14,
+      "fecha_inicio_semana": "2025-04-06",
+      "fecha_fin_semana": "2025-04-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 15,
+      "fecha_inicio_semana": "2025-04-13",
+      "fecha_fin_semana": "2025-04-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 16,
+      "fecha_inicio_semana": "2025-04-20",
+      "fecha_fin_semana": "2025-04-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 17,
+      "fecha_inicio_semana": "2025-04-27",
+      "fecha_fin_semana": "2025-05-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 18,
+      "fecha_inicio_semana": "2025-05-04",
+      "fecha_fin_semana": "2025-05-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 19,
+      "fecha_inicio_semana": "2025-05-11",
+      "fecha_fin_semana": "2025-05-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 20,
+      "fecha_inicio_semana": "2025-05-18",
+      "fecha_fin_semana": "2025-05-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 21,
+      "fecha_inicio_semana": "2025-05-25",
+      "fecha_fin_semana": "2025-05-31",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 22,
+      "fecha_inicio_semana": "2025-06-01",
+      "fecha_fin_semana": "2025-06-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 23,
+      "fecha_inicio_semana": "2025-06-08",
+      "fecha_fin_semana": "2025-06-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 24,
+      "fecha_inicio_semana": "2025-06-15",
+      "fecha_fin_semana": "2025-06-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 25,
+      "fecha_inicio_semana": "2025-06-22",
+      "fecha_fin_semana": "2025-06-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 26,
+      "fecha_inicio_semana": "2025-06-29",
+      "fecha_fin_semana": "2025-07-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 27,
+      "fecha_inicio_semana": "2025-07-06",
+      "fecha_fin_semana": "2025-07-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 28,
+      "fecha_inicio_semana": "2025-07-13",
+      "fecha_fin_semana": "2025-07-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 29,
+      "fecha_inicio_semana": "2025-07-20",
+      "fecha_fin_semana": "2025-07-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 30,
+      "fecha_inicio_semana": "2025-07-27",
+      "fecha_fin_semana": "2025-08-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 31,
+      "fecha_inicio_semana": "2025-08-03",
+      "fecha_fin_semana": "2025-08-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 32,
+      "fecha_inicio_semana": "2025-08-10",
+      "fecha_fin_semana": "2025-08-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 33,
+      "fecha_inicio_semana": "2025-08-17",
+      "fecha_fin_semana": "2025-08-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 34,
+      "fecha_inicio_semana": "2025-08-24",
+      "fecha_fin_semana": "2025-08-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 35,
+      "fecha_inicio_semana": "2025-08-31",
+      "fecha_fin_semana": "2025-09-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 36,
+      "fecha_inicio_semana": "2025-09-07",
+      "fecha_fin_semana": "2025-09-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 37,
+      "fecha_inicio_semana": "2025-09-14",
+      "fecha_fin_semana": "2025-09-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 38,
+      "fecha_inicio_semana": "2025-09-21",
+      "fecha_fin_semana": "2025-09-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 39,
+      "fecha_inicio_semana": "2025-09-28",
+      "fecha_fin_semana": "2025-10-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 40,
+      "fecha_inicio_semana": "2025-10-05",
+      "fecha_fin_semana": "2025-10-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 41,
+      "fecha_inicio_semana": "2025-10-12",
+      "fecha_fin_semana": "2025-10-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 42,
+      "fecha_inicio_semana": "2025-10-19",
+      "fecha_fin_semana": "2025-10-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 43,
+      "fecha_inicio_semana": "2025-10-26",
+      "fecha_fin_semana": "2025-11-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 44,
+      "fecha_inicio_semana": "2025-11-02",
+      "fecha_fin_semana": "2025-11-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 45,
+      "fecha_inicio_semana": "2025-11-09",
+      "fecha_fin_semana": "2025-11-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 46,
+      "fecha_inicio_semana": "2025-11-16",
+      "fecha_fin_semana": "2025-11-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 47,
+      "fecha_inicio_semana": "2025-11-23",
+      "fecha_fin_semana": "2025-11-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 48,
+      "fecha_inicio_semana": "2025-11-30",
+      "fecha_fin_semana": "2025-12-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 49,
+      "fecha_inicio_semana": "2025-12-07",
+      "fecha_fin_semana": "2025-12-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 50,
+      "fecha_inicio_semana": "2025-12-14",
+      "fecha_fin_semana": "2025-12-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 51,
+      "fecha_inicio_semana": "2025-12-21",
+      "fecha_fin_semana": "2025-12-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2025,
+      "semana_epidemiologica": 52,
+      "fecha_inicio_semana": "2025-12-28",
+      "fecha_fin_semana": "2026-01-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 1,
+      "fecha_inicio_semana": "2026-01-04",
+      "fecha_fin_semana": "2026-01-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 2,
+      "fecha_inicio_semana": "2026-01-11",
+      "fecha_fin_semana": "2026-01-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 3,
+      "fecha_inicio_semana": "2026-01-18",
+      "fecha_fin_semana": "2026-01-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 4,
+      "fecha_inicio_semana": "2026-01-25",
+      "fecha_fin_semana": "2026-01-31",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 5,
+      "fecha_inicio_semana": "2026-02-01",
+      "fecha_fin_semana": "2026-02-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 6,
+      "fecha_inicio_semana": "2026-02-08",
+      "fecha_fin_semana": "2026-02-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_inicio_semana": "2026-02-15",
+      "fecha_fin_semana": "2026-02-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 8,
+      "fecha_inicio_semana": "2026-02-22",
+      "fecha_fin_semana": "2026-02-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 9,
+      "fecha_inicio_semana": "2026-03-01",
+      "fecha_fin_semana": "2026-03-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 10,
+      "fecha_inicio_semana": "2026-03-08",
+      "fecha_fin_semana": "2026-03-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 11,
+      "fecha_inicio_semana": "2026-03-15",
+      "fecha_fin_semana": "2026-03-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 12,
+      "fecha_inicio_semana": "2026-03-22",
+      "fecha_fin_semana": "2026-03-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 13,
+      "fecha_inicio_semana": "2026-03-29",
+      "fecha_fin_semana": "2026-04-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 14,
+      "fecha_inicio_semana": "2026-04-05",
+      "fecha_fin_semana": "2026-04-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 15,
+      "fecha_inicio_semana": "2026-04-12",
+      "fecha_fin_semana": "2026-04-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 16,
+      "fecha_inicio_semana": "2026-04-19",
+      "fecha_fin_semana": "2026-04-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 17,
+      "fecha_inicio_semana": "2026-04-26",
+      "fecha_fin_semana": "2026-05-02",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 18,
+      "fecha_inicio_semana": "2026-05-03",
+      "fecha_fin_semana": "2026-05-09",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 19,
+      "fecha_inicio_semana": "2026-05-10",
+      "fecha_fin_semana": "2026-05-16",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 20,
+      "fecha_inicio_semana": "2026-05-17",
+      "fecha_fin_semana": "2026-05-23",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 21,
+      "fecha_inicio_semana": "2026-05-24",
+      "fecha_fin_semana": "2026-05-30",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 22,
+      "fecha_inicio_semana": "2026-05-31",
+      "fecha_fin_semana": "2026-06-06",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 23,
+      "fecha_inicio_semana": "2026-06-07",
+      "fecha_fin_semana": "2026-06-13",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 24,
+      "fecha_inicio_semana": "2026-06-14",
+      "fecha_fin_semana": "2026-06-20",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 25,
+      "fecha_inicio_semana": "2026-06-21",
+      "fecha_fin_semana": "2026-06-27",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 26,
+      "fecha_inicio_semana": "2026-06-28",
+      "fecha_fin_semana": "2026-07-04",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 27,
+      "fecha_inicio_semana": "2026-07-05",
+      "fecha_fin_semana": "2026-07-11",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 28,
+      "fecha_inicio_semana": "2026-07-12",
+      "fecha_fin_semana": "2026-07-18",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 29,
+      "fecha_inicio_semana": "2026-07-19",
+      "fecha_fin_semana": "2026-07-25",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 30,
+      "fecha_inicio_semana": "2026-07-26",
+      "fecha_fin_semana": "2026-08-01",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 31,
+      "fecha_inicio_semana": "2026-08-02",
+      "fecha_fin_semana": "2026-08-08",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 32,
+      "fecha_inicio_semana": "2026-08-09",
+      "fecha_fin_semana": "2026-08-15",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 33,
+      "fecha_inicio_semana": "2026-08-16",
+      "fecha_fin_semana": "2026-08-22",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 34,
+      "fecha_inicio_semana": "2026-08-23",
+      "fecha_fin_semana": "2026-08-29",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 35,
+      "fecha_inicio_semana": "2026-08-30",
+      "fecha_fin_semana": "2026-09-05",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 36,
+      "fecha_inicio_semana": "2026-09-06",
+      "fecha_fin_semana": "2026-09-12",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 37,
+      "fecha_inicio_semana": "2026-09-13",
+      "fecha_fin_semana": "2026-09-19",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 38,
+      "fecha_inicio_semana": "2026-09-20",
+      "fecha_fin_semana": "2026-09-26",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 39,
+      "fecha_inicio_semana": "2026-09-27",
+      "fecha_fin_semana": "2026-10-03",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 40,
+      "fecha_inicio_semana": "2026-10-04",
+      "fecha_fin_semana": "2026-10-10",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 41,
+      "fecha_inicio_semana": "2026-10-11",
+      "fecha_fin_semana": "2026-10-17",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 42,
+      "fecha_inicio_semana": "2026-10-18",
+      "fecha_fin_semana": "2026-10-24",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 43,
+      "fecha_inicio_semana": "2026-10-25",
+      "fecha_fin_semana": "2026-10-31",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 44,
+      "fecha_inicio_semana": "2026-11-01",
+      "fecha_fin_semana": "2026-11-07",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 45,
+      "fecha_inicio_semana": "2026-11-08",
+      "fecha_fin_semana": "2026-11-14",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_inicio_semana": "2026-11-15",
+      "fecha_fin_semana": "2026-11-21",
+      "calendario": "MOCK_NO_OFICIAL"
+    },
+    {
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_inicio_semana": "2026-11-22",
+      "fecha_fin_semana": "2026-11-28",
+      "calendario": "MOCK_NO_OFICIAL"
+    }
+  ]
+}

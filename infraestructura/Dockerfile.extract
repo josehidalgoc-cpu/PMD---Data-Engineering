@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+RUN python -m pip install --no-cache-dir "pandas==2.2.3" "pymupdf==1.28.2" "requests==2.34.2" "numpy==2.5.5"
+WORKDIR /app
+ENV PYTHONPATH=/app
+CMD ["python", "-m", "ml.riesgo_justin.prepare_sources"]

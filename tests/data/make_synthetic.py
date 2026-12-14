@@ -46,6 +46,7 @@ def crear_raw(raiz: Path, desde: date, hasta: date, semilla: int = 7) -> dict:
     casos[10]["casos"] = -5
     info["caso_negativo"] = (casos[10]["provincia_id"], casos[10]["anio"], casos[10]["semana_epidemiologica"], casos[10]["enfermedad"])
     _csv(raiz / "raw/msp/tablas_extraidas/casos_semanales.csv", casos)
+    _csv(raiz / "raw/msp/serie_msp_provincia_semana.csv", casos)
 
     chirps, om = [], []
     d = semanas[0].inicio - timedelta(days=7)

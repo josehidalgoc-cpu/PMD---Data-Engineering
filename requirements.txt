@@ -13,3 +13,5 @@ netCDF4>=1.6
 confluent-kafka>=2.3
 jsonschema>=4.20
 earthengine-api>=0.1.390
+streamlit>=1.40,<2
+plotly>=5.24,<7

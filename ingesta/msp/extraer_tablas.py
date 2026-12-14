@@ -240,7 +240,10 @@ def validar(t: Tabla, tipo: str, total_texto: int | None) -> tuple[str, dict[str
             for x in {round(x / 5) * 5 for x in f.x_enteros}:
                 cuenta[x] = cuenta.get(x, 0) + 1
         comunes = [x for x, n in cuenta.items() if n >= 0.6 * len(provs)]
-        if comunes and (x_tot is None or all(abs(x_tot - c) > 15 for c in comunes)):
+        # Digit width moves word centres across 5pt bins. A printed Total that
+        # aligns with >=60% of province rows is stronger evidence than those bins.
+        aligned = sum(any(abs(x - x_tot) <= 15 for x in f.x_enteros) for f in provs) if x_tot is not None else 0
+        if comunes and (x_tot is None or aligned < 0.6 * len(provs)):
             x_tot = float(max(comunes))
     if x_tot is not None:
         for f in t.filas:

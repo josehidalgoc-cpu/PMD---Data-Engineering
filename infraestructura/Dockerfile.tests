@@ -1,0 +1,6 @@
+FROM alerta-integrado-spark:3.5.3
+USER root
+RUN python3 -m pip install --no-cache-dir pytest reportlab pymupdf requests jsonschema shapely pyproj xarray netCDF4
+ENV PYTHONPATH=/app SPARK_MASTER=local[2]
+WORKDIR /app
+CMD ["python3", "-m", "pytest", "tests", "-q", "--junitxml=/app/outputs/validation/pytest.xml"]

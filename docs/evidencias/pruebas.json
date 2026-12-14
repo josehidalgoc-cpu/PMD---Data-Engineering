@@ -1,0 +1,20 @@
+{
+  "suite": "tests",
+  "passed": 83,
+  "failed": 0,
+  "errors": 0,
+  "warnings": 25,
+  "seconds": 141.85,
+  "command": "docker compose --profile tests run --rm tests",
+  "runtime": "Spark 3.5.3, Python 3.10, Java 17, WSL2 Docker; image alerta-integrado-tests:local",
+  "pure_unit_suite": {
+    "passed": 6,
+    "seconds": 11.751
+  },
+  "static": {
+    "python_ast": "ok",
+    "git_diff_check": "ok",
+    "runtime_absolute_paths_to_original_project": false
+  },
+  "limitations": "E2E, clean checkout, model metrics and visual checks recorded separately."
+}

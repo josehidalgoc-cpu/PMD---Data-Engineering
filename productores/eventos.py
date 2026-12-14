@@ -9,7 +9,6 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import jsonschema
 
 SCHEMA_VERSION = 1
 TOPIC_CASOS = "casos-reportados"
@@ -82,6 +81,7 @@ def evento_clima(f: dict, revision: int = 1) -> dict:
 
 def validar(topic: str, ev: dict) -> list[str]:
     """Errores de esquema + coherencia clave/event_id. Lista vacía = válido."""
+    import jsonschema
     v = jsonschema.Draft7Validator(SCHEMAS[topic])
     errs = [e.message for e in v.iter_errors(ev)]
     if not errs:

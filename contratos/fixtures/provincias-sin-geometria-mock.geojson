@@ -1,0 +1,223 @@
+{
+  "type": "FeatureCollection",
+  "mock": true,
+  "warning": "No contiene geometrías; solo valida IDs",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "01",
+      "properties": {
+        "provincia_id": "01",
+        "provincia": "Azuay"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "02",
+      "properties": {
+        "provincia_id": "02",
+        "provincia": "Bolívar"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "03",
+      "properties": {
+        "provincia_id": "03",
+        "provincia": "Cañar"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "04",
+      "properties": {
+        "provincia_id": "04",
+        "provincia": "Carchi"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "05",
+      "properties": {
+        "provincia_id": "05",
+        "provincia": "Cotopaxi"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "06",
+      "properties": {
+        "provincia_id": "06",
+        "provincia": "Chimborazo"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "07",
+      "properties": {
+        "provincia_id": "07",
+        "provincia": "El Oro"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "08",
+      "properties": {
+        "provincia_id": "08",
+        "provincia": "Esmeraldas"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "09",
+      "properties": {
+        "provincia_id": "09",
+        "provincia": "Guayas"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "10",
+      "properties": {
+        "provincia_id": "10",
+        "provincia": "Imbabura"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "11",
+      "properties": {
+        "provincia_id": "11",
+        "provincia": "Loja"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "12",
+      "properties": {
+        "provincia_id": "12",
+        "provincia": "Los Ríos"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "13",
+      "properties": {
+        "provincia_id": "13",
+        "provincia": "Manabí"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "14",
+      "properties": {
+        "provincia_id": "14",
+        "provincia": "Morona Santiago"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "15",
+      "properties": {
+        "provincia_id": "15",
+        "provincia": "Napo"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "16",
+      "properties": {
+        "provincia_id": "16",
+        "provincia": "Pastaza"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "17",
+      "properties": {
+        "provincia_id": "17",
+        "provincia": "Pichincha"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "18",
+      "properties": {
+        "provincia_id": "18",
+        "provincia": "Tungurahua"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "19",
+      "properties": {
+        "provincia_id": "19",
+        "provincia": "Zamora Chinchipe"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "20",
+      "properties": {
+        "provincia_id": "20",
+        "provincia": "Galápagos"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "21",
+      "properties": {
+        "provincia_id": "21",
+        "provincia": "Sucumbíos"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "22",
+      "properties": {
+        "provincia_id": "22",
+        "provincia": "Orellana"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "23",
+      "properties": {
+        "provincia_id": "23",
+        "provincia": "Santo Domingo de los Tsáchilas"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "24",
+      "properties": {
+        "provincia_id": "24",
+        "provincia": "Santa Elena"
+      },
+      "geometry": null
+    }
+  ]
+}

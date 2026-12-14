@@ -1,0 +1,15 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap');
+.stApp {background:#F5F8F8;color:#10252D;font-family:'IBM Plex Sans',sans-serif}
+[data-testid="stSidebar"] {background:#F5F8F8}
+[data-testid="stMainBlockContainer"] {background:white;border:1px solid #E8EEEE;border-radius:16px;padding:24px;max-width:1440px;margin:12px 8px 8px}
+h1 {font-size:26px !important;color:#123B4A}
+h2,h3 {color:#123B4A;font-size:20px !important}
+.afterrain-brand {display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.afterrain-brand svg {width:44px;height:44px;flex-shrink:0}
+.afterrain-brand strong {font-size:26px;font-weight:700;color:#123B4A}
+.afterrain-brand span {display:block;font-size:14px;color:#4A626B}
+[data-testid="stMetricValue"] {font-size:24px;font-variant-numeric:tabular-nums}
+[data-testid="stMetric"] {padding:8px 0 18px}
+@media(max-width:640px){[data-testid="stMainBlockContainer"]{margin:0;padding:16px;border:0;border-radius:0}.afterrain-brand span{font-size:12px}}
+</style>
